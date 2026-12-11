@@ -1,0 +1,4 @@
+# Pinned runtime dependencies (mirror of docker/Dockerfile; doc section 10).
+pyyaml==6.0.3
+jsonschema==4.26.0
+z3-solver==5.1.0.0

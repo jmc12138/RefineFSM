@@ -1,0 +1,42 @@
+# RefineFSM property templates for the tlslite-ng Defragmenter target
+# (target #4). Same safety fragment as the other targets: a reachable
+# transition with `event`, an output in `forbid_outputs` and no required
+# guard is a counterexample.
+#
+# GENERATIVE probing (backlog 2.1): no handwritten probe shapes - boundary
+# probes are SYNTHESIZED from the machine-readable limits in
+# rfc_excerpts_tlslite-defrag.yaml (adjacent/boundary/extreme/zero values,
+# one field at a time from a conforming base fragment) and replayed through
+# the real Defragmenter. Whether the pipeline finds the unbounded-fragment
+# issue end-to-end is an empirical question the run answers.
+
+properties:
+  - id: fragment-not-overdelivered
+    rfc: "RFC 5246 section 6.2.1"
+    statement: "A fragment whose content type is not in the control-message registration table MUST be rejected, and a fragment above the record payload maximum MUST NOT be delivered as a complete message"
+    # the property watches the RAW input event: a synthesized probe the real
+    # layer delivers (accept_*) escalates into a RawMsg transition, and the
+    # model checker firing THIS property on that transition is what turns a
+    # probe hit into a replay-confirmed defect. Probes with an in-table type
+    # and in-limit length that deliver are conforming (audited compliant,
+    # closed-world rule); probes with an out-of-table type that are rejected
+    # are conforming rejects.
+    event: RawMsg
+    forbid_outputs: [ccs_accepted, alert_accepted, handshake_accepted, other_accepted]
+    version_mode: "TLS 1.2 control-message defragmentation, no cipher state"
+    environment:
+      - single association, fresh real Defragmenter per replay run
+      - the registration table the real library installs: ccs/alert/handshake only
+      - one fragment observed per input (single-step discipline, harness discloses)
+    probe_synthesis:
+      event: RawMsg
+      # conforming base fragment assembled from the excerpt limits (an
+      # in-table content type, a minimal complete message) - every
+      # synthesized probe varies ONE field away from it
+      base: {ctype: 21, flen: 2}
+      # excerpt limit key -> RawMsg field the synthesizer varies
+      field_map:
+        content_types: ctype
+        length: flen
+      # generic minimal shapes the limits never name: a zero-length fragment
+      zero_fields: [flen]

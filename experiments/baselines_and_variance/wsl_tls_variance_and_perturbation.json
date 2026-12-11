@@ -1,0 +1,708 @@
+{
+  "part_a_blackbox_vs_rv": [
+    {
+      "target": "openssl",
+      "mode": "blackbox_lstar",
+      "alphabet_size": 8,
+      "status": "complete",
+      "states": 7,
+      "transitions": 56,
+      "membership_queries": 513,
+      "sul_runs": 2032,
+      "eq_ce_rounds": 0,
+      "conformance_words": 72,
+      "conformance_clean": true,
+      "v_trig_size": 9,
+      "wall_seconds": 4.021
+    },
+    {
+      "target": "openssl",
+      "mode": "refinefsm_v",
+      "alphabet_size": 8,
+      "status": "complete",
+      "states": 12,
+      "transitions": 96,
+      "membership_queries": 873,
+      "sul_runs": 3937,
+      "eq_ce_rounds": 0,
+      "conformance_words": 72,
+      "conformance_clean": true,
+      "v_trig_size": 9,
+      "wall_seconds": 4.545
+    },
+    {
+      "target": "wolfssl",
+      "mode": "blackbox_lstar",
+      "alphabet_size": 5,
+      "status": "complete",
+      "states": 10,
+      "transitions": 50,
+      "membership_queries": 306,
+      "sul_runs": 1270,
+      "eq_ce_rounds": 0,
+      "conformance_words": 30,
+      "conformance_clean": true,
+      "v_trig_size": 17,
+      "wall_seconds": 6.065
+    },
+    {
+      "target": "wolfssl",
+      "mode": "refinefsm_v",
+      "alphabet_size": 5,
+      "status": "complete",
+      "states": 18,
+      "transitions": 90,
+      "membership_queries": 546,
+      "sul_runs": 2551,
+      "eq_ce_rounds": 0,
+      "conformance_words": 30,
+      "conformance_clean": true,
+      "v_trig_size": 17,
+      "wall_seconds": 8.791
+    }
+  ],
+  "part_b_5seed": {
+    "openssl": {
+      "runs": [
+        {
+          "target": "openssl",
+          "seed": "seed_1",
+          "enable_pairwise": true,
+          "sigma0_size": 8,
+          "expanded_symbols": 7,
+          "total_alphabet": 15,
+          "alphabet_probes": 1637,
+          "isolation_stats": {
+            "single_succeeded": 48,
+            "pairwise_attempted": 24,
+            "pairwise_succeeded": 2,
+            "pairwise_probes": 24,
+            "unisolated": 653
+          },
+          "learn_status": "complete",
+          "states": 12,
+          "transitions": 180,
+          "membership_queries": 2896,
+          "sul_runs": 18753,
+          "v_trig_size": 11,
+          "alphabet_s": 3.099,
+          "learn_s": 4.846,
+          "total_s": 7.946
+        },
+        {
+          "target": "openssl",
+          "seed": "seed_2",
+          "enable_pairwise": true,
+          "sigma0_size": 8,
+          "expanded_symbols": 7,
+          "total_alphabet": 15,
+          "alphabet_probes": 1629,
+          "isolation_stats": {
+            "single_succeeded": 47,
+            "pairwise_attempted": 24,
+            "pairwise_succeeded": 2,
+            "pairwise_probes": 24,
+            "unisolated": 650
+          },
+          "learn_status": "complete",
+          "states": 12,
+          "transitions": 180,
+          "membership_queries": 2896,
+          "sul_runs": 18731,
+          "v_trig_size": 11,
+          "alphabet_s": 2.901,
+          "learn_s": 4.771,
+          "total_s": 7.672
+        },
+        {
+          "target": "openssl",
+          "seed": "seed_3",
+          "enable_pairwise": true,
+          "sigma0_size": 8,
+          "expanded_symbols": 7,
+          "total_alphabet": 15,
+          "alphabet_probes": 1641,
+          "isolation_stats": {
+            "single_succeeded": 48,
+            "pairwise_attempted": 23,
+            "pairwise_succeeded": 2,
+            "pairwise_probes": 23,
+            "unisolated": 651
+          },
+          "learn_status": "complete",
+          "states": 12,
+          "transitions": 180,
+          "membership_queries": 2896,
+          "sul_runs": 18759,
+          "v_trig_size": 11,
+          "alphabet_s": 2.919,
+          "learn_s": 4.806,
+          "total_s": 7.726
+        },
+        {
+          "target": "openssl",
+          "seed": "seed_4",
+          "enable_pairwise": true,
+          "sigma0_size": 8,
+          "expanded_symbols": 6,
+          "total_alphabet": 14,
+          "alphabet_probes": 1635,
+          "isolation_stats": {
+            "single_succeeded": 49,
+            "pairwise_attempted": 23,
+            "pairwise_succeeded": 1,
+            "pairwise_probes": 23,
+            "unisolated": 653
+          },
+          "learn_status": "complete",
+          "states": 12,
+          "transitions": 168,
+          "membership_queries": 2535,
+          "sul_runs": 17075,
+          "v_trig_size": 11,
+          "alphabet_s": 2.934,
+          "learn_s": 4.203,
+          "total_s": 7.138
+        },
+        {
+          "target": "openssl",
+          "seed": "seed_5",
+          "enable_pairwise": true,
+          "sigma0_size": 8,
+          "expanded_symbols": 7,
+          "total_alphabet": 15,
+          "alphabet_probes": 1637,
+          "isolation_stats": {
+            "single_succeeded": 47,
+            "pairwise_attempted": 24,
+            "pairwise_succeeded": 2,
+            "pairwise_probes": 24,
+            "unisolated": 654
+          },
+          "learn_status": "complete",
+          "states": 12,
+          "transitions": 180,
+          "membership_queries": 2896,
+          "sul_runs": 18749,
+          "v_trig_size": 11,
+          "alphabet_s": 2.94,
+          "learn_s": 4.777,
+          "total_s": 7.717
+        }
+      ],
+      "stats": {
+        "total_alphabet": {
+          "n": 5,
+          "mean": 14.8,
+          "std": 0.447,
+          "min": 14,
+          "max": 15,
+          "values": [
+            15,
+            15,
+            15,
+            14,
+            15
+          ]
+        },
+        "expanded_symbols": {
+          "n": 5,
+          "mean": 6.8,
+          "std": 0.447,
+          "min": 6,
+          "max": 7,
+          "values": [
+            7,
+            7,
+            7,
+            6,
+            7
+          ]
+        },
+        "alphabet_probes": {
+          "n": 5,
+          "mean": 1635.8,
+          "std": 4.382,
+          "min": 1629,
+          "max": 1641,
+          "values": [
+            1637,
+            1629,
+            1641,
+            1635,
+            1637
+          ]
+        },
+        "states": {
+          "n": 5,
+          "mean": 12,
+          "std": 0.0,
+          "min": 12,
+          "max": 12,
+          "values": [
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "transitions": {
+          "n": 5,
+          "mean": 177.6,
+          "std": 5.367,
+          "min": 168,
+          "max": 180,
+          "values": [
+            180,
+            180,
+            180,
+            168,
+            180
+          ]
+        },
+        "membership_queries": {
+          "n": 5,
+          "mean": 2823.8,
+          "std": 161.444,
+          "min": 2535,
+          "max": 2896,
+          "values": [
+            2896,
+            2896,
+            2896,
+            2535,
+            2896
+          ]
+        },
+        "v_trig_size": {
+          "n": 5,
+          "mean": 11,
+          "std": 0.0,
+          "min": 11,
+          "max": 11,
+          "values": [
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "total_s": {
+          "n": 5,
+          "mean": 7.64,
+          "std": 0.3,
+          "min": 7.138,
+          "max": 7.946,
+          "values": [
+            7.946,
+            7.672,
+            7.726,
+            7.138,
+            7.717
+          ]
+        }
+      }
+    },
+    "wolfssl": {
+      "runs": [
+        {
+          "target": "wolfssl",
+          "seed": "seed_1",
+          "enable_pairwise": true,
+          "sigma0_size": 5,
+          "expanded_symbols": 7,
+          "total_alphabet": 12,
+          "alphabet_probes": 690,
+          "isolation_stats": {
+            "single_succeeded": 11,
+            "pairwise_attempted": 0,
+            "pairwise_succeeded": 0,
+            "pairwise_probes": 0,
+            "unisolated": 22
+          },
+          "learn_status": "complete",
+          "states": 24,
+          "transitions": 288,
+          "membership_queries": 3757,
+          "sul_runs": 19162,
+          "v_trig_size": 31,
+          "alphabet_s": 11.117,
+          "learn_s": 33.306,
+          "total_s": 44.423
+        },
+        {
+          "target": "wolfssl",
+          "seed": "seed_2",
+          "enable_pairwise": true,
+          "sigma0_size": 5,
+          "expanded_symbols": 7,
+          "total_alphabet": 12,
+          "alphabet_probes": 694,
+          "isolation_stats": {
+            "single_succeeded": 11,
+            "pairwise_attempted": 0,
+            "pairwise_succeeded": 0,
+            "pairwise_probes": 0,
+            "unisolated": 22
+          },
+          "learn_status": "complete",
+          "states": 24,
+          "transitions": 288,
+          "membership_queries": 3757,
+          "sul_runs": 19174,
+          "v_trig_size": 31,
+          "alphabet_s": 11.065,
+          "learn_s": 33.302,
+          "total_s": 44.367
+        },
+        {
+          "target": "wolfssl",
+          "seed": "seed_3",
+          "enable_pairwise": true,
+          "sigma0_size": 5,
+          "expanded_symbols": 7,
+          "total_alphabet": 12,
+          "alphabet_probes": 693,
+          "isolation_stats": {
+            "single_succeeded": 11,
+            "pairwise_attempted": 0,
+            "pairwise_succeeded": 0,
+            "pairwise_probes": 0,
+            "unisolated": 22
+          },
+          "learn_status": "complete",
+          "states": 24,
+          "transitions": 288,
+          "membership_queries": 3757,
+          "sul_runs": 19166,
+          "v_trig_size": 31,
+          "alphabet_s": 11.036,
+          "learn_s": 33.359,
+          "total_s": 44.395
+        },
+        {
+          "target": "wolfssl",
+          "seed": "seed_4",
+          "enable_pairwise": true,
+          "sigma0_size": 5,
+          "expanded_symbols": 7,
+          "total_alphabet": 12,
+          "alphabet_probes": 694,
+          "isolation_stats": {
+            "single_succeeded": 11,
+            "pairwise_attempted": 0,
+            "pairwise_succeeded": 0,
+            "pairwise_probes": 0,
+            "unisolated": 22
+          },
+          "learn_status": "complete",
+          "states": 24,
+          "transitions": 288,
+          "membership_queries": 3757,
+          "sul_runs": 19169,
+          "v_trig_size": 31,
+          "alphabet_s": 11.008,
+          "learn_s": 33.311,
+          "total_s": 44.32
+        },
+        {
+          "target": "wolfssl",
+          "seed": "seed_5",
+          "enable_pairwise": true,
+          "sigma0_size": 5,
+          "expanded_symbols": 7,
+          "total_alphabet": 12,
+          "alphabet_probes": 695,
+          "isolation_stats": {
+            "single_succeeded": 11,
+            "pairwise_attempted": 0,
+            "pairwise_succeeded": 0,
+            "pairwise_probes": 0,
+            "unisolated": 22
+          },
+          "learn_status": "complete",
+          "states": 24,
+          "transitions": 288,
+          "membership_queries": 3757,
+          "sul_runs": 19176,
+          "v_trig_size": 31,
+          "alphabet_s": 11.089,
+          "learn_s": 33.323,
+          "total_s": 44.412
+        }
+      ],
+      "stats": {
+        "total_alphabet": {
+          "n": 5,
+          "mean": 12,
+          "std": 0.0,
+          "min": 12,
+          "max": 12,
+          "values": [
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "expanded_symbols": {
+          "n": 5,
+          "mean": 7,
+          "std": 0.0,
+          "min": 7,
+          "max": 7,
+          "values": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "alphabet_probes": {
+          "n": 5,
+          "mean": 693.2,
+          "std": 1.924,
+          "min": 690,
+          "max": 695,
+          "values": [
+            690,
+            694,
+            693,
+            694,
+            695
+          ]
+        },
+        "states": {
+          "n": 5,
+          "mean": 24,
+          "std": 0.0,
+          "min": 24,
+          "max": 24,
+          "values": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "transitions": {
+          "n": 5,
+          "mean": 288,
+          "std": 0.0,
+          "min": 288,
+          "max": 288,
+          "values": [
+            288,
+            288,
+            288,
+            288,
+            288
+          ]
+        },
+        "membership_queries": {
+          "n": 5,
+          "mean": 3757,
+          "std": 0.0,
+          "min": 3757,
+          "max": 3757,
+          "values": [
+            3757,
+            3757,
+            3757,
+            3757,
+            3757
+          ]
+        },
+        "v_trig_size": {
+          "n": 5,
+          "mean": 31,
+          "std": 0.0,
+          "min": 31,
+          "max": 31,
+          "values": [
+            31,
+            31,
+            31,
+            31,
+            31
+          ]
+        },
+        "total_s": {
+          "n": 5,
+          "mean": 44.383,
+          "std": 0.041,
+          "min": 44.32,
+          "max": 44.423,
+          "values": [
+            44.423,
+            44.367,
+            44.395,
+            44.32,
+            44.412
+          ]
+        }
+      }
+    }
+  },
+  "part_c_vstate_perturbation": [
+    {
+      "target": "wolfssl",
+      "mode": "wolfssl_blackbox_empty",
+      "fields": [],
+      "status": "complete",
+      "states": 10,
+      "transitions": 50,
+      "membership_queries": 306,
+      "sul_runs": 1270,
+      "v_trig_size": 0,
+      "wall_seconds": 2.849
+    },
+    {
+      "target": "wolfssl",
+      "mode": "wolfssl_gt_5axes",
+      "fields": [
+        "acceptState",
+        "handShakeState",
+        "serverState",
+        "handShakeDone",
+        "encryptionOn"
+      ],
+      "status": "complete",
+      "states": 15,
+      "transitions": 75,
+      "membership_queries": 456,
+      "sul_runs": 2115,
+      "v_trig_size": 4,
+      "wall_seconds": 4.602
+    },
+    {
+      "target": "wolfssl",
+      "mode": "wolfssl_gt_6axes_msgs",
+      "fields": [
+        "acceptState",
+        "handShakeState",
+        "serverState",
+        "handShakeDone",
+        "msgsReceived",
+        "encryptionOn"
+      ],
+      "status": "complete",
+      "states": 18,
+      "transitions": 90,
+      "membership_queries": 546,
+      "sul_runs": 2550,
+      "v_trig_size": 5,
+      "wall_seconds": 5.673
+    },
+    {
+      "target": "wolfssl",
+      "mode": "wolfssl_minus_fn_enc_hsDone",
+      "fields": [
+        "acceptState",
+        "handShakeState",
+        "serverState"
+      ],
+      "status": "complete",
+      "states": 15,
+      "transitions": 75,
+      "membership_queries": 456,
+      "sul_runs": 2115,
+      "v_trig_size": 3,
+      "wall_seconds": 4.604
+    },
+    {
+      "target": "wolfssl",
+      "mode": "wolfssl_plus_fp_error",
+      "fields": [
+        "acceptState",
+        "handShakeState",
+        "serverState",
+        "handShakeDone",
+        "msgsReceived",
+        "encryptionOn",
+        "error"
+      ],
+      "status": "complete",
+      "states": 18,
+      "transitions": 90,
+      "membership_queries": 546,
+      "sul_runs": 2550,
+      "v_trig_size": 17,
+      "wall_seconds": 5.674
+    },
+    {
+      "target": "wolfssl",
+      "mode": "wolfssl_plus_fp_all_raw",
+      "fields": [
+        "acceptState",
+        "handShakeState",
+        "serverState",
+        "handShakeDone",
+        "msgsReceived",
+        "encryptionOn",
+        "aesCtx",
+        "cipherType",
+        "error",
+        "pendCode",
+        "pendLevel"
+      ],
+      "status": "complete",
+      "states": 18,
+      "transitions": 90,
+      "membership_queries": 546,
+      "sul_runs": 2550,
+      "v_trig_size": 17,
+      "wall_seconds": 5.671
+    },
+    {
+      "target": "openssl",
+      "mode": "openssl_minus_fn_ccs_certreq",
+      "alphabet_size": 8,
+      "status": "complete",
+      "states": 12,
+      "transitions": 96,
+      "membership_queries": 873,
+      "sul_runs": 3937,
+      "eq_ce_rounds": 0,
+      "conformance_words": 72,
+      "conformance_clean": true,
+      "v_trig_size": 9,
+      "wall_seconds": 1.357
+    },
+    {
+      "target": "openssl",
+      "mode": "openssl_gt_exact",
+      "alphabet_size": 8,
+      "status": "complete",
+      "states": 12,
+      "transitions": 96,
+      "membership_queries": 873,
+      "sul_runs": 3937,
+      "eq_ce_rounds": 0,
+      "conformance_words": 72,
+      "conformance_clean": true,
+      "v_trig_size": 9,
+      "wall_seconds": 1.363
+    },
+    {
+      "target": "openssl",
+      "mode": "openssl_plus_fp_rwstate",
+      "alphabet_size": 8,
+      "status": "complete",
+      "states": 18,
+      "transitions": 144,
+      "membership_queries": 1305,
+      "sul_runs": 6049,
+      "eq_ce_rounds": 0,
+      "conformance_words": 72,
+      "conformance_clean": true,
+      "v_trig_size": 15,
+      "wall_seconds": 1.894
+    }
+  ]
+}

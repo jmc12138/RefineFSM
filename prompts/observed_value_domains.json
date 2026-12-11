@@ -1,0 +1,285 @@
+{
+  "targets": {
+    "wolfssl-tls12-rfc": {
+      "protocol": "TLS 1.2",
+      "variables": {
+        "acceptState": {
+          "observed_cardinality": 3,
+          "observed_values": [
+            0,
+            11,
+            16
+          ]
+        },
+        "handShakeState": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            16
+          ]
+        },
+        "serverState": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            8
+          ]
+        },
+        "handShakeDone": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "msgsReceived": {
+          "observed_cardinality": 6,
+          "observed_values": [
+            0,
+            2,
+            512,
+            514,
+            640,
+            642
+          ]
+        },
+        "encryptionOn": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "target_max_k": 6
+    },
+    "wolfssl-tls13-pha3": {
+      "protocol": "TLS 1.3",
+      "variables": {
+        "acceptState": {
+          "observed_cardinality": 3,
+          "observed_values": [
+            0,
+            13,
+            15
+          ]
+        },
+        "handShakeState": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            16
+          ]
+        },
+        "serverState": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            10
+          ]
+        },
+        "handShakeDone": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "encryptionOn": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "target_max_k": 3
+    },
+    "openssl-tls12-rfc": {
+      "protocol": "TLS 1.2",
+      "variables": {
+        "statem.state": {
+          "observed_cardinality": 3,
+          "observed_values": [
+            1,
+            2,
+            4
+          ]
+        },
+        "statem.hand_state": {
+          "observed_cardinality": 5,
+          "observed_values": [
+            0,
+            1,
+            29,
+            32,
+            35
+          ]
+        },
+        "statem.in_init": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "s3.change_cipher_spec": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "s3.tmp.cert_req": {
+          "observed_cardinality": 1,
+          "observed_values": [
+            0
+          ]
+        }
+      },
+      "target_max_k": 5
+    },
+    "gnutls-tls12-rfc": {
+      "protocol": "TLS 1.2",
+      "variables": {
+        "internals.handshake_state": {
+          "observed_cardinality": 4,
+          "observed_values": [
+            0,
+            1,
+            13,
+            15
+          ]
+        },
+        "internals.handshake_final_state": {
+          "observed_cardinality": 3,
+          "observed_values": [
+            0,
+            30,
+            31
+          ]
+        },
+        "internals.initial_negotiation_completed": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "target_max_k": 4
+    },
+    "s2n-tls12-rfc": {
+      "protocol": "TLS 1.2",
+      "variables": {
+        "handshake.handshake_type": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            19
+          ]
+        },
+        "handshake.message_number": {
+          "observed_cardinality": 5,
+          "observed_values": [
+            0,
+            5,
+            6,
+            7,
+            10
+          ]
+        },
+        "handshake.state_machine": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "handshake.end_of_messages": {
+          "observed_cardinality": 1,
+          "observed_values": [
+            20
+          ]
+        }
+      },
+      "target_max_k": 5
+    },
+    "libssh-ssh-b8": {
+      "protocol": "SSH-2",
+      "variables": {
+        "session_state": {
+          "observed_cardinality": 5,
+          "observed_values": [
+            4,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "dh_state": {
+          "observed_cardinality": 3,
+          "observed_values": [
+            0,
+            4,
+            5
+          ]
+        },
+        "session_flags": {
+          "observed_cardinality": 6,
+          "observed_values": [
+            2,
+            8,
+            10,
+            34,
+            40,
+            42
+          ]
+        },
+        "connected": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "auth_state": {
+          "observed_cardinality": 1,
+          "observed_values": [
+            0
+          ]
+        },
+        "auth_service_state": {
+          "observed_cardinality": 1,
+          "observed_values": [
+            0
+          ]
+        },
+        "auth_supported_methods": {
+          "observed_cardinality": 1,
+          "observed_values": [
+            4
+          ]
+        },
+        "server_authenticated": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        },
+        "server_signed_auth_success": {
+          "observed_cardinality": 2,
+          "observed_values": [
+            0,
+            1
+          ]
+        }
+      },
+      "target_max_k": 6
+    }
+  },
+  "global_max_k": 6,
+  "total_monitored_vars": 32
+}

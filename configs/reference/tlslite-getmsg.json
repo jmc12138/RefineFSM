@@ -1,0 +1,423 @@
+{
+ "target": "tlslite-getmsg",
+ "provenance": {
+  "source_run": "ref-tlslite-getmsg--full--r01",
+  "final_model_hash": "2d6c1d9bebce02dcae7f93bd1930e97f",
+  "method": "spec-side reference = guards-normalized final model of the validated converged run (replay-confirmed defects, pinned hash); mechanical normalization only (flatten/dedupe/sort), no semantic rewriting; dead-conjunction artifacts kept verbatim as requirement carriers",
+  "review": "hand-checked against the target's RFC excerpts 2026-10-10, single reviewer - §9.1 dual annotation is future work",
+  "note": "v13 step4 fix (2026-10-11): rebuilt WITH variables/input_fields for the expert-seeds ablation; the earlier 23:05 rebuild predated the build_reference.py variables edit and silently dropped them; source = regenerated deterministic run, pin asserted equal"
+ },
+ "states": [
+  "ESTABLISHING",
+  "DELIVERED",
+  "ALERTED"
+ ],
+ "variables": {
+  "phase": {
+   "type": "string",
+   "initial": "ESTABLISHING",
+   "domain": [
+    "ESTABLISHING",
+    "DELIVERED",
+    "ALERTED"
+   ]
+  }
+ },
+ "input_fields": {
+  "adesc": {
+   "domain": [
+    10,
+    22,
+    47,
+    50
+   ],
+   "events": [
+    "UnexpectedMessageAlert",
+    "RecordOverflowAlert",
+    "IllegalParameterAlert",
+    "InternalErrorAlert"
+   ],
+   "value_of": {
+    "UnexpectedMessageAlert": 10,
+    "RecordOverflowAlert": 22,
+    "IllegalParameterAlert": 47,
+    "InternalErrorAlert": 50
+   }
+  },
+  "kind": {
+   "domain": [
+    "remote_alert",
+    "message",
+    "abrupt"
+   ],
+   "events": [
+    "RemoteAlert",
+    "MessageReturned",
+    "AbruptClose"
+   ],
+   "value_of": {
+    "RemoteAlert": "remote_alert",
+    "MessageReturned": "message",
+    "AbruptClose": "abrupt"
+   }
+  },
+  "expected": {
+   "domain": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "events": [
+    "RawGetMsg"
+   ],
+   "value_of": {}
+  },
+  "ctype": {
+   "domain": [
+    0,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    255
+   ],
+   "events": [
+    "RawGetMsg"
+   ],
+   "value_of": {}
+  },
+  "vmaj": {
+   "domain": [
+    0,
+    2,
+    3,
+    4,
+    255
+   ],
+   "events": [
+    "RawGetMsg"
+   ],
+   "value_of": {}
+  },
+  "vmin": {
+   "domain": [
+    3
+   ],
+   "events": [
+    "RawGetMsg"
+   ],
+   "value_of": {}
+  }
+ },
+ "transitions": [
+  {
+   "event": "MessageReturned",
+   "guard": [],
+   "outputs": [
+    "message_returned"
+   ],
+   "updates": {
+    "phase": {
+     "set": "DELIVERED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "UnexpectedMessageAlert",
+   "guard": [],
+   "outputs": [
+    "unexpected_message_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "IllegalParameterAlert",
+   "guard": [
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 10
+     }
+    }
+   ],
+   "outputs": [
+    "illegal_parameter_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "RecordOverflowAlert",
+   "guard": [
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 10
+     }
+    },
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 47
+     }
+    }
+   ],
+   "outputs": [
+    "record_overflow_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "InternalErrorAlert",
+   "guard": [
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 10
+     }
+    },
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 22
+     }
+    },
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 47
+     }
+    }
+   ],
+   "outputs": [
+    "internal_error_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "RemoteAlert",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "local_alert"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "message"
+     }
+    }
+   ],
+   "outputs": [
+    "remote_alert_received"
+   ],
+   "updates": {
+    "phase": {
+     "set": "ALERTED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 7.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "AbruptClose",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "local_alert"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "message"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "remote_alert"
+     }
+    }
+   ],
+   "outputs": [
+    "abrupt_close"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "RawGetMsg",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "expected",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 2
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_returned"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawGetMsg",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "expected",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 4
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_returned"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawGetMsg",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "expected",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_returned"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawGetMsg",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "expected",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 255
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_returned"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  }
+ ]
+}

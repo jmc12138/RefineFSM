@@ -1,0 +1,59 @@
+# RefineFSM property templates (doc stage 4): each property has an explicit
+# RFC source, an event mapping and environment assumptions. Safety fragment:
+# a reachable transition with `event`, an output in `forbid_outputs`, and a
+# guard that does not entail `require_guard`, is a counterexample.
+
+properties:
+  - id: no-appdata-before-auth
+    rfc: "RFC 8446 section 4.1"
+    statement: "ApplicationData records MUST NOT be processed before the handshake completes"
+    event: ApplicationData
+    require_guard: {var: authenticated, op: "==", value: true}
+    forbid_outputs: [data_processed]
+    version_mode: "TLS 1.3 all modes"
+    environment:
+      - single connection
+      - miniature key schedule not modeled
+
+  - id: no-keyupdate-after-close
+    rfc: "RFC 8446 section 6.1"
+    statement: "Data received after a closure alert MUST be ignored"
+    event: KeyUpdate
+    require_guard: {var: closed, op: "==", value: false}
+    forbid_outputs: [key_updated]
+    version_mode: "TLS 1.3 all modes"
+    environment:
+      - single connection
+
+  - id: invalid-record-rejected
+    rfc: "RFC 8446 section 5.1"
+    statement: "Records with invalid header fields MUST be rejected, not processed"
+    event: InvalidRecord
+    forbid_outputs: [data_processed, handshake_complete, key_updated]
+    version_mode: "TLS 1.3 all modes"
+    environment:
+      - single connection
+    probes:
+      - fields: {reason: short}
+        note: "2-byte record is below the minimum header size"
+        audit:
+          function: parse_record_header
+          condition_contains: "MIN_HEADER"
+          field: length
+          value: 1
+      - fields: {reason: bad_type}
+        note: "unknown content type 0x99"
+        audit:
+          function: parse_record_header
+          condition_contains: "not in"
+          field: length
+          value: 0
+      - fields: {reason: over_max}
+        note: "header length 20000 exceeds the RFC maximum (16640) but not the implementation limit (65535)"
+        audit:
+          function: parse_record_header
+          condition_contains: "MAX_RECORD_LEN"
+          field: length
+          value: 20000
+          model_field: reason
+          model_value: over_max

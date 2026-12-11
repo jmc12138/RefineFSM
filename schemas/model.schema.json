@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "refinefsm/model.schema.json",
+  "title": "RefineFSM model (STS / extended Mealy)",
+  "description": "Control-location model with persistent variables. Transition fields follow doc 7.2. Local audit findings are NOT part of the model.",
+  "type": "object",
+  "required": ["version", "version_hash", "initial_state", "variables", "states", "transitions"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 0 },
+    "version_hash": { "type": "string", "minLength": 8 },
+    "parent_version": { "type": ["integer", "null"] },
+    "initial_state": { "type": "string" },
+    "variables": {
+      "type": "object",
+      "description": "Persistent variable declarations: name -> {type, initial}",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "initial"],
+        "properties": {
+          "type": { "enum": ["bool", "int", "string"] },
+          "initial": {},
+          "domain": {
+            "description": "For string/int: admissible values used by entailment checking",
+            "type": "array"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "input_fields": {
+      "type": "object",
+      "description": "Per input-event-category fields usable in guards: category -> {field: domain}",
+      "additionalProperties": { "type": "object" }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "protocol_phase"],
+        "properties": {
+          "id": { "type": "string" },
+          "protocol_phase": { "type": "string" },
+          "control_locations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["file", "function"],
+              "properties": {
+                "file": { "type": "string" },
+                "function": { "type": "string" },
+                "line_start": { "type": "integer" },
+                "line_end": { "type": "integer" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "persistent_predicates": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "abstraction_version": { "type": "integer" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_state", "input_event", "guard", "target_state",
+          "source_locations", "variable_updates", "output_events",
+          "rfc_evidence", "validation_status", "trace_id"
+        ],
+        "properties": {
+          "source_state": { "type": "string" },
+          "input_event": { "type": "string" },
+          "guard": {
+            "description": "Structured predicate over persistent vars and input fields; true when null",
+            "oneOf": [{ "type": "null" }, { "type": "object" }, { "type": "string" }]
+          },
+          "target_state": { "type": "string" },
+          "source_locations": { "type": "array", "items": { "type": "string" } },
+          "variable_updates": {
+            "type": "object",
+            "description": "var -> {set: value} | {add: int} | {copy: var}"
+          },
+          "output_events": { "type": "array", "items": { "type": "string" } },
+          "rfc_evidence": { "type": "array", "items": { "type": "string" } },
+          "validation_status": {
+            "description": "spec-refined transitions validated against the implementation by replay; violated_in_impl means the implementation deviates from the (spec-conform) refined transition - a confirmed defect",
+            "enum": ["initial", "verified", "violated_in_impl", "unvalidated", "infeasible"]
+          },
+          "trace_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

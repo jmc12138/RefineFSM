@@ -1,0 +1,67 @@
+# RefineFSM property templates for the one-layer-up alert boundary target
+# (target #5, tlslite-alert). Same safety fragment as the other targets: a
+# reachable transition with `event`, an output in `forbid_outputs` and no
+# required guard is a counterexample.
+#
+# This is the CLASS-side property - the ALERT-level half of tlslite-ng
+# #469. Target #3's property (properties-tlslite.yaml) forbids the ACCEPT
+# outputs: its defect ledger owns delivery deviations (undefined versions
+# delivered, heartbeat delivered). THIS property forbids the WRONG ALERT
+# CLASSES: at this boundary the rejection class is a first-class observable
+# (the alert the implementation actually composes and sends), so
+# record_overflow / illegal_parameter as the outcome for an
+# undefined-content-type record can be forbidden DIRECTLY - no reject_class
+# excerpt machinery needed (see rfc_excerpts_tlslite-alert.yaml for why
+# mapping one here would misfire).
+#
+# Consequence for probe semantics: `accepted` in the audit context means
+# "an output this property forbids was observed", so the three
+# wrong-class probes (undefined content types surfacing as
+# illegal_parameter / record_overflow alerts) are accept-path violations of
+# the content_types limit, escalate as RawAlertRecord transitions carrying
+# the observed alert, and the model checker firing THIS property on those
+# transitions turns them into replay-confirmed defects. Undefined-version
+# and truncated-header probes still run (same synthesis family as target
+# #3) but their outcomes (delivery / abrupt close) are not in THIS
+# property's forbid list - they audit compliant here and stay defects in
+# target #3's ledger, one boundary down.
+
+properties:
+  - id: undefined-type-alert-class
+    rfc: "RFC 5246 section 6.2.1"
+    statement: "A record whose content type is not one of the defined types MUST be rejected with the unexpected_message alert (RFC 5246 section 7.2.2); composing record_overflow or illegal_parameter for such a record (tlslite-ng #469) violates the clause"
+    # the property watches the RAW input event: a synthesized probe whose
+    # observed alert is one of the forbidden classes escalates into a
+    # RawAlertRecord transition, and the model checker firing THIS property
+    # on that transition is what turns the probe hit into a replay-confirmed
+    # defect (ever_seen key = event + valuation). Initially RawAlertRecord
+    # has no transitions - the vacuity check keeps the property ready
+    # because probe_synthesis is configured (and the anchored adesc-carrier
+    # events make both forbid_outputs producible by the lifted model).
+    event: RawAlertRecord
+    forbid_outputs: [record_overflow_alert, illegal_parameter_alert]
+    version_mode: "TLS 1.2 record layer one level up, no cipher state"
+    environment:
+      - single connection, fresh real TLSRecordLayer read path per replay run
+      - the alert-composition layer only: handshake sequencing is out of scope
+      - the sent alert is observed on the transport (wire), not only as TLSLocalAlert
+    probe_synthesis:
+      event: RawAlertRecord
+      # conforming base record assembled from the excerpt limits (a defined
+      # content type, the required major version, a minimal body) - every
+      # synthesized probe varies ONE field away from it
+      base: {ctype: 22, vmaj: 3, vmin: 3, dlen: 4}
+      # excerpt limit key -> RawAlertRecord field the synthesizer varies.
+      # NO length mapping: this excerpt deliberately carries no length limit
+      # (record_overflow is the RFC-NAMED class for genuinely over-long
+      # records; with record_overflow_alert forbidden by this property, a
+      # length limit would turn the correct overlong rejection into a false
+      # defect - see rfc_excerpts_tlslite-alert.yaml)
+      field_map:
+        content_types: ctype
+        version_major: vmaj
+        header_bytes: truncate   # encoder directive: truncate the record to N bytes
+      # generic minimal shapes the limits never name: a zero-valued record
+      # (the zero-length handshake record surfaces as unexpected_message -
+      # the MANDATED class - and must stay compliant)
+      zero_fields: [dlen]

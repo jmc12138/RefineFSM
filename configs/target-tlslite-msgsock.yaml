@@ -1,0 +1,174 @@
+# RefineFSM target configuration #6: the REAL tlslite-ng MessageSocket
+# (vendored 0.8.2), driven through targets/tlslite_ng/msgsock_harness.py
+# (adapter pattern, same discipline as targets #3/#4/#5: the adapter only
+# translates between wire bytes and the real MessageSocket.recvMessage()
+# outcomes). This is the MESSAGE-level read boundary where record parsing
+# (target #3's layer), defragmentation (target #4's class) and the
+# unfragmented pass-through dispatch compose - and the defining dispatch
+# ``header.type in self.unfragmentedDataTypes`` is the branch the
+# cross-module constant folding change lifts (its initializer folds
+# ContentType.* from the vendored constants.py; this adapter restates it
+# with the REAL constants, folded at render time - no protocol knowledge
+# re-typed by hand).
+
+name: tlslite-msgsock
+protocol: TLS-1.2-message-read-boundary
+implementation: tlslite-ng-python
+version:
+  commit: "0.8.2"
+  tag: "pypi-0.8.2"
+
+source:
+  entry_file: "../targets/tlslite_ng/msgsock_harness.py"
+  entry_function: "handle_record"
+  scope_depth: 2
+  input_field_vars:
+    # local outcome carriers -> input field names. `mtype -> ctype` is a
+    # NON-identity alias (3.1): the harness dispatches on the real yielded
+    # header's type while events/probes talk about `ctype`
+    kind: kind            # outcome class (message/buffered/abrupt/overflow/malformed)
+    mtype: ctype          # REAL type of the delivered message header
+
+driver:
+  script: "../targets/tlslite_ng/msgsock_driver.py"
+  input_encoder: "encode_event"
+
+phases: [EMPTY, DELIVERED, PENDING]
+initial_phase: EMPTY
+phase_anchors:
+  EMPTY: [handle_record]
+  DELIVERED: [handle_record]
+  PENDING: [handle_record]
+
+events:
+  - name: AppDataRecord
+    direction: in
+    category: data
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: ctype, value: 23}
+  - name: HeartbeatRecord
+    direction: in
+    category: data
+    rfc_clause: "RFC 5246 section 6.2.1"
+    # carriers speak the FIELD name (the alias map's target), not the local:
+    # input_field_vars maps mtype -> ctype, and event_by_carrier matches on
+    # the field the rendered guards talk about
+    carrier: {var: ctype, value: 24}
+  - name: MessageRecord
+    direction: in
+    category: data
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "message"}
+  - name: BufferedRecord
+    direction: in
+    category: flow
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "buffered"}
+  - name: AbruptRecord
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "abrupt"}
+  - name: OverflowRecord
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "overflow"}
+  - name: MalformedRecord
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "malformed"}
+  - name: RawMsgRecord
+    direction: in
+    category: raw
+    rfc_clause: "RFC 5246 section 6.2.1"
+    # raw wire abstraction for GENERATIVE probing (backlog 2.1): no adapter
+    # branch anchors it (unanchored by design - it is the input space, not
+    # an outcome); boundary probes are synthesized from the excerpt limits
+    # and replayed through the real MessageSocket path. dlen declares the
+    # record payload length (8 = the complete client_hello-shaped body,
+    # delivered same-call; 0 = header-only, clean abrupt).
+    fields:
+      ctype: [0, 19, 20, 21, 22, 23, 24, 25, 255]
+      vmaj: [0, 2, 3, 4, 255]
+      vmin: [3]
+      dlen: [0, 8]
+
+outputs:
+  - {method: pass_unfragmented, event: unfragmented_passthrough, observable: true}
+  - {method: deliver_defragmented, event: message_delivered, observable: true}
+  - {method: buffer_message, event: message_buffered, observable: true}
+  - {method: close_abrupt, event: abrupt_close, observable: true}
+  - {method: reject_overflow, event: record_overflow_rejected, observable: true}
+  - {method: reject_malformed, event: illegal_parameter_rejected, observable: true}
+  - {method: fail_unexpected, event: unexpected_failure, observable: true}
+
+analysis:
+  max_iterations: 5
+  max_depth: 8
+
+triage:
+  phase_var: phase
+  # reject-class vocabulary: observable events AND emitter method names
+  # (exact-match in the classifier - name both forms, as targets #3/#5 do)
+  reject_outputs: [rejected, ignored, reject, ignore,
+                   abrupt_close, unexpected_failure,
+                   close_abrupt, fail_unexpected]
+  emitter_prefixes: [deliver, send, ignore, close, fail, accept, reject,
+                     pass, buffer, emit]
+
+# the harness keeps ONE real MessageSocket across calls (defragmenter state
+# IS the protocol state - mirrored by the `phase` projection); the sock and
+# socket-layer handles are transport plumbing, not protocol state
+variables:
+  exclude: []
+
+# vendored-source audit anchors (backlog 2.4): the index covers
+# msgsock_harness.py only, so the REAL decision sites would never be shown
+# to the auditor. These attach the vendored implementation's own source for
+# the OBSERVED outcome (paths relative to this config; function names are
+# AST-located).
+audit_anchors:
+  - match_outputs: [unfragmented_passthrough]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/messagesocket.py
+        function: MessageSocket.recvMessage
+        why: "THE unfragmented pass-through dispatch - header.type in self.unfragmentedDataTypes (appdata/heartbeat) yields the record directly; the initializer folds ContentType.* from constants.py (the import-folding pilot)"
+      - file: ../targets/tlslite_ng/tlslite/messagesocket.py
+        function: MessageSocket.__init__
+        why: "unfragmentedDataTypes initializer - the cross-module constants the membership folds"
+  - match_outputs: [message_delivered]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/messagesocket.py
+        function: MessageSocket.recvMessage
+        why: "fragmented types take the defragmenter round-trip: add_data then get_message delivers with a RecordHeader3().create(_lastRecordVersion, type, 0) header (length-0 quirk)"
+      - file: ../targets/tlslite_ng/tlslite/defragmenter.py
+        function: Defragmenter.get_message
+        why: "delivers only once a message is COMPLETE per the registration sizes"
+  - match_outputs: [message_buffered]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/defragmenter.py
+        function: Defragmenter.add_data
+        why: "persists an incomplete fragment across calls (the stateful path); no payload-size cap at THIS layer (target #4's no-cap finding composes here)"
+  - match_outputs: [abrupt_close]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/recordlayer.py
+        function: RecordSocket.recv
+        why: "end-of-stream on a drained transport raises TLSAbruptCloseError - no alert is composed"
+  - match_outputs: [record_overflow_rejected, illegal_parameter_rejected]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/recordlayer.py
+        function: RecordLayer.recvRecord
+        why: "the record layer's RAW exceptions propagate through recvMessage uncaught: TLSIllegalParameterException for undefined content types, TLSRecordOverflow for SSLv2-reinterpreted lengths (the #469 locus one layer down)"
+
+replay:
+  timeout_s: 20
+  observable_keys: [out, content_type, version, reason]
+
+llm:
+  backend: deterministic     # "openai-compat" for a real endpoint
+
+build:
+  language: python
+  entry_class: MessageSocketHarness

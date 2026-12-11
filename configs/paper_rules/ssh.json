@@ -1,0 +1,21 @@
+{
+  "protocol": "ssh",
+  "field_rules": [
+    {
+      "id": "ssh.unknown_message_unimplemented",
+      "protocol": "ssh",
+      "field": "unknown",
+      "legal": [],
+      "required_alert": "unimplemented",
+      "fatal": false,
+      "description": "RFC 4253 §11.4: an unrecognized message type must be answered with SSH_MSG_UNIMPLEMENTED (or a disconnect), not silently queued",
+      "clause": {
+        "document": "RFC 4253",
+        "section": "11.4",
+        "quote": "If an implementation receives a message type it does not recognize, it MUST respond with SSH_MSG_UNIMPLEMENTED."
+      }
+    }
+  ],
+  "transition_rules": [],
+  "replay_rules": []
+}

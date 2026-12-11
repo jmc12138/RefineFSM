@@ -1,0 +1,16 @@
+{
+  "source_host": "H200 (10 real C protocol stacks: OpenSSL, wolfSSL 5.1.1, Mbed TLS 3.6.2, GnuTLS 3.8.9, s2n-tls 1.5.14, LibreSSL 4.0.0, OpenSSH 9.9p1, Dropbear 2024.86, libssh 0.11.2, libssh2 1.11.1)",
+  "aggregate": {
+    "total_branches_parsed": 14984,
+    "field_guarded_branches": 7000,
+    "single_field_branches": 5199,
+    "single_field_share_pct": 74.27,
+    "single_field_miss_rate_pct": 25.73,
+    "two_field_branches": 1299,
+    "two_field_share_pct": 18.56,
+    "pairwise_recovery_of_multifield_pct": 72.13,
+    "combined_1f_plus_2f_coverage_pct": 92.83,
+    "three_plus_field_residual_branches": 502,
+    "three_plus_field_residual_pct": 7.17
+  }
+}

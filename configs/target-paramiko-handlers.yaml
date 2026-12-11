@@ -1,0 +1,165 @@
+# RefineFSM target configuration #8: the REAL paramiko 5.0.0 pre-auth
+# handler table (vendored under targets/paramiko/), driven through
+# targets/paramiko/paramiko_harness.py (adapter pattern, same discipline as
+# targets #3-#7: the adapter only translates between crafted messages and
+# the real Transport._handler_table outcomes). This is the DICT-TABLE
+# dispatch boundary (§6 step 5, the last real-target item): the table is a
+# per-instance bound-method dict (transport.py:551), dispatched here
+# DIRECTLY per entry (§5's own "driving handlers directly" proposal,
+# disclosed) - the run()-only branches (IGNORE/DEBUG skip, DISCONNECT
+# break, kex-range routing, the UNIMPLEMENTED fallthrough) are out of the
+# model.
+
+name: paramiko-handlers
+protocol: SSH-2.0-preauth-dispatch
+implementation: paramiko-python
+version:
+  commit: "5.0.0"
+  tag: "wheel-5.0.0"
+
+source:
+  entry_file: "../targets/paramiko/paramiko_harness.py"
+  entry_function: "handle_packet"
+  scope_depth: 2
+  input_field_vars:
+    # local outcome carriers -> input field names (identity map, the shape
+    # 3.1 made cheap)
+    kind: kind            # disposition (ok/crashed/error/not_in_table)
+    detail: mtype         # sent message type, or the exception class name
+
+driver:
+  script: "../targets/paramiko/paramiko_driver.py"
+  input_encoder: "encode_event"
+
+phases: [ESTABLISHING, DELIVERED, ALERTED]
+initial_phase: ESTABLISHING
+phase_anchors:
+  ESTABLISHING: [handle_packet]
+  DELIVERED: [handle_packet]
+  ALERTED: [handle_packet]
+
+events:
+  # carriers speak the FIELD name after the alias map (detail -> mtype),
+  # not the local - event_by_carrier matches on the field the rendered
+  # guards talk about (the target #6 lesson)
+  - name: GlobalRequestWantReply
+    direction: in
+    category: data
+    rfc_clause: "RFC 4254 section 4"
+    carrier: {var: mtype, value: 82}
+  - name: ChannelOpenPreAuth
+    direction: in
+    category: data
+    rfc_clause: "RFC 4254 section 5"
+    carrier: {var: mtype, value: 92}
+  - name: KexInitMinimal
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 4253 section 7.1"
+    carrier: {var: mtype, value: 20}
+  - name: NewKeysPreKex
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 4253 section 7.9"
+    carrier: {var: kind, value: "crashed"}
+  - name: ExtInfoWellFormed
+    direction: in
+    category: data
+    rfc_clause: "RFC 8308"
+    carrier: {var: kind, value: "ok"}
+  - name: UnknownType
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 4253 section 11.4"
+    carrier: {var: kind, value: "not_in_table"}
+  - name: RawPacket
+    direction: in
+    category: raw
+    rfc_clause: "RFC 4253 section 7.9"
+    # raw abstraction for GENERATIVE probing: byte 0 = SSH message type,
+    # rest = the message body. pad feeds extra bytes onto a NEWKEYS
+    # message (RFC 4253: NEWKEYS carries no data - pad > 0 is
+    # nonconforming and probes the crash shape).
+    fields:
+      ptype: [21, 80, 90, 97, 98]
+      want_reply: [0, 1]
+      pad: [0, 1]
+
+outputs:
+  - {method: handler_silent, event: handler_silent, observable: true}
+  - {method: request_failure_sent, event: request_failure_sent, observable: true}
+  - {method: channel_open_failure_sent, event: channel_open_failure_sent, observable: true}
+  - {method: kex_init_sent, event: kex_init_sent, observable: true}
+  - {method: handler_crashed, event: handler_crashed, observable: true}
+  - {method: handler_error, event: handler_error, observable: true}
+  - {method: not_in_table, event: not_in_table, observable: true}
+  - {method: fail_unexpected, event: unexpected_failure, observable: true}
+
+analysis:
+  max_iterations: 5
+  max_depth: 8
+
+triage:
+  phase_var: phase
+  # reject-class vocabulary: observable events AND emitter method names
+  # (exact-match in the classifier - name both forms, as targets #3-#7 do)
+  reject_outputs: [rejected, ignored, reject, ignore,
+                   handler_crashed, handler_error, not_in_table,
+                   abrupt_close, unexpected_failure,
+                   request_failure_sent, channel_open_failure_sent,
+                   handler_crashed, handler_error, not_in_table,
+                   fail_unexpected]
+  emitter_prefixes: [deliver, send, ignore, close, fail, accept, reject,
+                     handler, not, kex, channel, request, remote, emit]
+
+variables:
+  exclude: []
+
+# vendored-source audit anchors (backlog 2.4): the index covers
+# paramiko_harness.py only, so the REAL decision sites would never be shown
+# to the auditor. These attach the vendored implementation's own source for
+# the OBSERVED outcome (paths relative to this config; function names are
+# AST-located - the handlers are Transport methods).
+audit_anchors:
+  - match_outputs: [request_failure_sent]
+    anchors:
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport._parse_global_request
+        why: "pre-auth global request with want_reply composes MSG_REQUEST_FAILURE (RFC 4254 section 4)"
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport._ensure_authed
+        why: "the auth gate - client mode keeps it open, so the table handlers really run pre-auth"
+  - match_outputs: [channel_open_failure_sent]
+    anchors:
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport._parse_channel_open
+        why: "pre-auth channel open rejected with CHANNEL_OPEN_FAILURE, administratively prohibited (RFC 4254 section 5)"
+  - match_outputs: [handler_crashed]
+    anchors:
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport._parse_newkeys
+        why: "premature NEWKEYS does a bare kex-engine lookup that raises a RAW KeyError - an unwrapped crash, not the RFC 4253-mandated DISCONNECT"
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport.run
+        why: "in the real loop this exception would kill the dispatch thread - the crash class the harness keeps distinct from SSHException"
+  - match_outputs: [kex_init_sent]
+    anchors:
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport._negotiate_keys
+        why: "negotiate_keys sends our kexinit then rejects incompatible peers with IncompatiblePeer"
+  - match_outputs: [handler_silent]
+    anchors:
+      - file: ../targets/paramiko/paramiko/transport.py
+        function: Transport.__init__
+        why: "the per-instance 9-entry bound-method table - the dict-dispatch this slice lifts"
+
+replay:
+  timeout_s: 30
+  observable_keys: [out, content_type, wire, reason]
+
+llm:
+  backend: deterministic     # "openai-compat" for a real endpoint
+
+build:
+  language: python
+  entry_class: ParamikoHandlerHarness

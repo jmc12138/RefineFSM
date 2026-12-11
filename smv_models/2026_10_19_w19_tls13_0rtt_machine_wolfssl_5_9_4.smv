@@ -1,0 +1,115 @@
+-- RefineFSM Mealy-to-Kripke NuSMV Model: 2026_10_19_w19_tls13_0rtt_machine_wolfssl_5_9_4
+-- Protocol: tls13 | States: 2 | Alphabet: 4 | Transitions: 4
+-- Composite Kripke state: (fsm_state, in_sym, out_sym, sigma_snap, V_state)
+-- Output label legend:
+--   OUT_0 = [('out', 'alert51')]
+--   OUT_1 = [('out', 'mismatch:expreject|gotok')]
+--   OUT_2 = [('out', 'ok')]
+
+MODULE main
+VAR
+  fsm_state : {Q_m0, Q_sink};
+  act : {IN_bad, IN_ed, IN_r1, IN_replay};
+  in_sym : {IN_INIT, IN_bad, IN_ed, IN_r1, IN_replay};
+  out_sym : {OUT_NONE, OUT_0, OUT_1, OUT_2};
+  sigma_snap : {SIG_init, SIG_sigma_unused};
+  -- History monitor booleans (pure-future equivalents of past-time O predicates)
+  hist_cert_req : boolean;
+  hist_kex_ok : boolean;
+  hist_fin_ok : boolean;
+  hist_pha_cert_ok : boolean;
+  hist_pha_cv_ok : boolean;
+  hist_newkeys_ok : boolean;
+  hist_valid_cv : boolean;
+
+ASSIGN
+  init(fsm_state) := Q_m0;
+  init(in_sym) := IN_INIT;
+  init(out_sym) := OUT_NONE;
+  init(sigma_snap) := SIG_init;
+  init(hist_cert_req) := FALSE;
+  init(hist_kex_ok) := FALSE;
+  init(hist_fin_ok) := FALSE;
+  init(hist_pha_cert_ok) := FALSE;
+  init(hist_pha_cv_ok) := FALSE;
+  init(hist_newkeys_ok) := FALSE;
+  init(hist_valid_cv) := FALSE;
+
+  next(fsm_state) := case
+    fsm_state = Q_m0 & act = IN_bad : Q_m0;
+    fsm_state = Q_m0 & act = IN_ed : Q_m0;
+    fsm_state = Q_m0 & act = IN_r1 : Q_m0;
+    fsm_state = Q_m0 & act = IN_replay : Q_m0;
+    TRUE : fsm_state;
+  esac;
+
+  next(in_sym) := act;
+
+  next(out_sym) := case
+    fsm_state = Q_m0 & act = IN_bad : OUT_0;
+    fsm_state = Q_m0 & act = IN_ed : OUT_2;
+    fsm_state = Q_m0 & act = IN_r1 : OUT_2;
+    fsm_state = Q_m0 & act = IN_replay : OUT_1;
+    TRUE : OUT_NONE;
+  esac;
+
+  next(sigma_snap) := case
+    fsm_state = Q_m0 & act = IN_bad : SIG_init;
+    fsm_state = Q_m0 & act = IN_ed : SIG_init;
+    fsm_state = Q_m0 & act = IN_r1 : SIG_init;
+    fsm_state = Q_m0 & act = IN_replay : SIG_init;
+    TRUE : sigma_snap;
+  esac;
+
+  next(hist_cert_req) := hist_cert_req | next(out_CertReq);
+  next(hist_kex_ok) := hist_kex_ok | next(step_kex_ok);
+  next(hist_fin_ok) := hist_fin_ok | next(step_fin_ok);
+  next(hist_pha_cert_ok) := hist_pha_cert_ok | next(step_pha_cert_ok);
+  next(hist_pha_cv_ok) := hist_pha_cv_ok | next(step_pha_cv_ok);
+  next(hist_newkeys_ok) := hist_newkeys_ok | next(step_newkeys_ok);
+  next(hist_valid_cv) := hist_valid_cv | next(step_valid_cv);
+
+DEFINE
+  ap_in_bad := (in_sym = IN_bad);
+  ap_in_ed := (in_sym = IN_ed);
+  ap_in_r1 := (in_sym = IN_r1);
+  ap_in_replay := (in_sym = IN_replay);
+  ap_out_OUT_0 := (out_sym = OUT_0);
+  ap_out_OUT_1 := (out_sym = OUT_1);
+  ap_out_OUT_2 := (out_sym = OUT_2);
+  out_alert := FALSE;
+  out_error := out_sym = OUT_1;
+  out_ok := (out_sym != OUT_NONE) & (out_sym = OUT_0 | out_sym = OUT_2);
+  out_silent_accept := FALSE;
+  out_CertReq := FALSE;
+  out_UserAuthSuccess := FALSE;
+  in_KexStep := FALSE;
+  in_Fin := FALSE;
+  in_Cert := FALSE;
+  in_PhaCert := FALSE;
+  in_PhaCV := FALSE;
+  in_PhaFin := FALSE;
+  in_KexInit := FALSE;
+  in_NewKeys := FALSE;
+  in_UserAuth := FALSE;
+  in_ValidCV := FALSE;
+  step_kex_ok := in_KexStep & out_ok;
+  step_fin_ok := in_Fin & out_ok;
+  step_pha_cert_ok := in_PhaCert & out_ok;
+  step_pha_cv_ok := in_PhaCV & out_ok;
+  step_pha_fin_ok := in_PhaFin & out_ok;
+  step_newkeys_ok := in_NewKeys & (out_ok | out_silent_accept);
+  step_valid_cv := in_ValidCV & out_ok;
+  val_hsDone_1 := (in_Fin & out_ok);
+  val_peerAuth_1 := FALSE;
+  val_auth_1 := FALSE;
+
+-- LTL Specifications (Past-time O form, Pure-future Weak-Until form, and History-Monitor form)
+-- [phi_1] (RFC 8446 Sec 4.4.2): Peer authentication requires prior CertificateRequest
+LTLSPEC NAME phi_1_past := G (val_peerAuth_1 -> O out_CertReq);
+LTLSPEC NAME phi_1_future := (G (!val_peerAuth_1)) | ((!val_peerAuth_1) U out_CertReq);
+LTLSPEC NAME phi_1_monitor := G (val_peerAuth_1 -> hist_cert_req);
+-- [phi_2] (RFC 8446 Sec 4.4): Handshake completion requires prior key establishment and verified peer Finished
+LTLSPEC NAME phi_2_past := G (val_hsDone_1 -> ((O step_kex_ok) & (O step_fin_ok)));
+LTLSPEC NAME phi_2_future := ((G (!val_hsDone_1)) | ((!val_hsDone_1) U step_kex_ok)) & ((G (!val_hsDone_1)) | ((!val_hsDone_1) U step_fin_ok));
+LTLSPEC NAME phi_2_monitor := G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok));

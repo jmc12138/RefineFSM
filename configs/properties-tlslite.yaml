@@ -1,0 +1,45 @@
+# RefineFSM property templates for the tlslite-ng record-layer target.
+# Same safety fragment as the demo targets: a reachable transition with
+# `event`, an output in `forbid_outputs` and no required guard is a
+# counterexample.
+#
+# GENERATIVE probing (backlog 2.1): this file no longer carries handwritten
+# probe shapes - the (9,9) witness was authored here with prior knowledge of
+# the defect, which bounded discovery to curated shapes. Boundary probes are
+# now SYNTHESIZED from the machine-readable limits in
+# rfc_excerpts_tlslite-ng.yaml (adjacent/boundary/extreme/zero values, one
+# field at a time from a conforming base record) and replayed through the
+# real layer; the audit anchors are derived from the probe itself (field,
+# value, model-field guard encoding). Whether the pipeline still finds the
+# version deviation end-to-end is an empirical question the run answers.
+
+properties:
+  - id: invalid-record-rejected
+    rfc: "RFC 5246 section 6.2.1"
+    statement: "Records whose header the record layer cannot map to a defined TLS record (unknown content type, undefined version, declared length above the maximum, truncated header) MUST be rejected, not accepted and processed"
+    # the property watches the RAW input event: a synthesized probe that the
+    # real layer accepts escalates into a RawRecord transition, and the model
+    # checker firing THIS property on that transition is what turns the probe
+    # hit into a replay-confirmed defect (ever_seen key = event + valuation).
+    # Initially RawRecord has no transitions - the vacuity check keeps the
+    # property ready because probe_synthesis is configured.
+    event: RawRecord
+    forbid_outputs: [handshake_accepted, appdata_accepted, alert_accepted, ccs_ignored, other_accepted]
+    version_mode: "TLS 1.2 record layer, no cipher state"
+    environment:
+      - single connection, fresh real RecordLayer per replay run
+      - record layer only: handshake sequencing is out of scope for this slice
+    probe_synthesis:
+      event: RawRecord
+      # conforming base record assembled from the excerpt limits (a defined
+      # content type, the required major version, a minimal body) - every
+      # synthesized probe varies ONE field away from it
+      base: {ctype: 22, vmaj: 3, vmin: 3, dlen: 4}
+      # excerpt limit key -> RawRecord field the synthesizer varies
+      field_map:
+        version_major: vmaj
+        length: dlen
+        content_types: ctype
+        header_bytes: truncate   # encoder directive: truncate the record to N bytes
+      # generic minimal shapes the limits never name: a zero-valued record
+      zero_fields: [dlen]

@@ -1,0 +1,446 @@
+{
+ "target": "tlslite-msgsock",
+ "provenance": {
+  "source_run": "ref-tlslite-msgsock--full--r01",
+  "final_model_hash": "30a94b66e6e15573ec08c3fd97b9a922",
+  "method": "spec-side reference = guards-normalized final model of the validated converged run (replay-confirmed defects, pinned hash); mechanical normalization only (flatten/dedupe/sort), no semantic rewriting; dead-conjunction artifacts kept verbatim as requirement carriers",
+  "review": "hand-checked against the target's RFC excerpts 2026-10-10, single reviewer - §9.1 dual annotation is future work",
+  "note": "v13 step4 fix (2026-10-11): rebuilt WITH variables/input_fields for the expert-seeds ablation; the earlier 23:05 rebuild predated the build_reference.py variables edit and silently dropped them; source = regenerated deterministic run, pin asserted equal"
+ },
+ "states": [
+  "EMPTY",
+  "DELIVERED",
+  "PENDING"
+ ],
+ "variables": {
+  "_ms": {
+   "type": "int",
+   "initial": 0,
+   "domain": [
+    0,
+    1,
+    2,
+    3,
+    1000
+   ]
+  },
+  "_sock": {
+   "type": "int",
+   "initial": 0,
+   "domain": [
+    0,
+    1,
+    2,
+    3,
+    1000
+   ]
+  },
+  "phase": {
+   "type": "string",
+   "initial": "EMPTY",
+   "domain": [
+    "EMPTY",
+    "DELIVERED",
+    "PENDING"
+   ]
+  }
+ },
+ "input_fields": {
+  "ctype": {
+   "domain": [
+    23,
+    24,
+    0,
+    19,
+    20,
+    21,
+    22,
+    25,
+    255
+   ],
+   "events": [
+    "AppDataRecord",
+    "HeartbeatRecord",
+    "RawMsgRecord"
+   ],
+   "value_of": {
+    "AppDataRecord": 23,
+    "HeartbeatRecord": 24
+   }
+  },
+  "kind": {
+   "domain": [
+    "message",
+    "buffered",
+    "abrupt",
+    "overflow",
+    "malformed"
+   ],
+   "events": [
+    "MessageRecord",
+    "BufferedRecord",
+    "AbruptRecord",
+    "OverflowRecord",
+    "MalformedRecord"
+   ],
+   "value_of": {
+    "MessageRecord": "message",
+    "BufferedRecord": "buffered",
+    "AbruptRecord": "abrupt",
+    "OverflowRecord": "overflow",
+    "MalformedRecord": "malformed"
+   }
+  },
+  "vmaj": {
+   "domain": [
+    0,
+    2,
+    3,
+    4,
+    255
+   ],
+   "events": [
+    "RawMsgRecord"
+   ],
+   "value_of": {}
+  },
+  "vmin": {
+   "domain": [
+    3
+   ],
+   "events": [
+    "RawMsgRecord"
+   ],
+   "value_of": {}
+  },
+  "dlen": {
+   "domain": [
+    0,
+    8
+   ],
+   "events": [
+    "RawMsgRecord"
+   ],
+   "value_of": {}
+  }
+ },
+ "transitions": [
+  {
+   "event": "MessageRecord",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "in",
+      "value": [
+       23,
+       24
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    "message_delivered"
+   ],
+   "updates": {
+    "phase": {
+     "set": "DELIVERED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "AppDataRecord",
+   "guard": [],
+   "outputs": [
+    "unfragmented_passthrough"
+   ],
+   "updates": {
+    "phase": {
+     "set": "DELIVERED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "HeartbeatRecord",
+   "guard": [],
+   "outputs": [
+    "unfragmented_passthrough"
+   ],
+   "updates": {
+    "phase": {
+     "set": "DELIVERED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "BufferedRecord",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "message"
+     }
+    }
+   ],
+   "outputs": [
+    "message_buffered"
+   ],
+   "updates": {
+    "phase": {
+     "set": "PENDING"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "AbruptRecord",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "buffered"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "message"
+     }
+    }
+   ],
+   "outputs": [
+    "abrupt_close"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "OverflowRecord",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "abrupt"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "buffered"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "message"
+     }
+    }
+   ],
+   "outputs": [
+    "record_overflow_rejected"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "MalformedRecord",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "abrupt"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "buffered"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "message"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "overflow"
+     }
+    }
+   ],
+   "outputs": [
+    "illegal_parameter_rejected"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "RawMsgRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 8
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 2
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_delivered"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawMsgRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 8
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 4
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_delivered"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawMsgRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 8
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_delivered"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawMsgRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 22
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 8
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 255
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "message_delivered"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  }
+ ]
+}

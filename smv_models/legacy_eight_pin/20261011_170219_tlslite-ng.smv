@@ -1,0 +1,26 @@
+MODULE main
+  VAR
+    phase : {ESTABLISHING, APPDATA, ALERTED};
+    input_event : {Alert, AppData, ChangeCipherSpec, Handshake, InvalidRecord, OverlongRecord, RawRecord};
+    input_ctype : 0..255;
+    input_dlen : 0..18433;
+    input_reason : {overflow, short, bad_type, over_max, bad_version};
+    input_rtype : 20..23;
+    input_vmaj : 0..255;
+    input_vmin : 3..3;
+  ASSIGN
+    init(phase) := ESTABLISHING;
+  TRANS
+    (input_event = Alert) -> (((!(input_rtype = 23) & !(input_rtype = 22)) & next(phase) = ALERTED))
+  TRANS
+    (input_event = AppData) -> ((TRUE & next(phase) = APPDATA))
+  TRANS
+    (input_event = ChangeCipherSpec) -> (((!(input_rtype = 23) & !(input_rtype = 22) & !(input_rtype = 21)) & next(phase) = phase))
+  TRANS
+    (input_event = Handshake) -> ((!(input_rtype = 23) & next(phase) = phase))
+  TRANS
+    (input_event = InvalidRecord) -> (((!(input_rtype = 23) & !(input_rtype = 22) & !(input_rtype = 21) & !(input_rtype = 20) & !(input_reason = overflow)) & next(phase) = phase))
+  TRANS
+    (input_event = OverlongRecord) -> (((!(input_rtype = 23) & !(input_rtype = 22) & !(input_rtype = 21) & !(input_rtype = 20)) & next(phase) = phase))
+  TRANS
+    (input_event = RawRecord) -> (((input_ctype = 22 & input_dlen = 4 & input_vmaj = 2 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_dlen = 4 & input_vmaj = 4 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_dlen = 4 & input_vmaj = 0 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_dlen = 4 & input_vmaj = 255 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 24 & input_dlen = 4 & input_vmaj = 3 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 255 & input_dlen = 4 & input_vmaj = 3 & input_vmin = 3) & next(phase) = phase))

@@ -1,0 +1,207 @@
+-- RefineFSM Mealy-to-Kripke NuSMV Model: v3_openssh_ssh_bounded
+-- Protocol: ssh | States: 8 | Alphabet: 8 | Transitions: 32
+-- Composite Kripke state: (fsm_state, in_sym, out_sym, sigma_snap, V_state)
+-- Output label legend:
+--   OUT_0 = KEXINIT
+--   OUT_1 = KEXINIT+UNIMPLEMENTED
+--   OUT_2 = KEX_ECDH_REPLY+NEWKEYS
+--   OUT_3 = NO_RESPONSE
+--   OUT_4 = SESSION_ENDED
+--   OUT_5 = UNIMPLEMENTED
+
+MODULE main
+VAR
+  fsm_state : {Q_b0, Q_b1, Q_b2, Q_b3, Q_b4, Q_b5, Q_b6, Q_b7};
+  act : {IN_ChannelOpenSession, IN_KexEcdhInit, IN_KexInit, IN_NewKeys, IN_ServiceRequest, IN_UnknownMessage, IN_UserAuthPublicKeyQuery, IN_UserAuthPublicKeySigned};
+  in_sym : {IN_INIT, IN_ChannelOpenSession, IN_KexEcdhInit, IN_KexInit, IN_NewKeys, IN_ServiceRequest, IN_UnknownMessage, IN_UserAuthPublicKeyQuery, IN_UserAuthPublicKeySigned};
+  out_sym : {OUT_NONE, OUT_0, OUT_1, OUT_2, OUT_3, OUT_4, OUT_5};
+  sigma_snap : {SIG_init, SIG_sigma_unused};
+  -- History monitor booleans (pure-future equivalents of past-time O predicates)
+  hist_cert_req : boolean;
+  hist_kex_ok : boolean;
+  hist_fin_ok : boolean;
+  hist_pha_cert_ok : boolean;
+  hist_pha_cv_ok : boolean;
+  hist_newkeys_ok : boolean;
+  hist_valid_cv : boolean;
+
+ASSIGN
+  init(fsm_state) := Q_b0;
+  init(in_sym) := IN_INIT;
+  init(out_sym) := OUT_NONE;
+  init(sigma_snap) := SIG_init;
+  init(hist_cert_req) := FALSE;
+  init(hist_kex_ok) := FALSE;
+  init(hist_fin_ok) := FALSE;
+  init(hist_pha_cert_ok) := FALSE;
+  init(hist_pha_cv_ok) := FALSE;
+  init(hist_newkeys_ok) := FALSE;
+  init(hist_valid_cv) := FALSE;
+
+  next(fsm_state) := case
+    fsm_state = Q_b0 & act = IN_ChannelOpenSession : Q_b3;
+    fsm_state = Q_b0 & act = IN_KexEcdhInit : Q_b2;
+    fsm_state = Q_b0 & act = IN_KexInit : Q_b1;
+    fsm_state = Q_b0 & act = IN_NewKeys : Q_b2;
+    fsm_state = Q_b0 & act = IN_ServiceRequest : Q_b2;
+    fsm_state = Q_b0 & act = IN_UnknownMessage : Q_b3;
+    fsm_state = Q_b0 & act = IN_UserAuthPublicKeyQuery : Q_b3;
+    fsm_state = Q_b0 & act = IN_UserAuthPublicKeySigned : Q_b3;
+    fsm_state = Q_b1 & act = IN_ChannelOpenSession : Q_b3;
+    fsm_state = Q_b1 & act = IN_KexEcdhInit : Q_b5;
+    fsm_state = Q_b1 & act = IN_KexInit : Q_b4;
+    fsm_state = Q_b1 & act = IN_NewKeys : Q_b4;
+    fsm_state = Q_b1 & act = IN_ServiceRequest : Q_b4;
+    fsm_state = Q_b1 & act = IN_UnknownMessage : Q_b3;
+    fsm_state = Q_b1 & act = IN_UserAuthPublicKeyQuery : Q_b3;
+    fsm_state = Q_b1 & act = IN_UserAuthPublicKeySigned : Q_b3;
+    fsm_state = Q_b2 & act = IN_ChannelOpenSession : Q_b3;
+    fsm_state = Q_b2 & act = IN_KexEcdhInit : Q_b4;
+    fsm_state = Q_b2 & act = IN_KexInit : Q_b6;
+    fsm_state = Q_b2 & act = IN_NewKeys : Q_b4;
+    fsm_state = Q_b2 & act = IN_ServiceRequest : Q_b4;
+    fsm_state = Q_b2 & act = IN_UnknownMessage : Q_b3;
+    fsm_state = Q_b2 & act = IN_UserAuthPublicKeyQuery : Q_b3;
+    fsm_state = Q_b2 & act = IN_UserAuthPublicKeySigned : Q_b3;
+    fsm_state = Q_b3 & act = IN_ChannelOpenSession : Q_b7;
+    fsm_state = Q_b3 & act = IN_KexEcdhInit : Q_b7;
+    fsm_state = Q_b3 & act = IN_KexInit : Q_b7;
+    fsm_state = Q_b3 & act = IN_NewKeys : Q_b7;
+    fsm_state = Q_b3 & act = IN_ServiceRequest : Q_b7;
+    fsm_state = Q_b3 & act = IN_UnknownMessage : Q_b7;
+    fsm_state = Q_b3 & act = IN_UserAuthPublicKeyQuery : Q_b7;
+    fsm_state = Q_b3 & act = IN_UserAuthPublicKeySigned : Q_b7;
+    TRUE : fsm_state;
+  esac;
+
+  next(in_sym) := act;
+
+  next(out_sym) := case
+    fsm_state = Q_b0 & act = IN_ChannelOpenSession : OUT_3;
+    fsm_state = Q_b0 & act = IN_KexEcdhInit : OUT_1;
+    fsm_state = Q_b0 & act = IN_KexInit : OUT_0;
+    fsm_state = Q_b0 & act = IN_NewKeys : OUT_1;
+    fsm_state = Q_b0 & act = IN_ServiceRequest : OUT_1;
+    fsm_state = Q_b0 & act = IN_UnknownMessage : OUT_3;
+    fsm_state = Q_b0 & act = IN_UserAuthPublicKeyQuery : OUT_3;
+    fsm_state = Q_b0 & act = IN_UserAuthPublicKeySigned : OUT_3;
+    fsm_state = Q_b1 & act = IN_ChannelOpenSession : OUT_3;
+    fsm_state = Q_b1 & act = IN_KexEcdhInit : OUT_2;
+    fsm_state = Q_b1 & act = IN_KexInit : OUT_5;
+    fsm_state = Q_b1 & act = IN_NewKeys : OUT_5;
+    fsm_state = Q_b1 & act = IN_ServiceRequest : OUT_5;
+    fsm_state = Q_b1 & act = IN_UnknownMessage : OUT_3;
+    fsm_state = Q_b1 & act = IN_UserAuthPublicKeyQuery : OUT_3;
+    fsm_state = Q_b1 & act = IN_UserAuthPublicKeySigned : OUT_3;
+    fsm_state = Q_b2 & act = IN_ChannelOpenSession : OUT_3;
+    fsm_state = Q_b2 & act = IN_KexEcdhInit : OUT_5;
+    fsm_state = Q_b2 & act = IN_KexInit : OUT_3;
+    fsm_state = Q_b2 & act = IN_NewKeys : OUT_5;
+    fsm_state = Q_b2 & act = IN_ServiceRequest : OUT_5;
+    fsm_state = Q_b2 & act = IN_UnknownMessage : OUT_3;
+    fsm_state = Q_b2 & act = IN_UserAuthPublicKeyQuery : OUT_3;
+    fsm_state = Q_b2 & act = IN_UserAuthPublicKeySigned : OUT_3;
+    fsm_state = Q_b3 & act = IN_ChannelOpenSession : OUT_4;
+    fsm_state = Q_b3 & act = IN_KexEcdhInit : OUT_4;
+    fsm_state = Q_b3 & act = IN_KexInit : OUT_4;
+    fsm_state = Q_b3 & act = IN_NewKeys : OUT_4;
+    fsm_state = Q_b3 & act = IN_ServiceRequest : OUT_4;
+    fsm_state = Q_b3 & act = IN_UnknownMessage : OUT_4;
+    fsm_state = Q_b3 & act = IN_UserAuthPublicKeyQuery : OUT_4;
+    fsm_state = Q_b3 & act = IN_UserAuthPublicKeySigned : OUT_4;
+    TRUE : OUT_NONE;
+  esac;
+
+  next(sigma_snap) := case
+    fsm_state = Q_b0 & act = IN_ChannelOpenSession : SIG_init;
+    fsm_state = Q_b0 & act = IN_KexEcdhInit : SIG_init;
+    fsm_state = Q_b0 & act = IN_KexInit : SIG_init;
+    fsm_state = Q_b0 & act = IN_NewKeys : SIG_init;
+    fsm_state = Q_b0 & act = IN_ServiceRequest : SIG_init;
+    fsm_state = Q_b0 & act = IN_UnknownMessage : SIG_init;
+    fsm_state = Q_b0 & act = IN_UserAuthPublicKeyQuery : SIG_init;
+    fsm_state = Q_b0 & act = IN_UserAuthPublicKeySigned : SIG_init;
+    fsm_state = Q_b1 & act = IN_ChannelOpenSession : SIG_init;
+    fsm_state = Q_b1 & act = IN_KexEcdhInit : SIG_init;
+    fsm_state = Q_b1 & act = IN_KexInit : SIG_init;
+    fsm_state = Q_b1 & act = IN_NewKeys : SIG_init;
+    fsm_state = Q_b1 & act = IN_ServiceRequest : SIG_init;
+    fsm_state = Q_b1 & act = IN_UnknownMessage : SIG_init;
+    fsm_state = Q_b1 & act = IN_UserAuthPublicKeyQuery : SIG_init;
+    fsm_state = Q_b1 & act = IN_UserAuthPublicKeySigned : SIG_init;
+    fsm_state = Q_b2 & act = IN_ChannelOpenSession : SIG_init;
+    fsm_state = Q_b2 & act = IN_KexEcdhInit : SIG_init;
+    fsm_state = Q_b2 & act = IN_KexInit : SIG_init;
+    fsm_state = Q_b2 & act = IN_NewKeys : SIG_init;
+    fsm_state = Q_b2 & act = IN_ServiceRequest : SIG_init;
+    fsm_state = Q_b2 & act = IN_UnknownMessage : SIG_init;
+    fsm_state = Q_b2 & act = IN_UserAuthPublicKeyQuery : SIG_init;
+    fsm_state = Q_b2 & act = IN_UserAuthPublicKeySigned : SIG_init;
+    fsm_state = Q_b3 & act = IN_ChannelOpenSession : SIG_init;
+    fsm_state = Q_b3 & act = IN_KexEcdhInit : SIG_init;
+    fsm_state = Q_b3 & act = IN_KexInit : SIG_init;
+    fsm_state = Q_b3 & act = IN_NewKeys : SIG_init;
+    fsm_state = Q_b3 & act = IN_ServiceRequest : SIG_init;
+    fsm_state = Q_b3 & act = IN_UnknownMessage : SIG_init;
+    fsm_state = Q_b3 & act = IN_UserAuthPublicKeyQuery : SIG_init;
+    fsm_state = Q_b3 & act = IN_UserAuthPublicKeySigned : SIG_init;
+    TRUE : sigma_snap;
+  esac;
+
+  next(hist_cert_req) := hist_cert_req | next(out_CertReq);
+  next(hist_kex_ok) := hist_kex_ok | next(step_kex_ok);
+  next(hist_fin_ok) := hist_fin_ok | next(step_fin_ok);
+  next(hist_pha_cert_ok) := hist_pha_cert_ok | next(step_pha_cert_ok);
+  next(hist_pha_cv_ok) := hist_pha_cv_ok | next(step_pha_cv_ok);
+  next(hist_newkeys_ok) := hist_newkeys_ok | next(step_newkeys_ok);
+  next(hist_valid_cv) := hist_valid_cv | next(step_valid_cv);
+
+DEFINE
+  ap_in_ChannelOpenSession := (in_sym = IN_ChannelOpenSession);
+  ap_in_KexEcdhInit := (in_sym = IN_KexEcdhInit);
+  ap_in_KexInit := (in_sym = IN_KexInit);
+  ap_in_NewKeys := (in_sym = IN_NewKeys);
+  ap_in_ServiceRequest := (in_sym = IN_ServiceRequest);
+  ap_in_UnknownMessage := (in_sym = IN_UnknownMessage);
+  ap_in_UserAuthPublicKeyQuery := (in_sym = IN_UserAuthPublicKeyQuery);
+  ap_in_UserAuthPublicKeySigned := (in_sym = IN_UserAuthPublicKeySigned);
+  ap_out_OUT_0 := (out_sym = OUT_0);
+  ap_out_OUT_1 := (out_sym = OUT_1);
+  ap_out_OUT_2 := (out_sym = OUT_2);
+  ap_out_OUT_3 := (out_sym = OUT_3);
+  ap_out_OUT_4 := (out_sym = OUT_4);
+  ap_out_OUT_5 := (out_sym = OUT_5);
+  out_alert := FALSE;
+  out_error := out_sym = OUT_1 | out_sym = OUT_3 | out_sym = OUT_4 | out_sym = OUT_5;
+  out_ok := (out_sym != OUT_NONE) & (out_sym = OUT_0 | out_sym = OUT_2);
+  out_silent_accept := out_sym = OUT_3;
+  out_CertReq := FALSE;
+  out_UserAuthSuccess := FALSE;
+  in_KexStep := in_sym = IN_KexEcdhInit | in_sym = IN_UserAuthPublicKeyQuery | in_sym = IN_UserAuthPublicKeySigned;
+  in_Fin := FALSE;
+  in_Cert := FALSE;
+  in_PhaCert := FALSE;
+  in_PhaCV := FALSE;
+  in_PhaFin := FALSE;
+  in_KexInit := in_sym = IN_KexInit;
+  in_NewKeys := in_sym = IN_NewKeys;
+  in_UserAuth := in_sym = IN_UserAuthPublicKeyQuery | in_sym = IN_UserAuthPublicKeySigned;
+  in_ValidCV := FALSE;
+  step_kex_ok := in_KexStep & out_ok;
+  step_fin_ok := in_Fin & out_ok;
+  step_pha_cert_ok := in_PhaCert & out_ok;
+  step_pha_cv_ok := in_PhaCV & out_ok;
+  step_pha_fin_ok := in_PhaFin & out_ok;
+  step_newkeys_ok := in_NewKeys & (out_ok | out_silent_accept);
+  step_valid_cv := in_ValidCV & out_ok;
+  val_hsDone_1 := (in_Fin & out_ok);
+  val_peerAuth_1 := FALSE;
+  val_auth_1 := FALSE;
+
+-- LTL Specifications (Past-time O form, Pure-future Weak-Until form, and History-Monitor form)
+-- [phi_4] (RFC 4253 Sec 7.3): KexInit blocks authentication until NewKeys takes effect
+LTLSPEC NAME phi_4_past := G (val_auth_1 -> O step_newkeys_ok);
+LTLSPEC NAME phi_4_future := (G (!val_auth_1)) | ((!val_auth_1) U step_newkeys_ok);
+LTLSPEC NAME phi_4_monitor := G (val_auth_1 -> hist_newkeys_ok);
+-- [phi_4_obl] (RFC 4253 Sec 7.3): After unauthenticated KexInit, auth does not succeed until NewKeys or error/disconnect
+LTLSPEC NAME phi_4_obl_future := G ((in_KexInit & !val_auth_1) -> ((G (!val_auth_1)) | ((!val_auth_1) U (in_NewKeys | out_error))));

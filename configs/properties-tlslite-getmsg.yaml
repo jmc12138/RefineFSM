@@ -1,0 +1,33 @@
+# Properties for target #7 (tlslite-getmsg): the EXPECTATION-DRIVEN dispatch
+# boundary. The property is the version-acceptance clause: the leniency
+# ledgered at the record boundary (target #3) and the message boundary
+# (target #6) composes a THIRD time here - a well-formed client_hello at a
+# record version outside TLS 1.2 is DELIVERED by the dispatcher.
+
+properties:
+  - id: invalid-version-delivered
+    rfc: "RFC 5246 section 6.2.1"
+    statement: >-
+      A TLS 1.2 record layer header carries version major 3 (RFC 5246
+      section 6.2.1); a record outside that version is not a TLS 1.2 record
+      and MUST NOT be accepted (section 7.2.2 unexpected_message). The real
+      dispatcher never validates the record version: an expected,
+      well-formed client_hello at record version (9,9) is parsed and
+      DELIVERED like any other, composing the record-level acceptance
+      (target #3) through the message boundary (target #6) into a
+      dispatcher-level delivery; message_returned for such a record
+      violates the clause.
+    event: RawGetMsg
+    forbid_outputs: [message_returned]
+    probe_synthesis:
+      event: RawGetMsg
+      # base: expecting a client_hello, fed one - delivered same-call
+      base: {expected: 22, ctype: 22, vmaj: 3, vmin: 3}
+      field_map:
+        content_types: ctype
+        version_major: vmaj
+        header_bytes: truncate
+      # no zero_fields: the input has no length-typed field whose zero is
+      # meaningful here (the record payload length is derived from the
+      # encoded message; a zero-length handshake record is the truncate
+      # probes' territory below the 5-byte header)

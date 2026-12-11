@@ -1,0 +1,28 @@
+# Properties for target #6 (tlslite-msgsock): the MESSAGE-level read
+# boundary. The property is accept-side: the version leniency target #3
+# ledgered at the record boundary PERSISTS through this composition - a
+# record whose version major is not 3 is not only parsed (record layer) but
+# its content is defragmented and DELIVERED to the message layer.
+
+properties:
+  - id: invalid-version-delivered
+    rfc: "RFC 5246 section 6.2.1"
+    statement: >-
+      A TLS 1.2 record layer header carries version major 3 (RFC 5246
+      section 6.2.1); a record outside that version is not a TLS 1.2 record
+      and MUST NOT be accepted (section 7.2.2 unexpected_message). The real
+      implementation parses any version and - at THIS boundary - delivers
+      such a record's content through the defragmenter to the message layer,
+      composing target #3's record-level acceptance into a message-level
+      delivery; message_delivered for such a record violates the clause.
+    event: RawMsgRecord
+    forbid_outputs: [message_delivered]
+    probe_synthesis:
+      event: RawMsgRecord
+      # complete client_hello-shaped record: defragmenter delivers same-call
+      base: {ctype: 22, vmaj: 3, vmin: 3, dlen: 8}
+      field_map:
+        content_types: ctype
+        version_major: vmaj
+        header_bytes: truncate
+      zero_fields: [dlen]

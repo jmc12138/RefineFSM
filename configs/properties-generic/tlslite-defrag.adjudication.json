@@ -1,0 +1,14 @@
+{
+ "generic-raw-rejected-rawmsg": {
+  "correct": false,
+  "event": "RawMsg",
+  "forbid_outputs": [
+   "alert_accepted",
+   "ccs_accepted",
+   "empty_noted",
+   "handshake_accepted",
+   "pending_noted"
+  ],
+  "rule": "(event, forbid-output set) equality with a hand-specialized property"
+ }
+}

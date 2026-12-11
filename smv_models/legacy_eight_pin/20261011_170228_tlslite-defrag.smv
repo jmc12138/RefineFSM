@@ -1,0 +1,24 @@
+MODULE main
+  VAR
+    phase : {EMPTY, PENDING, DELIVERED};
+    input_event : {Alert, BufferedEmpty, Ccs, Handshake, Pending, RawMsg, UnknownType};
+    input_ctype : 0..255;
+    input_flen : 0..18433;
+    input_mtype : 20..22;
+    input_status : {unknown_type, pending, empty};
+  ASSIGN
+    init(phase) := EMPTY;
+  TRANS
+    (input_event = Alert) -> (((!(input_status = unknown_type) & !(input_status = pending) & !(input_status = empty) & !(input_mtype = 20)) & next(phase) = DELIVERED))
+  TRANS
+    (input_event = BufferedEmpty) -> (((!(input_status = unknown_type) & !(input_status = pending)) & next(phase) = EMPTY))
+  TRANS
+    (input_event = Ccs) -> (((!(input_status = unknown_type) & !(input_status = pending) & !(input_status = empty)) & next(phase) = DELIVERED))
+  TRANS
+    (input_event = Handshake) -> (((!(input_status = unknown_type) & !(input_status = pending) & !(input_status = empty) & !(input_mtype = 20) & !(input_mtype = 21)) & next(phase) = DELIVERED))
+  TRANS
+    (input_event = Pending) -> ((!(input_status = unknown_type) & next(phase) = PENDING))
+  TRANS
+    (input_event = RawMsg) -> (((input_ctype = 21 & input_flen = 18433) & next(phase) = phase))
+  TRANS
+    (input_event = UnknownType) -> ((TRUE & next(phase) = phase))

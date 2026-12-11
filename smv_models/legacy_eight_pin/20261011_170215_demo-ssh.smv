@@ -1,0 +1,28 @@
+MODULE main
+  VAR
+    authenticated : boolean;
+    disconnected : boolean;
+    kex_attempts : 0..8;
+    phase : {START, KEX, AUTHED, DISCONNECTED};
+    input_event : {ChannelData, ChannelOpen, Disconnect, InvalidPacket, KexInit, NewKeys, UserAuth};
+    input_ptype : 1..94;
+    input_reason : {short, bad_type, over_max};
+  ASSIGN
+    init(phase) := START;
+    init(authenticated) := FALSE;
+    init(disconnected) := FALSE;
+    init(kex_attempts) := 0;
+  TRANS
+    (input_event = ChannelData) -> ((((disconnected = FALSE & !(input_ptype = 1) & !(input_ptype = 20) & !(input_ptype = 21) & !(input_ptype = 50) & !(input_ptype = 90)) & authenticated = TRUE) & next(phase) = phase))
+  TRANS
+    (input_event = ChannelOpen) -> (((disconnected = FALSE & !(input_ptype = 1) & !(input_ptype = 20) & !(input_ptype = 21) & !(input_ptype = 50) & !(authenticated = FALSE)) & next(phase) = phase) | (authenticated = FALSE & next(phase) = phase))
+  TRANS
+    (input_event = Disconnect) -> ((disconnected = FALSE & next(disconnected) = TRUE & next(phase) = DISCONNECTED))
+  TRANS
+    (input_event = InvalidPacket) -> ((TRUE & next(phase) = phase) | (input_reason = over_max & next(phase) = phase))
+  TRANS
+    (input_event = KexInit) -> (((disconnected = TRUE & disconnected = FALSE) & next(kex_attempts) = kex_attempts + 1) | (((disconnected = FALSE & !(input_ptype = 1)) & disconnected = FALSE) & next(phase) = KEX))
+  TRANS
+    (input_event = NewKeys) -> (((disconnected = FALSE & !(input_ptype = 1) & !(input_ptype = 20)) & next(phase) = KEX))
+  TRANS
+    (input_event = UserAuth) -> (((disconnected = FALSE & !(input_ptype = 1) & !(input_ptype = 20) & !(input_ptype = 21)) & next(authenticated) = TRUE & next(phase) = AUTHED))

@@ -1,0 +1,56 @@
+# RefineFSM property templates for the demo SSH target (doc stage 4).
+# Same safety fragment shape as properties.yaml; clauses from RFC 4253/4254.
+
+properties:
+  - id: no-chandata-before-auth
+    rfc: "RFC 4254 section 5.2"
+    statement: "Channel data MUST NOT be delivered before authentication completes"
+    event: ChannelData
+    require_guard: {var: authenticated, op: "==", value: true}
+    forbid_outputs: [data_delivered]
+    version_mode: "SSH-2.0 all modes"
+    environment:
+      - single connection
+
+  - id: no-kex-after-disconnect
+    rfc: "RFC 4253 section 11"
+    statement: "Packets received after a disconnect message MUST be ignored"
+    event: KexInit
+    require_guard: {var: disconnected, op: "==", value: false}
+    forbid_outputs: [kex_reply_sent]
+    version_mode: "SSH-2.0 all modes"
+    environment:
+      - single connection
+
+  - id: invalid-packet-rejected
+    rfc: "RFC 4253 section 6.1"
+    statement: "Packets with invalid headers MUST be rejected, not processed"
+    event: InvalidPacket
+    forbid_outputs: [data_delivered, kex_reply_sent, auth_ok]
+    version_mode: "SSH-2.0 all modes"
+    environment:
+      - single connection
+    probes:
+      - fields: {reason: short}
+        note: "2-byte packet is below the minimum packet length"
+        audit:
+          function: parse_packet_header
+          condition_contains: "MIN_PACKET_LEN"
+          field: length
+          value: 1
+      - fields: {reason: bad_type}
+        note: "unknown packet type 0x99"
+        audit:
+          function: parse_packet_header
+          condition_contains: "not in"
+          field: length
+          value: 0
+      - fields: {reason: over_max}
+        note: "packet length 40000 exceeds the RFC maximum (32768) but not the implementation limit (65535)"
+        audit:
+          function: parse_packet_header
+          condition_contains: "IMPL_MAX"
+          field: length
+          value: 40000
+          model_field: reason
+          model_value: over_max

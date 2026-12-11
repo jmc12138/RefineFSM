@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "refinefsm/audit.schema.json",
+  "title": "RefineFSM local compliance audit finding",
+  "description": "Structured audit record for a local semantic difference inside one processing region (doc section 6.5). Audit records are stored separately from FSM states.",
+  "type": "object",
+  "required": [
+    "source_location",
+    "condition",
+    "observed_result",
+    "rfc_clause",
+    "compliance_judgment",
+    "future_effect",
+    "evidence",
+    "refinement_candidate"
+  ],
+  "properties": {
+    "source_location": {
+      "type": "string",
+      "description": "file:function:line",
+      "pattern": "^.+?:.+?:[0-9]+$"
+    },
+    "condition": {
+      "type": "string",
+      "description": "Source-level condition that produced the observed difference, e.g. 'len < MIN_LEN'"
+    },
+    "observed_result": {
+      "type": "string",
+      "description": "Return value / error code / output observed for this branch"
+    },
+    "rfc_clause": {
+      "type": "string",
+      "description": "RFC section and version the judgment is checked against; required non-empty unless judgment is unresolved"
+    },
+    "compliance_judgment": {
+      "enum": ["compliant", "violation", "unresolved"]
+    },
+    "future_effect": {
+      "description": "Whether the difference can affect future observable behavior; non-'none' escalates to refinement (doc 6.5)",
+      "enum": ["none", "persistent-state", "caller-control-flow", "output"]
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Evidence ids or citations: source ranges, path constraints, replay trace ids",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "refinement_candidate": {
+      "description": "Populated only when future_effect != 'none'; must carry a machine-checkable candidate",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["kind", "rfc_evidence"],
+          "properties": {
+            "kind": { "enum": ["add_guard", "add_transition", "add_variable"] },
+            "event": { "type": "string" },
+            "guard": { "type": ["object", "string"] },
+            "target_state": { "type": "string" },
+            "output_events": { "type": "array", "items": { "type": "string" } },
+            "variable_updates": { "type": "object" },
+            "rfc_evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "compliance_judgment": { "const": "unresolved" } }
+      },
+      "then": {
+        "properties": {
+          "future_effect": { "const": "none" },
+          "refinement_candidate": { "const": null }
+        }
+      },
+      "else": {
+        "properties": {
+          "rfc_clause": { "minLength": 4 }
+        },
+        "required": ["rfc_clause"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "future_effect": { "enum": ["persistent-state", "caller-control-flow", "output"] }
+        }
+      },
+      "then": { "properties": { "refinement_candidate": { "type": "object" } } }
+    },
+    {
+      "if": {
+        "properties": { "compliance_judgment": { "const": "compliant" } }
+      },
+      "then": {
+        "properties": {
+          "future_effect": { "const": "none" },
+          "refinement_candidate": { "const": null }
+        }
+      }
+    }
+  ]
+}

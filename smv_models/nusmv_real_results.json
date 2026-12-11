@@ -1,0 +1,1771 @@
+{
+  "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+  "kripke_models_count": 32,
+  "kripke_models_rc0": 32,
+  "kripke_past_future_equiv": 32,
+  "kripke_models": [
+    {
+      "smv_path": "2026_10_19_w16_tls13_padding_learn_wolfssl_5_9_4.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0146,
+      "reachable_states": "663",
+      "total_states": "1.53754e+06",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w16_tls13_padding_learn_wolfssl_head16.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0144,
+      "reachable_states": "663",
+      "total_states": "1.53754e+06",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w19_tls13_0rtt_machine_wolfssl_5_9_4.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0078,
+      "reachable_states": "20",
+      "total_states": "40960",
+      "diameter": 2,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w19_tls13_0rtt_machine_wolfssl_head16.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0074,
+      "reachable_states": "24",
+      "total_states": "51200",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w8_tls13_posths_learn_wolfssl_5_9_4.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0106,
+      "reachable_states": "108",
+      "total_states": "193536",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w8_tls13_posths_learn_wolfssl_head16.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0114,
+      "reachable_states": "108",
+      "total_states": "193536",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w9_tls13_rfc_learn_openssl_4_0_3.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0112,
+      "reachable_states": "473",
+      "total_states": "709632",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w9_tls13_rfc_learn_wolfssl_5_9_4.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0136,
+      "reachable_states": "473",
+      "total_states": "1.01376e+06",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "2026_10_19_w9_tls13_rfc_learn_wolfssl_head16.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0131,
+      "reachable_states": "473",
+      "total_states": "1.01376e+06",
+      "diameter": 3,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_asyncssh_ssh_bounded.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0091,
+      "reachable_states": "392",
+      "total_states": "663552",
+      "diameter": 4,
+      "specs": [
+        {
+          "name": "phi_4_past",
+          "formula": "G (val_auth_1 ->  O step_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_future",
+          "formula": "( G !val_auth_1 | (!val_auth_1 U step_newkeys_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_monitor",
+          "formula": "G (val_auth_1 -> hist_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_obl_future",
+          "formula": "G ((in_KexInit & !val_auth_1) -> ( G !val_auth_1 | (!val_auth_1 U (in_NewKeys | out_error))))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_dropbear_ssh_bounded.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0144,
+      "reachable_states": "2376",
+      "total_states": "4.77389e+06",
+      "diameter": 4,
+      "specs": [
+        {
+          "name": "phi_4_past",
+          "formula": "G (val_auth_1 ->  O step_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_future",
+          "formula": "( G !val_auth_1 | (!val_auth_1 U step_newkeys_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_monitor",
+          "formula": "G (val_auth_1 -> hist_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_obl_future",
+          "formula": "G ((in_KexInit & !val_auth_1) -> ( G !val_auth_1 | (!val_auth_1 U (in_NewKeys | out_error))))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_gnutls_tls12.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.033,
+      "reachable_states": "832",
+      "total_states": "1.70312e+08",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_gnutls_tls12_b2.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0335,
+      "reachable_states": "832",
+      "total_states": "1.70312e+08",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_gnutls_tls12_rfc.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0374,
+      "reachable_states": "832",
+      "total_states": "1.70312e+08",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_libssh2_ssh_bounded.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0199,
+      "reachable_states": "1296",
+      "total_states": "3.35462e+06",
+      "diameter": 4,
+      "specs": [
+        {
+          "name": "phi_4_past",
+          "formula": "G (val_auth_1 ->  O step_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_future",
+          "formula": "( G !val_auth_1 | (!val_auth_1 U step_newkeys_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_monitor",
+          "formula": "G (val_auth_1 -> hist_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_obl_future",
+          "formula": "G ((in_KexInit & !val_auth_1) -> ( G !val_auth_1 | (!val_auth_1 U (in_NewKeys | out_error))))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_libssh_ssh_b8.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 1.1671,
+      "reachable_states": "16900",
+      "total_states": "4.25336e+13",
+      "diameter": 10,
+      "specs": [
+        {
+          "name": "phi_4_past",
+          "formula": "G (val_auth_1 ->  O step_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_future",
+          "formula": "( G !val_auth_1 | (!val_auth_1 U step_newkeys_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_monitor",
+          "formula": "G (val_auth_1 -> hist_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_obl_future",
+          "formula": "G ((in_KexInit & !val_auth_1) -> ( G !val_auth_1 | (!val_auth_1 U (in_NewKeys | out_error))))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_openssh_ssh_bounded.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0118,
+      "reachable_states": "440",
+      "total_states": "1.03219e+06",
+      "diameter": 4,
+      "specs": [
+        {
+          "name": "phi_4_past",
+          "formula": "G (val_auth_1 ->  O step_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_future",
+          "formula": "( G !val_auth_1 | (!val_auth_1 U step_newkeys_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_monitor",
+          "formula": "G (val_auth_1 -> hist_newkeys_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_4_obl_future",
+          "formula": "G ((in_KexInit & !val_auth_1) -> ( G !val_auth_1 | (!val_auth_1 U (in_NewKeys | out_error))))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_openssl_tls12.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0754,
+      "reachable_states": "2041",
+      "total_states": "6.97762e+09",
+      "diameter": 10,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_openssl_tls12_b2.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0713,
+      "reachable_states": "2041",
+      "total_states": "6.97762e+09",
+      "diameter": 10,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_openssl_tls12_rfc.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0607,
+      "reachable_states": "1989",
+      "total_states": "6.10542e+09",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_s2n_tls12.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0349,
+      "reachable_states": "752",
+      "total_states": "2.32243e+08",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_s2n_tls12_b2.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.037,
+      "reachable_states": "752",
+      "total_states": "2.32243e+08",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_s2n_tls12_rfc.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0366,
+      "reachable_states": "752",
+      "total_states": "2.32243e+08",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls12.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.1173,
+      "reachable_states": "3108",
+      "total_states": "5.71398e+10",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls12_b2.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.1184,
+      "reachable_states": "3108",
+      "total_states": "8.57097e+10",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls12_cov.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.1155,
+      "reachable_states": "3108",
+      "total_states": "8.57097e+10",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls12_rfc.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.107,
+      "reachable_states": "3000",
+      "total_states": "7.27474e+10",
+      "diameter": 7,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls13.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0351,
+      "reachable_states": "602",
+      "total_states": "2.01277e+08",
+      "diameter": 5,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls13_pha.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.076,
+      "reachable_states": "1510",
+      "total_states": "6.16366e+08",
+      "diameter": 5,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_past",
+          "formula": "G (step_pha_fin_ok ->  O step_pha_cert_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_future",
+          "formula": "( G !step_pha_fin_ok | (!step_pha_fin_ok U step_pha_cert_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_monitor",
+          "formula": "G (step_pha_fin_ok -> hist_pha_cert_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls13_pha2.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0728,
+      "reachable_states": "1510",
+      "total_states": "6.16366e+08",
+      "diameter": 5,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_past",
+          "formula": "G (step_pha_fin_ok ->  O step_pha_cert_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_future",
+          "formula": "( G !step_pha_fin_ok | (!step_pha_fin_ok U step_pha_cert_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_monitor",
+          "formula": "G (step_pha_fin_ok -> hist_pha_cert_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls13_pha3.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.069,
+      "reachable_states": "1510",
+      "total_states": "6.16366e+08",
+      "diameter": 5,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_past",
+          "formula": "G (step_pha_fin_ok ->  O step_pha_cert_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_future",
+          "formula": "( G !step_pha_fin_ok | (!step_pha_fin_ok U step_pha_cert_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_3_monitor",
+          "formula": "G (step_pha_fin_ok -> hist_pha_cert_ok)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    },
+    {
+      "smv_path": "v3_wolfssl_tls13_rfc.smv",
+      "nusmv_version": "This is NuSMV 2.6.0 (compiled on Wed Oct 14 15:36:56 2015)",
+      "returncode": 0,
+      "wall_seconds": 0.0338,
+      "reachable_states": "602",
+      "total_states": "2.01277e+08",
+      "diameter": 5,
+      "specs": [
+        {
+          "name": "phi_1_past",
+          "formula": "G (val_peerAuth_1 ->  O out_CertReq)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_future",
+          "formula": "( G !val_peerAuth_1 | (!val_peerAuth_1 U out_CertReq))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_1_monitor",
+          "formula": "G (val_peerAuth_1 -> hist_cert_req)",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_past",
+          "formula": "G (val_hsDone_1 -> ( O step_kex_ok &  O step_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_future",
+          "formula": "(( G !val_hsDone_1 | (!val_hsDone_1 U step_kex_ok)) & ( G !val_hsDone_1 | (!val_hsDone_1 U step_fin_ok)))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        },
+        {
+          "name": "phi_2_monitor",
+          "formula": "G (val_hsDone_1 -> (hist_kex_ok & hist_fin_ok))",
+          "verdict": true,
+          "counterexample_inputs": [],
+          "counterexample_excerpt": ""
+        }
+      ],
+      "past_future_equivalent": true
+    }
+  ],
+  "legacy_eight_pin": [
+    {
+      "smv_path": "20261011_170211_demo-toytls.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 82944 (2^16.3399) out of 82944 (2^16.3399)"
+    },
+    {
+      "smv_path": "20261011_170215_demo-ssh.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 284256 (2^18.1168) out of 284256 (2^18.1168)"
+    },
+    {
+      "smv_path": "20261011_170219_tlslite-ng.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 5.07398e+11 (2^38.8843) out of 5.07398e+11 (2^38.8843)"
+    },
+    {
+      "smv_path": "20261011_170228_tlslite-defrag.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 5.94607e+08 (2^29.1474) out of 8.91911e+08 (2^29.7323)"
+    },
+    {
+      "smv_path": "20261011_170233_tlslite-alert.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 8.96532e+08 (2^29.7398) out of 2.6896e+09 (2^31.3247)"
+    },
+    {
+      "smv_path": "20261011_170337_tlslite-msgsock.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 7.09205e+13 (2^46.0113) out of 7.09205e+13 (2^46.0113)"
+    },
+    {
+      "smv_path": "20261011_170433_tlslite-getmsg.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 1.0318e+09 (2^29.9425) out of 1.0318e+09 (2^29.9425)"
+    },
+    {
+      "smv_path": "20261011_170454_paramiko-handlers.smv",
+      "returncode": 0,
+      "reachable_summary": "reachable states: 1.91318e+06 (2^20.8675) out of 1.91318e+06 (2^20.8675)"
+    }
+  ]
+}

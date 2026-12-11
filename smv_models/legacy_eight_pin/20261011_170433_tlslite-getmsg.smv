@@ -1,0 +1,28 @@
+MODULE main
+  VAR
+    phase : {ESTABLISHING, DELIVERED, ALERTED};
+    input_event : {AbruptClose, IllegalParameterAlert, InternalErrorAlert, MessageReturned, RawGetMsg, RecordOverflowAlert, RemoteAlert, UnexpectedMessageAlert};
+    input_adesc : 10..50;
+    input_ctype : 0..255;
+    input_expected : 20..23;
+    input_kind : {remote_alert, message, abrupt, local_alert};
+    input_vmaj : 0..255;
+    input_vmin : 3..3;
+  ASSIGN
+    init(phase) := ESTABLISHING;
+  TRANS
+    (input_event = AbruptClose) -> (((!(input_kind = message) & !(input_kind = local_alert) & !(input_kind = remote_alert)) & next(phase) = phase))
+  TRANS
+    (input_event = IllegalParameterAlert) -> ((!(input_adesc = 10) & next(phase) = phase))
+  TRANS
+    (input_event = InternalErrorAlert) -> (((!(input_adesc = 10) & !(input_adesc = 47) & !(input_adesc = 22)) & next(phase) = phase))
+  TRANS
+    (input_event = MessageReturned) -> ((TRUE & next(phase) = DELIVERED))
+  TRANS
+    (input_event = RawGetMsg) -> (((input_ctype = 22 & input_expected = 22 & input_vmaj = 2 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_expected = 22 & input_vmaj = 4 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_expected = 22 & input_vmaj = 0 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_expected = 22 & input_vmaj = 255 & input_vmin = 3) & next(phase) = phase))
+  TRANS
+    (input_event = RecordOverflowAlert) -> (((!(input_adesc = 10) & !(input_adesc = 47)) & next(phase) = phase))
+  TRANS
+    (input_event = RemoteAlert) -> (((!(input_kind = message) & !(input_kind = local_alert)) & next(phase) = ALERTED))
+  TRANS
+    (input_event = UnexpectedMessageAlert) -> ((TRUE & next(phase) = phase))

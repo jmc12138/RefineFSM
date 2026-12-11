@@ -1,0 +1,14 @@
+{
+ "generic-raw-rejected-rawrecord": {
+  "correct": true,
+  "event": "RawRecord",
+  "forbid_outputs": [
+   "alert_accepted",
+   "appdata_accepted",
+   "ccs_ignored",
+   "handshake_accepted",
+   "other_accepted"
+  ],
+  "rule": "(event, forbid-output set) equality with a hand-specialized property"
+ }
+}

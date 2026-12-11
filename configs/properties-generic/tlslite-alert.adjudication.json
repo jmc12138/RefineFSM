@@ -1,0 +1,17 @@
+{
+ "generic-raw-rejected-rawalertrecord": {
+  "correct": false,
+  "event": "RawAlertRecord",
+  "forbid_outputs": [
+   "abrupt_close",
+   "alert_delivered",
+   "appdata_delivered",
+   "ccs_ignored",
+   "handshake_delivered",
+   "illegal_parameter_alert",
+   "record_overflow_alert",
+   "unexpected_message_alert"
+  ],
+  "rule": "(event, forbid-output set) equality with a hand-specialized property"
+ }
+}

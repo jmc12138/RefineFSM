@@ -1,0 +1,16 @@
+{
+ "generic-raw-rejected-rawgetmsg": {
+  "correct": false,
+  "event": "RawGetMsg",
+  "forbid_outputs": [
+   "abrupt_close",
+   "illegal_parameter_alert",
+   "internal_error_alert",
+   "message_returned",
+   "record_overflow_alert",
+   "remote_alert_received",
+   "unexpected_message_alert"
+  ],
+  "rule": "(event, forbid-output set) equality with a hand-specialized property"
+ }
+}

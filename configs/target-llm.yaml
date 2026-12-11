@@ -1,0 +1,99 @@
+# RefineFSM target configuration: demo ToyTLS implementation (doc stage 0).
+# Every model event below is an abstraction boundary justified by the cited
+# RFC clause; the outputs table maps response-emitter methods to observable
+# events (protocol boundary) vs internal ones.
+
+name: demo-toytls-llm
+protocol: TLS-1.3-like
+implementation: toytls-python
+version:
+  commit: "seed-issues-01"
+  tag: "demo"
+
+source:
+  entry_file: "../targets/demo_toytls/toytls.py"
+  entry_function: "handle_record"
+  scope_depth: 2
+  input_field_vars:
+    ctype: ctype       # local dispatch carrier -> input field name
+
+driver:
+  script: "../targets/demo_toytls/driver.py"
+  input_encoder: "encode_event"
+
+phases: [START, HANDSHAKE, CONNECTED, CLOSED]
+initial_phase: START
+phase_anchors:
+  START: [handle_record]
+  HANDSHAKE: [handle_record]
+  CONNECTED: [handle_record]
+  CLOSED: [handle_record]
+
+events:
+  - name: ClientHello
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 8446 section 4.1.2"
+    carrier: {var: ctype, value: 1}
+  - name: Finished
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 8446 section 4.4.4"
+    carrier: {var: ctype, value: 2}
+  - name: ApplicationData
+    direction: in
+    category: data
+    rfc_clause: "RFC 8446 section 4.1"
+    carrier: {var: ctype, value: 8}
+  - name: KeyUpdate
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 8446 section 6.9"
+    carrier: {var: ctype, value: 16}
+  - name: CloseNotify
+    direction: in
+    category: alert
+    rfc_clause: "RFC 8446 section 6.1"
+    carrier: {var: ctype, value: 32}
+  - name: InvalidRecord
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 8446 section 5.1"
+    condition: "err is not None"
+    fields:
+      reason: [short, bad_type, over_max]
+
+outputs:
+  - {method: reject, event: rejected, observable: true}
+  - {method: ignore, event: ignored, observable: true}
+  - {method: send_close_notify, event: close_notify_sent, observable: true}
+  - {method: send_hello, event: handshake_response_sent, observable: true}
+  - {method: send_handshake_done, event: handshake_complete, observable: true}
+  - {method: process_app_data, event: data_processed, observable: true}
+  - {method: ack_key_update, event: key_updated, observable: true}
+
+analysis:
+  max_iterations: 5
+  max_depth: 8
+
+replay:
+  timeout_s: 20
+  # observable keys extracted from replay steps as the protocol boundary
+  observable_keys: [out, error_code]
+
+llm:
+  # subscription (GLM coding plan) endpoint: Anthropic Messages protocol;
+  # the SAME token at the pay-per-use /api/paas/v4 endpoint bills per call
+  # and fails on balance (HTTP 429 code 1113) - do not switch back
+  backend: anthropic-compat
+  base_url: https://open.bigmodel.cn/api/anthropic
+  model: glm-5.1
+  api_key_env: ZHIPU_API_KEY
+  temperature: 0.0
+  timeout_s: 300.0
+  max_tokens: 16384
+
+build:
+  language: python
+  entry_class: ToyTLSServer
+

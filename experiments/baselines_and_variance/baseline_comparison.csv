@@ -1,0 +1,45 @@
+protocol,target,method,alphabet_size,model_status,states_or_nodes,transitions_or_edges,membership_queries_or_execs,wall_seconds,metric_definition,confirmed_findings,source
+TLS 1.2,OpenSSL dev (cc7357b2),de Ruiter-Poll Black-Box L*,8,complete,7,56,"513 MQs (2,032 runs)",4.02,Mealy states/transitions (external I/O only),0,WSL refinefsm-docker
+TLS 1.2,OpenSSL dev (cc7357b2),RefineFSM-V (Sigma0 + V_state),8,complete,12,96,"873 MQs (3,937 runs)",4.55,Mealy states/transitions (I/O + 5 V_state vars),0,WSL refinefsm-docker
+TLS 1.2,OpenSSL dev (cc7357b2),"Full RefineFSM (5-seed, pairwise)",14.8 +/- 0.4,complete,12.0 +/- 0.0,177.6 +/- 5.4,"2,823.8 +/- 161.4 MQs",7.64,Mealy states/transitions (expanded Sigma + V_state),1,WSL 5-seed; v3: 14-16S/182-208E
+TLS 1.2,OpenSSL 3.3.2,StateInspector (basic),7,complete,7,49,"53 MQs (56 Q, 259 heap vars)",367.3,Minimized Mealy states/transitions (mean of 3 repeats),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,OpenSSL 3.3.2,StateInspector (extended),13,complete,7 (full 12-17),91 (full 156-221),"231-366 MQs (376-511 Q, 254 heap vars)",3718.3,Minimized (Full) Mealy states/transitions (3 repeats),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,OpenSSL 3.3.2,"StateAFL (4h budget, 3 repeats)",N/A,budget-4h,2,2,"34,734 mean execs (13,090 edges)",14400.3,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,OpenSSL 3.3.2,"SGFuzz (4h budget, 3 repeats)",N/A,budget-4h,645714,645713,"15,071,265 mean execs (5,743 PCs)",14401.8,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,wolfSSL 5.9.4,de Ruiter-Poll Black-Box L*,5,complete,10,50,"306 MQs (1,270 runs)",6.07,Mealy states/transitions (external I/O only),0,WSL refinefsm-docker
+TLS 1.2,wolfSSL 5.9.4,RefineFSM-V (Sigma0 + V_state),5,complete,18,90,"546 MQs (2,551 runs)",8.79,Mealy states/transitions (I/O + 6 V_state vars),0,WSL refinefsm-docker
+TLS 1.2,wolfSSL 5.9.4,"Full RefineFSM (5-seed, pairwise)",12.0 +/- 0.0,complete,24.0 +/- 0.0,288.0 +/- 0.0,"3,757.0 +/- 0.0 MQs",44.38,Mealy states/transitions (expanded Sigma + V_state),1,WSL 5-seed; v3: 23-24S/276-288E
+TLS 1.2,wolfSSL 5.9.4,StateInspector (basic),7,complete,7 (full 10),49 (full 70),"74 MQs (77 Q, 109 heap vars)",519.0,Minimized (Full) Mealy states/transitions (2 repeats),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,wolfSSL 5.9.4,"StateAFL (4h budget, 4 repeats)",N/A,budget-4h,17-26,19-26,"57,694-107,721 execs (4,819-4,847 edges)",14398.5,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,wolfSSL 5.9.4,SGFuzz (4h budget),N/A,budget-4h,815596,815595,"6,303,486 execs (1,344 PCs)",14409.5,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.3,wolfSSL 5.9.4 (PHA),de Ruiter-Poll Black-Box L*,10,complete,11,110,"1,221 MQs (4,510 runs)",11.36,Mealy states/transitions (external I/O only),0,WSL refinefsm-docker
+TLS 1.3,wolfSSL 5.9.4 (PHA),RefineFSM-V (Sigma0 + V_state),10,complete,16,160,"1,771 MQs (7,211 runs)",18.3,Mealy states/transitions (I/O + 5 V_state vars),3,WSL refinefsm-docker
+TLS 1.3,wolfSSL 5.9.4 (PHA),Full RefineFSM (5-seed),10.0 +/- 0.0,complete,16.0 +/- 0.0,160.0 +/- 0.0,"1,771.0 +/- 0.0 MQs",40.04,Mealy states/transitions (5-seed identical),3,WSL refinefsm-docker
+TLS 1.2,GnuTLS 3.8.9,de Ruiter-Poll Black-Box L*,8,complete,9,72,"657 MQs (2,592 runs)",1.54,Mealy states/transitions (external I/O only),0,H200 Part A
+TLS 1.2,GnuTLS 3.8.9,RefineFSM-V (Sigma0 + V_state),8,complete,14,112,"1,017 MQs (4,425 runs)",2.44,Mealy states/transitions (I/O + 3 V_state vars),0,H200 Part A
+TLS 1.2,GnuTLS 3.8.9,StateInspector (basic),7,complete,6,42,"47 MQs (50 Q, 111 heap vars)",386.0,Minimized Mealy states/transitions (2 repeats),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,GnuTLS 3.8.9,StateInspector (extended),13,complete,8 (full 15),104 (full 195),"153 MQs (300 Q, 107 heap vars)",1913.5,Minimized (Full) Mealy states/transitions (2 repeats),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,GnuTLS 3.8.9,"StateAFL (4h budget, 2 repeats)",N/A,budget-4h,10,12-15,"70,155-91,496 execs (5,109-5,167 edges)",14396.5,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,GnuTLS 3.8.9,SGFuzz (4h budget),N/A,budget-4h,17909480,17909479,"7,509 execs (2,280 PCs)",14413.5,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,s2n-tls 1.5.14,de Ruiter-Poll Black-Box L*,8,complete,7,56,"513 MQs (1,960 runs)",0.8,Mealy states/transitions (external I/O only),0,H200 Part A
+TLS 1.2,s2n-tls 1.5.14,RefineFSM-V (Sigma0 + V_state),8,complete,14,112,"1,017 MQs (4,569 runs)",1.82,Mealy states/transitions (I/O + 4 V_state vars),0,H200 Part A
+TLS 1.2,s2n-tls 1.5.14,"StateAFL (4h budget, 2 repeats)",N/A,budget-4h,2,2,"35,222-44,444 execs (5,691-5,745 edges)",14396.0,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,s2n-tls 1.5.14,SGFuzz (4h budget),N/A,budget-4h,180,179,"23,318,836 execs (4,961 PCs)",14409.2,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,Mbed TLS 3.6.2,de Ruiter-Poll Black-Box L*,8,complete,2,16,153 MQs (488 runs),0.32,Mealy states/transitions (external I/O only),0,H200 Part A
+TLS 1.2,Mbed TLS 3.6.2,RefineFSM-V (Sigma0 + V_state),8,complete,4,32,297 MQs (977 runs),0.83,Mealy states/transitions (I/O + 2 V_state vars),0,H200 Part A
+TLS 1.2,Mbed TLS 3.6.2,StateInspector (basic),7,complete,5,29,"18 MQs (21 Q, 5 heap vars)",102.5,Minimized Mealy states/transitions (2 repeats),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,Mbed TLS 3.6.2,"StateAFL (4h budget, 3 repeats)",N/A,budget-4h,20-25,21-31,"48,797-78,681 execs (2,280-2,291 edges)",14397.7,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+TLS 1.2,Mbed TLS 3.6.2,SGFuzz (4h budget),N/A,budget-4h,983,982,"118,952,453 execs (944 PCs)",14401.6,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,AsyncSSH 2.20.0,Fiterau-Brostean Black-Box L*,5,complete,22,110,"666 MQs (4,240 runs)",1.83,Mealy states/transitions (external I/O only),0,WSL refinefsm-docker
+SSH-2,AsyncSSH 2.20.0,RefineFSM-V (Sigma0 + V_state),5,complete,37,185,"1,116 MQs (7,526 runs)",2.91,Mealy states/transitions (I/O + V_state),0,WSL refinefsm-docker
+SSH-2,libssh 0.11.2,Full RefineFSM (v3-b8),20,complete,73,1460,Complete paper-v3 model,v3,Mealy states/transitions (expanded Sigma + 9 V_state vars),0,artifacts/2026-11-11-paper-v3
+SSH-2,libssh 0.11.2,StateInspector (4h timeout),16,partial-4h,28 (full 107),N/A,"1,501 Q (7,252 heap vars)",14401.0,Unconverged partial model (4h budget expired),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,libssh 0.11.2,"StateAFL (4h budget, 2 repeats)",N/A,budget-4h,28-35,44-52,"133,421-483,848 execs (2,557-2,644 edges)",14396.5,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,libssh 0.11.2,SGFuzz (4h budget),N/A,budget-4h,339583,339582,"2,491,954 execs (714 PCs)",14401.2,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,Dropbear 2024.86,StateInspector (4h timeout),16,partial-4h,41 (full 238),N/A,"1,487 Q (2,372 heap vars)",14401.0,Unconverged partial model (4h budget expired),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,Dropbear 2024.86,"StateAFL (4h budget, 2 repeats)",N/A,budget-4h,2-14,2-18,"75,973-690,439 execs (1,479-1,526 edges)",14396.5,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,Dropbear 2024.86,SGFuzz (4h budget),N/A,budget-4h,37,36,"79,770,681 execs (443 PCs)",14401.2,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,libssh2 1.11.1 (client),StateInspector (4h timeout),16,partial-4h,9 (full 172),N/A,"723 Q (26,494 heap vars)",14400.0,Unconverged partial model (4h budget expired),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,libssh2 1.11.1 (client),SGFuzz (4h cumulative),N/A,budget-4h,246,245,"35,442 execs (378 PCs)",14405.9,State-Transition Tree nodes/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,OpenSSH 9.9p1,"StateAFL (4h budget, 3 repeats)",N/A,budget-4h,2-3,2-4,"163,686-292,994 execs (4,831-5,394 edges)",14397.7,TLSH memory-hash IPSM states/edges (NOT Mealy),0,artifacts/2026-11-05-rq2-baselines
+SSH-2,OpenSSH 9.9p1,"SGFuzz (4h budget, listener only)",N/A,budget-4h,12,11,"377,879 execs (585 PCs)",14401.7,State-Transition Tree (listener only; sshd-session forked),0,artifacts/2026-11-05-rq2-baselines

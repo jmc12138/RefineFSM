@@ -1,0 +1,27 @@
+# Curated RFC excerpts for the demo target (doc 6.2: properties come from
+# explicit clauses; the auditor only sees these excerpts, never invents them).
+# Keys match the `rfc:` fields in properties.yaml / target.yaml events.
+
+RFC 8446 section 4.1:
+  clause: "RFC 8446 section 4.1"
+  text: >
+    The server MUST NOT process application data before the handshake has
+    completed; records of content type application data received in a
+    non-authenticated state are a protocol violation.
+
+RFC 8446 section 6.1:
+  clause: "RFC 8446 section 6.1"
+  text: >
+    Any data received after a closure alert has been received MUST be
+    ignored. No further handshake or key update processing may occur on a
+    closed session.
+
+RFC 8446 section 5.1:
+  clause: "RFC 8446 sections 5.1 and 5.2"
+  text: >
+    The length of a record (2-byte header field) MUST NOT exceed
+    2^14 + 255 = 16640 bytes. Records with invalid content type or length
+    below the minimum header size MUST be rejected with an appropriate
+    error and MUST NOT be processed further.
+  limits:
+    length: 16640

@@ -1,0 +1,5 @@
+Select the STATE VARIABLES of this protocol implementation. You are given the session-context structs/globals reachable from the packet receive call chain, their read/write sites and the handshake dispatch conditions.
+Context:
+{payload}
+
+Select only fields that persist across messages and gate or select later protocol behavior: handshake phase/cursor enums, peer-authentication results, key/negotiation state, message-order flags. Do NOT select buffers, cursors/lengths, byte or sequence counters, last-error or alert registers, per-message scratch, IVs, or key material. Return JSON: {{"v_state": [{{"id": string, "role": "phase|auth|keys|negotiation", "why": string, "writable": bool}}], "v_und": [{{"id": string, "why": string}}], "rejected": [{{"id": string, "why": string}}]}}. Every id must be one of candidate_fields[].id; closed world, no invented fields.

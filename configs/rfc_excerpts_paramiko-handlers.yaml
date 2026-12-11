@@ -1,0 +1,34 @@
+# Curated RFC excerpts for the pre-auth handler-table target (target #8,
+# paramiko-handlers; doc 6.2: properties come from explicit clauses; the
+# auditor only sees these excerpts, never invents them). Per the repo
+# convention these are curated paraphrases of the normative statements,
+# with machine-readable `limits` the deterministic audit compares probe
+# values against. Keys match the `rfc:` fields in
+# properties-paramiko-handlers.yaml.
+
+"RFC 4253 section 7.9":
+  clause: "RFC 4253 section 7.9"
+  text: >-
+    SSH_MSG_NEWKEYS carries no message-specific data. A message of this
+    type that arrives outside an active key exchange, or with trailing
+    data, is an error of the connection class: the implementation MUST
+    terminate the connection with SSH_MSG_DISCONNECT (section 11.1),
+    never by allowing an unwrapped exception to escape the dispatch. A
+    message type absent from the recipient's supported set draws
+    SSH_MSG_UNIMPLEMENTED (section 11.4).
+  # machine-readable limits; structured specs drive both the deterministic
+  # audit judgment AND probe synthesis (scripts never encode the defect):
+  #   {max: N} - field must not exceed N
+  limits:
+    # NEWKEYS carries no data: any trailing bytes are nonconforming
+    payload_bytes: {max: 0}
+  # backlog 3.4 reject_class: deliberately ABSENT at this boundary. The
+  # deviation class here is a CRASH (an unwrapped KeyError) rather than a
+  # wrong rejection class - there is no alternative "rejection class" in
+  # the target's output vocabulary to mandate. Note the audit-shape
+  # residual (disclosed in docs/real-targets.md section 6 step 5): the
+  # crash on the CONFORMING empty NEWKEYS is accepted-but-not-
+  # limit-violating, so it lands compliant under the accepted-and-
+  # limit-violated violation shape; only the nonconforming pad>0 probe
+  # yields the violation. Crash-on-conforming would need a forbid-only
+  # violation path the audit does not have.

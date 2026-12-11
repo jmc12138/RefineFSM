@@ -1,0 +1,168 @@
+{
+  "part_a_ssh": [
+    {
+      "target": "asyncssh-2.20.0",
+      "family": "ssh",
+      "mode": "blackbox_lstar",
+      "alphabet_size": 5,
+      "status": "complete",
+      "states": 22,
+      "transitions": 110,
+      "membership_queries": 666,
+      "sul_runs": 4240,
+      "conformance_words": 30,
+      "conformance_clean": true,
+      "v_trig_size": 10,
+      "wall_seconds": 1.83
+    },
+    {
+      "target": "asyncssh-2.20.0",
+      "family": "ssh",
+      "mode": "refinefsm_v",
+      "alphabet_size": 5,
+      "status": "complete",
+      "states": 37,
+      "transitions": 185,
+      "membership_queries": 1116,
+      "sul_runs": 7526,
+      "conformance_words": 30,
+      "conformance_clean": true,
+      "v_trig_size": 10,
+      "wall_seconds": 2.914
+    }
+  ],
+  "part_b_5seed_ssh": {
+    "runs": [
+      {
+        "target": "asyncssh-2.20.0",
+        "seed": "seed_1",
+        "sigma0_size": 5,
+        "expanded_symbols": 8,
+        "learned_alphabet": 9,
+        "alphabet_probes": 49,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 0
+        },
+        "learn_status": "incomplete",
+        "states": 0,
+        "transitions": 0,
+        "membership_queries": null,
+        "sul_runs": 35198,
+        "v_trig_size": 10,
+        "alphabet_s": 0.282,
+        "learn_s": 11.406,
+        "total_s": 11.688
+      },
+      {
+        "target": "asyncssh-2.20.0",
+        "seed": "seed_2",
+        "sigma0_size": 5,
+        "expanded_symbols": 8,
+        "learned_alphabet": 9,
+        "alphabet_probes": 49,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 0
+        },
+        "learn_status": "incomplete",
+        "states": 0,
+        "transitions": 0,
+        "membership_queries": null,
+        "sul_runs": 35198,
+        "v_trig_size": 10,
+        "alphabet_s": 0.289,
+        "learn_s": 11.502,
+        "total_s": 11.791
+      },
+      {
+        "target": "asyncssh-2.20.0",
+        "seed": "seed_3",
+        "sigma0_size": 5,
+        "expanded_symbols": 8,
+        "learned_alphabet": 9,
+        "alphabet_probes": 49,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 0
+        },
+        "learn_status": "incomplete",
+        "states": 0,
+        "transitions": 0,
+        "membership_queries": null,
+        "sul_runs": 35198,
+        "v_trig_size": 10,
+        "alphabet_s": 0.27,
+        "learn_s": 11.496,
+        "total_s": 11.766
+      },
+      {
+        "target": "asyncssh-2.20.0",
+        "seed": "seed_4",
+        "sigma0_size": 5,
+        "expanded_symbols": 8,
+        "learned_alphabet": 9,
+        "alphabet_probes": 49,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 0
+        },
+        "learn_status": "incomplete",
+        "states": 0,
+        "transitions": 0,
+        "membership_queries": null,
+        "sul_runs": 35198,
+        "v_trig_size": 10,
+        "alphabet_s": 0.284,
+        "learn_s": 11.472,
+        "total_s": 11.755
+      },
+      {
+        "target": "asyncssh-2.20.0",
+        "seed": "seed_5",
+        "sigma0_size": 5,
+        "expanded_symbols": 8,
+        "learned_alphabet": 9,
+        "alphabet_probes": 49,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 0
+        },
+        "learn_status": "incomplete",
+        "states": 0,
+        "transitions": 0,
+        "membership_queries": null,
+        "sul_runs": 35198,
+        "v_trig_size": 10,
+        "alphabet_s": 0.284,
+        "learn_s": 11.543,
+        "total_s": 11.826
+      }
+    ],
+    "stats": {
+      "learned_alphabet": null,
+      "expanded_symbols": null,
+      "alphabet_probes": null,
+      "states": null,
+      "transitions": null,
+      "membership_queries": null,
+      "v_trig_size": null,
+      "total_s": null
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Curated RFC excerpts for the MessageSocket boundary target (target #6,
+# tlslite-msgsock; doc 6.2: properties come from explicit clauses; the
+# auditor only sees these excerpts, never invents them). Per the repo
+# convention these are curated paraphrases of the normative statements,
+# with machine-readable `limits` the deterministic audit compares probe
+# values against. Keys match the `rfc:` fields in
+# properties-tlslite-msgsock.yaml.
+
+"RFC 5246 section 6.2.1":
+  clause: "RFC 5246 section 6.2.1"
+  text: >-
+    The TLS record layer header consists of a content type (one byte),
+    protocol version (two bytes: major, minor) and length (two bytes).
+    In TLS 1.2 the version is 3,3 and the record layer MUST NOT accept a
+    record whose major version is anything other than 3; records with an
+    unknown content type MUST be rejected with an unexpected_message fatal
+    alert (section 7.2.2). Valid content types are change_cipher_spec (20),
+    alert (21), handshake (22), application_data (23) - heartbeat (24,
+    RFC 6520) is admitted by this implementation's content-type set.
+    A record header is 5 bytes; a shorter stream cannot carry a record.
+  # machine-readable limits; structured specs drive both the deterministic
+  # audit judgment AND probe synthesis (scripts never encode the defect):
+  #   {equals: N} - field must equal N exactly
+  #   {min: N}    - field must not fall below N
+  #   [v, ...]    - field must be one of the listed values
+  limits:
+    version_major: {equals: 3}
+    content_types: [20, 21, 22, 23, 24]
+    header_bytes: {min: 5}
+  # backlog 3.4 reject_class: deliberately ABSENT at this boundary, for the
+  # same family of reasons as target #5: the wrong-class deviation for
+  # undefined content types (ctype 255 -> TLSRecordOverflow instead of the
+  # mandated unexpected_message) is the SAME upstream #469 root cause
+  # already ledgered at the class boundary (target #3, af-010) and the
+  # alert boundary (target #5, defects 001-003); at THIS boundary the
+  # exceptions propagate RAW and the property speaks about version
+  # acceptance. A reject_class mapping here would also misfire on the
+  # clean-abrupt true negatives (truncated header / zero payload close
+  # without any rejection class).

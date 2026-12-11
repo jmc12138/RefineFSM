@@ -1,0 +1,31 @@
+MODULE main
+  VAR
+    _ms : 0..1000;
+    _sock : 0..1000;
+    phase : {EMPTY, DELIVERED, PENDING};
+    input_event : {AbruptRecord, AppDataRecord, BufferedRecord, HeartbeatRecord, MalformedRecord, MessageRecord, OverflowRecord, RawMsgRecord};
+    input_ctype : 0..255;
+    input_dlen : 0..8;
+    input_kind : {message, buffered, abrupt, overflow, malformed};
+    input_vmaj : 0..255;
+    input_vmin : 3..3;
+  ASSIGN
+    init(phase) := EMPTY;
+    init(_ms) := 0;
+    init(_sock) := 0;
+  TRANS
+    (input_event = AbruptRecord) -> (((!(input_kind = message) & !(input_kind = buffered)) & next(phase) = phase))
+  TRANS
+    (input_event = AppDataRecord) -> ((TRUE & next(phase) = DELIVERED))
+  TRANS
+    (input_event = BufferedRecord) -> ((!(input_kind = message) & next(phase) = PENDING))
+  TRANS
+    (input_event = HeartbeatRecord) -> ((TRUE & next(phase) = DELIVERED))
+  TRANS
+    (input_event = MalformedRecord) -> (((!(input_kind = message) & !(input_kind = buffered) & !(input_kind = abrupt) & !(input_kind = overflow)) & next(phase) = phase))
+  TRANS
+    (input_event = MessageRecord) -> ((!(input_ctype in {23, 24}) & next(phase) = DELIVERED))
+  TRANS
+    (input_event = OverflowRecord) -> (((!(input_kind = message) & !(input_kind = buffered) & !(input_kind = abrupt)) & next(phase) = phase))
+  TRANS
+    (input_event = RawMsgRecord) -> (((input_ctype = 22 & input_dlen = 8 & input_vmaj = 2 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_dlen = 8 & input_vmaj = 4 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_dlen = 8 & input_vmaj = 0 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 22 & input_dlen = 8 & input_vmaj = 255 & input_vmin = 3) & next(phase) = phase))

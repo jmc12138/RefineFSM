@@ -1,0 +1,278 @@
+{
+  "source_host": "H200 (128-core Xeon, real C protocol codebases under /mnt/ssd1/refinefsm/targets/ and wolfssl-5.1.1-stable)",
+  "ground_truth_reference": "docs/state-variable-ground-truth-2026-11-09.md (63 primary FSM axes across 10 real C protocol stacks)",
+  "summary": {
+    "regex_kw": {
+      "description": "Deterministic keyword/regex heuristic on struct field names (no AST dispatch info, no LLM)",
+      "total_selected": 463,
+      "tp": 57,
+      "fp": 406,
+      "fn": 6,
+      "micro_precision": 0.1231,
+      "micro_recall": 0.9048,
+      "micro_f1": 0.2167
+    },
+    "ast_dispatch_only": {
+      "description": "All struct fields appearing in dispatcher if/switch predicates with local #define macro resolution (no LLM)",
+      "total_selected": 1266,
+      "tp": 55,
+      "fp": 1211,
+      "fn": 8,
+      "micro_precision": 0.0434,
+      "micro_recall": 0.873,
+      "micro_f1": 0.0828
+    },
+    "ast_dispatch_filtered": {
+      "description": "Dispatcher-gated fields + deterministic non-pointer/non-array/non-buffer + state-keyword static filter (no LLM)",
+      "total_selected": 152,
+      "tp": 46,
+      "fp": 106,
+      "fn": 17,
+      "micro_precision": 0.3026,
+      "micro_recall": 0.7302,
+      "micro_f1": 0.4279
+    }
+  },
+  "per_target": [
+    {
+      "target": "OpenSSL-dev",
+      "protocol": "TLS",
+      "raw_distinct_struct_fields": 555,
+      "gt_axes_count": 11,
+      "regex_kw": {
+        "selected": 63,
+        "precision": 0.159,
+        "recall": 0.909,
+        "f1": 0.27
+      },
+      "ast_dispatch_only": {
+        "selected": 163,
+        "precision": 0.055,
+        "recall": 0.818,
+        "f1": 0.103
+      },
+      "ast_dispatch_filtered": {
+        "selected": 22,
+        "precision": 0.409,
+        "recall": 0.818,
+        "f1": 0.545
+      }
+    },
+    {
+      "target": "wolfSSL-5.1.1",
+      "protocol": "TLS",
+      "raw_distinct_struct_fields": 813,
+      "gt_axes_count": 6,
+      "regex_kw": {
+        "selected": 83,
+        "precision": 0.072,
+        "recall": 1.0,
+        "f1": 0.135
+      },
+      "ast_dispatch_only": {
+        "selected": 440,
+        "precision": 0.014,
+        "recall": 1.0,
+        "f1": 0.027
+      },
+      "ast_dispatch_filtered": {
+        "selected": 42,
+        "precision": 0.143,
+        "recall": 1.0,
+        "f1": 0.25
+      }
+    },
+    {
+      "target": "MbedTLS-3.6.2",
+      "protocol": "TLS",
+      "raw_distinct_struct_fields": 318,
+      "gt_axes_count": 1,
+      "regex_kw": {
+        "selected": 31,
+        "precision": 0.032,
+        "recall": 1.0,
+        "f1": 0.062
+      },
+      "ast_dispatch_only": {
+        "selected": 161,
+        "precision": 0.006,
+        "recall": 1.0,
+        "f1": 0.012
+      },
+      "ast_dispatch_filtered": {
+        "selected": 11,
+        "precision": 0.091,
+        "recall": 1.0,
+        "f1": 0.167
+      }
+    },
+    {
+      "target": "GnuTLS-3.8.9",
+      "protocol": "TLS",
+      "raw_distinct_struct_fields": 378,
+      "gt_axes_count": 2,
+      "regex_kw": {
+        "selected": 48,
+        "precision": 0.042,
+        "recall": 1.0,
+        "f1": 0.08
+      },
+      "ast_dispatch_only": {
+        "selected": 92,
+        "precision": 0.022,
+        "recall": 1.0,
+        "f1": 0.043
+      },
+      "ast_dispatch_filtered": {
+        "selected": 10,
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.333
+      }
+    },
+    {
+      "target": "s2n-tls-1.5.14",
+      "protocol": "TLS",
+      "raw_distinct_struct_fields": 149,
+      "gt_axes_count": 4,
+      "regex_kw": {
+        "selected": 22,
+        "precision": 0.182,
+        "recall": 1.0,
+        "f1": 0.308
+      },
+      "ast_dispatch_only": {
+        "selected": 24,
+        "precision": 0.125,
+        "recall": 0.75,
+        "f1": 0.214
+      },
+      "ast_dispatch_filtered": {
+        "selected": 7,
+        "precision": 0.429,
+        "recall": 0.75,
+        "f1": 0.545
+      }
+    },
+    {
+      "target": "LibreSSL-4.0.0",
+      "protocol": "TLS",
+      "raw_distinct_struct_fields": 309,
+      "gt_axes_count": 10,
+      "regex_kw": {
+        "selected": 35,
+        "precision": 0.286,
+        "recall": 1.0,
+        "f1": 0.444
+      },
+      "ast_dispatch_only": {
+        "selected": 98,
+        "precision": 0.071,
+        "recall": 0.7,
+        "f1": 0.13
+      },
+      "ast_dispatch_filtered": {
+        "selected": 13,
+        "precision": 0.538,
+        "recall": 0.7,
+        "f1": 0.609
+      }
+    },
+    {
+      "target": "OpenSSH-9.9p1",
+      "protocol": "SSH",
+      "raw_distinct_struct_fields": 117,
+      "gt_axes_count": 9,
+      "regex_kw": {
+        "selected": 17,
+        "precision": 0.353,
+        "recall": 0.667,
+        "f1": 0.462
+      },
+      "ast_dispatch_only": {
+        "selected": 91,
+        "precision": 0.099,
+        "recall": 1.0,
+        "f1": 0.18
+      },
+      "ast_dispatch_filtered": {
+        "selected": 12,
+        "precision": 0.333,
+        "recall": 0.444,
+        "f1": 0.381
+      }
+    },
+    {
+      "target": "Dropbear-2024.86",
+      "protocol": "SSH",
+      "raw_distinct_struct_fields": 141,
+      "gt_axes_count": 10,
+      "regex_kw": {
+        "selected": 30,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "ast_dispatch_only": {
+        "selected": 38,
+        "precision": 0.21,
+        "recall": 0.8,
+        "f1": 0.333
+      },
+      "ast_dispatch_filtered": {
+        "selected": 12,
+        "precision": 0.583,
+        "recall": 0.7,
+        "f1": 0.636
+      }
+    },
+    {
+      "target": "libssh-0.11.2",
+      "protocol": "SSH",
+      "raw_distinct_struct_fields": 104,
+      "gt_axes_count": 7,
+      "regex_kw": {
+        "selected": 17,
+        "precision": 0.353,
+        "recall": 0.857,
+        "f1": 0.5
+      },
+      "ast_dispatch_only": {
+        "selected": 41,
+        "precision": 0.171,
+        "recall": 1.0,
+        "f1": 0.292
+      },
+      "ast_dispatch_filtered": {
+        "selected": 9,
+        "precision": 0.556,
+        "recall": 0.714,
+        "f1": 0.625
+      }
+    },
+    {
+      "target": "libssh2-1.11.1",
+      "protocol": "SSH",
+      "raw_distinct_struct_fields": 331,
+      "gt_axes_count": 3,
+      "regex_kw": {
+        "selected": 117,
+        "precision": 0.017,
+        "recall": 0.667,
+        "f1": 0.033
+      },
+      "ast_dispatch_only": {
+        "selected": 118,
+        "precision": 0.025,
+        "recall": 1.0,
+        "f1": 0.05
+      },
+      "ast_dispatch_filtered": {
+        "selected": 14,
+        "precision": 0.143,
+        "recall": 0.667,
+        "f1": 0.235
+      }
+    }
+  ]
+}

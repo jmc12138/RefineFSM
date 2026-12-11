@@ -1,0 +1,13 @@
+{
+ "generic-raw-rejected-rawmsgrecord": {
+  "correct": false,
+  "event": "RawMsgRecord",
+  "forbid_outputs": [
+   "abrupt_close",
+   "message_buffered",
+   "message_delivered",
+   "unfragmented_passthrough"
+  ],
+  "rule": "(event, forbid-output set) equality with a hand-specialized property"
+ }
+}

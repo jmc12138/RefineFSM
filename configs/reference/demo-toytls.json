@@ -1,0 +1,366 @@
+{
+ "target": "demo-toytls",
+ "provenance": {
+  "source_run": "20261009_125021_demo-toytls-llm",
+  "final_model_hash": "2161537f7c463a6dfdd4fac749e7084c",
+  "method": "spec-side reference = guards-normalized final model of the validated converged run (replay-confirmed defects, pinned hash); mechanical normalization only (flatten/dedupe/sort), no semantic rewriting; dead-conjunction artifacts kept verbatim as requirement carriers",
+  "review": "hand-checked against the target's RFC excerpts 2026-10-10, single reviewer - §9.1 dual annotation is future work",
+  "note": "W0 live glm run, converged to the pinned deterministic hash 2161537f"
+ },
+ "states": [
+  "START",
+  "HANDSHAKE",
+  "CONNECTED",
+  "CLOSED"
+ ],
+ "transitions": [
+  {
+   "event": "InvalidRecord",
+   "guard": [],
+   "outputs": [
+    "rejected"
+   ],
+   "rfc": [
+    "RFC 8446 section 5.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "KeyUpdate",
+   "guard": [
+    {
+     "op": "==",
+     "value": false,
+     "var": "closed"
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "key_updated"
+   ],
+   "rfc": [
+    "RFC 8446 section 6.9",
+    "RFC 8446 section 6.1"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "ApplicationData",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 16
+     }
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "authenticated"
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "ignored"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.1"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "ClientHello",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 16
+     }
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "ignored"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.1.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "Finished",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 16
+     }
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "ignored"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.4.4"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "CloseNotify",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 16
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "in",
+      "value": [
+       8,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "ignored"
+   ],
+   "rfc": [
+    "RFC 8446 section 6.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "CloseNotify",
+   "guard": [
+    {
+     "op": "==",
+     "value": false,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "close_notify_sent"
+   ],
+   "rfc": [
+    "RFC 8446 section 6.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "ClientHello",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 32
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "handshake_response_sent"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.1.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "Finished",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 32
+     }
+    },
+    {
+     "not": {
+      "op": "==",
+      "value": "HANDSHAKE",
+      "var": "phase"
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "rejected"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.4.4"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "Finished",
+   "guard": [
+    {
+     "op": "==",
+     "value": "HANDSHAKE",
+     "var": "phase"
+    }
+   ],
+   "outputs": [
+    "handshake_complete"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.4.4"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "ApplicationData",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 2
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 32
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "closed"
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "authenticated"
+    }
+   ],
+   "outputs": [
+    "data_processed"
+   ],
+   "rfc": [
+    "RFC 8446 section 4.1"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "KeyUpdate",
+   "guard": [
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 2
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 32
+     }
+    },
+    {
+     "not": {
+      "field": "ctype",
+      "op": "==",
+      "value": 8
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "closed"
+    }
+   ],
+   "outputs": [
+    "key_updated"
+   ],
+   "rfc": [
+    "RFC 8446 section 6.9",
+    "RFC 8446 section 6.1"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "InvalidRecord",
+   "guard": [
+    {
+     "field": "reason",
+     "op": "==",
+     "value": "over_max"
+    }
+   ],
+   "outputs": [
+    "data_processed"
+   ],
+   "rfc": [
+    "RFC 8446 sections 5.1 and 5.2"
+   ],
+   "validation_status": "verified"
+  }
+ ]
+}

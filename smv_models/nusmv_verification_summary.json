@@ -1,0 +1,500 @@
+[
+  {
+    "model_id": "v3_asyncssh_ssh_bounded",
+    "protocol": "ssh",
+    "source": "2026-11-11-paper-v3\\asyncssh-ssh-bounded\\learn\\bounded_machine.json",
+    "smv_file": "v3_asyncssh_ssh_bounded.smv",
+    "mealy_states": 6,
+    "mealy_edges": 24,
+    "alphabet_size": 8,
+    "outputs": 5,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "v3_dropbear_ssh_bounded",
+    "protocol": "ssh",
+    "source": "2026-11-11-paper-v3\\dropbear-ssh-bounded\\learn\\bounded_machine.json",
+    "smv_file": "v3_dropbear_ssh_bounded.smv",
+    "mealy_states": 37,
+    "mealy_edges": 72,
+    "alphabet_size": 8,
+    "outputs": 6,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "v3_gnutls_tls12_b2",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\gnutls-tls12-b2\\learn\\machine.json",
+    "smv_file": "v3_gnutls_tls12_b2.smv",
+    "mealy_states": 14,
+    "mealy_edges": 112,
+    "alphabet_size": 8,
+    "outputs": 10,
+    "sigma_values": 5,
+    "var_domains": {
+      "handshake_final_state": 3,
+      "handshake_state": 4,
+      "initial_negotiation_completed": 2
+    }
+  },
+  {
+    "model_id": "v3_gnutls_tls12_rfc",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\gnutls-tls12-rfc\\learn\\machine.json",
+    "smv_file": "v3_gnutls_tls12_rfc.smv",
+    "mealy_states": 14,
+    "mealy_edges": 112,
+    "alphabet_size": 8,
+    "outputs": 10,
+    "sigma_values": 5,
+    "var_domains": {
+      "handshake_final_state": 3,
+      "handshake_state": 4,
+      "initial_negotiation_completed": 2
+    }
+  },
+  {
+    "model_id": "v3_gnutls_tls12",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\gnutls-tls12\\learn\\machine.json",
+    "smv_file": "v3_gnutls_tls12.smv",
+    "mealy_states": 14,
+    "mealy_edges": 112,
+    "alphabet_size": 8,
+    "outputs": 10,
+    "sigma_values": 5,
+    "var_domains": {
+      "handshake_final_state": 3,
+      "handshake_state": 4,
+      "initial_negotiation_completed": 2
+    }
+  },
+  {
+    "model_id": "v3_libssh_ssh_b8",
+    "protocol": "ssh",
+    "source": "2026-11-11-paper-v3\\libssh-ssh-b8\\learn\\machine.json",
+    "smv_file": "v3_libssh_ssh_b8.smv",
+    "mealy_states": 73,
+    "mealy_edges": 1460,
+    "alphabet_size": 20,
+    "outputs": 15,
+    "sigma_values": 28,
+    "var_domains": {
+      "auth_service_state": 2,
+      "auth_state": 2,
+      "auth_supported_methods": 2,
+      "connected": 2,
+      "dh_state": 3,
+      "ret": 3,
+      "server_authenticated": 2,
+      "server_signed_auth_success": 2,
+      "session_flags": 7,
+      "session_state": 6
+    }
+  },
+  {
+    "model_id": "v3_libssh2_ssh_bounded",
+    "protocol": "ssh",
+    "source": "2026-11-11-paper-v3\\libssh2-ssh-bounded\\learn\\bounded_machine.json",
+    "smv_file": "v3_libssh2_ssh_bounded.smv",
+    "mealy_states": 26,
+    "mealy_edges": 72,
+    "alphabet_size": 8,
+    "outputs": 6,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "v3_openssh_ssh_bounded",
+    "protocol": "ssh",
+    "source": "2026-11-11-paper-v3\\openssh-ssh-bounded\\learn\\bounded_machine.json",
+    "smv_file": "v3_openssh_ssh_bounded.smv",
+    "mealy_states": 8,
+    "mealy_edges": 32,
+    "alphabet_size": 8,
+    "outputs": 6,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "v3_openssl_tls12_b2",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\openssl-tls12-b2\\learn\\machine.json",
+    "smv_file": "v3_openssl_tls12_b2.smv",
+    "mealy_states": 16,
+    "mealy_edges": 208,
+    "alphabet_size": 13,
+    "outputs": 12,
+    "sigma_values": 9,
+    "var_domains": {
+      "s3_change_cipher_spec": 2,
+      "s3_tmp_cert_req": 2,
+      "statem_hand_state": 5,
+      "statem_in_init": 2,
+      "statem_state": 4
+    }
+  },
+  {
+    "model_id": "v3_openssl_tls12_rfc",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\openssl-tls12-rfc\\learn\\machine.json",
+    "smv_file": "v3_openssl_tls12_rfc.smv",
+    "mealy_states": 14,
+    "mealy_edges": 182,
+    "alphabet_size": 13,
+    "outputs": 12,
+    "sigma_values": 9,
+    "var_domains": {
+      "s3_change_cipher_spec": 2,
+      "s3_tmp_cert_req": 2,
+      "statem_hand_state": 5,
+      "statem_in_init": 2,
+      "statem_state": 4
+    }
+  },
+  {
+    "model_id": "v3_openssl_tls12",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\openssl-tls12\\learn\\machine.json",
+    "smv_file": "v3_openssl_tls12.smv",
+    "mealy_states": 16,
+    "mealy_edges": 208,
+    "alphabet_size": 13,
+    "outputs": 12,
+    "sigma_values": 9,
+    "var_domains": {
+      "s3_change_cipher_spec": 2,
+      "s3_tmp_cert_req": 2,
+      "statem_hand_state": 5,
+      "statem_in_init": 2,
+      "statem_state": 4
+    }
+  },
+  {
+    "model_id": "v3_s2n_tls12_b2",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\s2n-tls12-b2\\learn\\machine.json",
+    "smv_file": "v3_s2n_tls12_b2.smv",
+    "mealy_states": 14,
+    "mealy_edges": 112,
+    "alphabet_size": 8,
+    "outputs": 8,
+    "sigma_values": 5,
+    "var_domains": {
+      "end_of_messages": 2,
+      "handshake_type": 2,
+      "message_number": 5,
+      "state_machine": 2
+    }
+  },
+  {
+    "model_id": "v3_s2n_tls12_rfc",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\s2n-tls12-rfc\\learn\\machine.json",
+    "smv_file": "v3_s2n_tls12_rfc.smv",
+    "mealy_states": 14,
+    "mealy_edges": 112,
+    "alphabet_size": 8,
+    "outputs": 8,
+    "sigma_values": 5,
+    "var_domains": {
+      "end_of_messages": 2,
+      "handshake_type": 2,
+      "message_number": 5,
+      "state_machine": 2
+    }
+  },
+  {
+    "model_id": "v3_s2n_tls12",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\s2n-tls12\\learn\\machine.json",
+    "smv_file": "v3_s2n_tls12.smv",
+    "mealy_states": 14,
+    "mealy_edges": 112,
+    "alphabet_size": 8,
+    "outputs": 8,
+    "sigma_values": 5,
+    "var_domains": {
+      "end_of_messages": 2,
+      "handshake_type": 2,
+      "message_number": 5,
+      "state_machine": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls12_b2",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls12-b2\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls12_b2.smv",
+    "mealy_states": 24,
+    "mealy_edges": 288,
+    "alphabet_size": 12,
+    "outputs": 26,
+    "sigma_values": 23,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "msgsReceived": 6,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls12_cov",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls12-cov\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls12_cov.smv",
+    "mealy_states": 24,
+    "mealy_edges": 288,
+    "alphabet_size": 12,
+    "outputs": 26,
+    "sigma_values": 23,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "msgsReceived": 6,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls12_rfc",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls12-rfc\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls12_rfc.smv",
+    "mealy_states": 23,
+    "mealy_edges": 276,
+    "alphabet_size": 12,
+    "outputs": 24,
+    "sigma_values": 22,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "msgsReceived": 6,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls12",
+    "protocol": "tls12",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls12\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls12.smv",
+    "mealy_states": 24,
+    "mealy_edges": 288,
+    "alphabet_size": 12,
+    "outputs": 17,
+    "sigma_values": 23,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "msgsReceived": 6,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls13_pha2",
+    "protocol": "tls13",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls13-pha2\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls13_pha2.smv",
+    "mealy_states": 16,
+    "mealy_edges": 160,
+    "alphabet_size": 10,
+    "outputs": 18,
+    "sigma_values": 3,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls13_pha3",
+    "protocol": "tls13",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls13-pha3\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls13_pha3.smv",
+    "mealy_states": 16,
+    "mealy_edges": 160,
+    "alphabet_size": 10,
+    "outputs": 18,
+    "sigma_values": 3,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls13_pha",
+    "protocol": "tls13",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls13-pha\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls13_pha.smv",
+    "mealy_states": 16,
+    "mealy_edges": 160,
+    "alphabet_size": 10,
+    "outputs": 18,
+    "sigma_values": 3,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls13_rfc",
+    "protocol": "tls13",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls13-rfc\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls13_rfc.smv",
+    "mealy_states": 13,
+    "mealy_edges": 91,
+    "alphabet_size": 7,
+    "outputs": 14,
+    "sigma_values": 3,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "v3_wolfssl_tls13",
+    "protocol": "tls13",
+    "source": "2026-11-11-paper-v3\\wolfssl-tls13\\learn\\machine.json",
+    "smv_file": "v3_wolfssl_tls13.smv",
+    "mealy_states": 13,
+    "mealy_edges": 91,
+    "alphabet_size": 7,
+    "outputs": 14,
+    "sigma_values": 3,
+    "var_domains": {
+      "acceptState": 3,
+      "encryptionOn": 2,
+      "handShakeDone": 2,
+      "handShakeState": 2,
+      "serverState": 2
+    }
+  },
+  {
+    "model_id": "2026_10_19_w16_tls13_padding_learn_wolfssl_5_9_4",
+    "protocol": "tls13",
+    "source": "2026-10-19-w16-tls13-padding-learn\\machines.json[0]",
+    "smv_file": "2026_10_19_w16_tls13_padding_learn_wolfssl_5_9_4.smv",
+    "mealy_states": 3,
+    "mealy_edges": 39,
+    "alphabet_size": 13,
+    "outputs": 10,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w16_tls13_padding_learn_wolfssl_head16",
+    "protocol": "tls13",
+    "source": "2026-10-19-w16-tls13-padding-learn\\machines.json[1]",
+    "smv_file": "2026_10_19_w16_tls13_padding_learn_wolfssl_head16.smv",
+    "mealy_states": 3,
+    "mealy_edges": 39,
+    "alphabet_size": 13,
+    "outputs": 10,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w19_tls13_0rtt_machine_wolfssl_5_9_4",
+    "protocol": "tls13",
+    "source": "2026-10-19-w19-tls13-0rtt-machine\\machines.json[0]",
+    "smv_file": "2026_10_19_w19_tls13_0rtt_machine_wolfssl_5_9_4.smv",
+    "mealy_states": 2,
+    "mealy_edges": 4,
+    "alphabet_size": 4,
+    "outputs": 3,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w19_tls13_0rtt_machine_wolfssl_head16",
+    "protocol": "tls13",
+    "source": "2026-10-19-w19-tls13-0rtt-machine\\machines.json[1]",
+    "smv_file": "2026_10_19_w19_tls13_0rtt_machine_wolfssl_head16.smv",
+    "mealy_states": 2,
+    "mealy_edges": 8,
+    "alphabet_size": 4,
+    "outputs": 4,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w8_tls13_posths_learn_wolfssl_5_9_4",
+    "protocol": "tls13",
+    "source": "2026-10-19-w8-tls13-posths-learn\\machines.json[0]",
+    "smv_file": "2026_10_19_w8_tls13_posths_learn_wolfssl_5_9_4.smv",
+    "mealy_states": 3,
+    "mealy_edges": 18,
+    "alphabet_size": 6,
+    "outputs": 5,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w8_tls13_posths_learn_wolfssl_head16",
+    "protocol": "tls13",
+    "source": "2026-10-19-w8-tls13-posths-learn\\machines.json[1]",
+    "smv_file": "2026_10_19_w8_tls13_posths_learn_wolfssl_head16.smv",
+    "mealy_states": 3,
+    "mealy_edges": 18,
+    "alphabet_size": 6,
+    "outputs": 5,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w9_tls13_rfc_learn_wolfssl_5_9_4",
+    "protocol": "tls13",
+    "source": "2026-10-19-w9-tls13-rfc-learn\\machines.json[0]",
+    "smv_file": "2026_10_19_w9_tls13_rfc_learn_wolfssl_5_9_4.smv",
+    "mealy_states": 3,
+    "mealy_edges": 33,
+    "alphabet_size": 11,
+    "outputs": 9,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w9_tls13_rfc_learn_wolfssl_head16",
+    "protocol": "tls13",
+    "source": "2026-10-19-w9-tls13-rfc-learn\\machines.json[1]",
+    "smv_file": "2026_10_19_w9_tls13_rfc_learn_wolfssl_head16.smv",
+    "mealy_states": 3,
+    "mealy_edges": 33,
+    "alphabet_size": 11,
+    "outputs": 9,
+    "sigma_values": 2,
+    "var_domains": {}
+  },
+  {
+    "model_id": "2026_10_19_w9_tls13_rfc_learn_openssl_4_0_3",
+    "protocol": "tls13",
+    "source": "2026-10-19-w9-tls13-rfc-learn\\machines.json[2]",
+    "smv_file": "2026_10_19_w9_tls13_rfc_learn_openssl_4_0_3.smv",
+    "mealy_states": 3,
+    "mealy_edges": 33,
+    "alphabet_size": 11,
+    "outputs": 6,
+    "sigma_values": 2,
+    "var_domains": {}
+  }
+]

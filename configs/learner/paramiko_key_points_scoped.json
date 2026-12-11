@@ -1,0 +1,281 @@
+{
+ "model": "glm-5.1",
+ "scoped": true,
+ "sul": "paramiko",
+ "functions": [
+  "learn_paramiko.py:<lambda>",
+  "learn_paramiko.py:handle_packet",
+  "transport.py:<genexpr>",
+  "transport.py:_activate_inbound",
+  "transport.py:_filter_algorithm",
+  "transport.py:_log",
+  "transport.py:_negotiate_keys",
+  "transport.py:_parse_channel_open",
+  "transport.py:_parse_ext_info",
+  "transport.py:_parse_global_request",
+  "transport.py:_parse_kex_init",
+  "transport.py:_parse_newkeys",
+  "transport.py:_really_parse_kex_init",
+  "transport.py:_send_kex_init",
+  "transport.py:_send_message",
+  "transport.py:preferred_ciphers",
+  "transport.py:preferred_compression",
+  "transport.py:preferred_kex",
+  "transport.py:preferred_keys",
+  "transport.py:preferred_macs"
+ ],
+ "key_points": [
+  {
+   "file": "learn_paramiko.py",
+   "line": 65,
+   "function": "handle_packet",
+   "kind": "access-control",
+   "why": "Gates the packet on the handler table: if no handler is registered for ptype (line 66), the message is rejected ('not_in_table') without further processing \u2014 the only decision point that conditionally blocks a message type."
+  },
+  {
+   "file": "transport.py",
+   "line": 568,
+   "function": "_filter_algorithm",
+   "kind": "access-control",
+   "why": "Enforces the locally configured disabled_algorithms policy by excluding disabled algorithms from the negotiated set, gating which cryptographic algorithms can be offered/accepted for the connection."
+  },
+  {
+   "file": "transport.py",
+   "line": 2200,
+   "function": "_negotiate_keys",
+   "kind": "auth",
+   "why": "_parse_kex_init parses and validates the remote key-exchange init packet; malformed/unusual parameters raise SSHException (per comment at 2191), gating peer cryptographic negotiation"
+  },
+  {
+   "file": "transport.py",
+   "line": 2201,
+   "function": "_negotiate_keys",
+   "kind": "auth",
+   "why": "start_kex initiates the key exchange that authenticates the peer and establishes session keys; errors here abort authentication"
+  },
+  {
+   "file": "transport.py",
+   "line": 2261,
+   "function": "_send_kex_init",
+   "kind": "access-control",
+   "why": "Guards the KEX algorithm negotiation: when no modulus pack is available, group-exchange algorithms must be excluded from the offered set (a security/configuration limit on which algorithms may be negotiated)."
+  },
+  {
+   "file": "transport.py",
+   "line": 2269,
+   "function": "_send_kex_init",
+   "kind": "access-control",
+   "why": "Enforces the limit by rewriting the security options' kex list, removing diffie-hellman-group-exchange algorithms from what the server will accept/advertise."
+  },
+  {
+   "file": "transport.py",
+   "line": 2294,
+   "function": "_send_kex_init",
+   "kind": "access-control",
+   "why": "Decides whether to advertise kex-strict-* (strict KEX / Terrapin mitigation), gating the stricter key-exchange behavior on the advertise_strict_kex configuration limit."
+  },
+  {
+   "file": "transport.py",
+   "line": 2391,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Sets agreed_on_strict_kex (strict-kex anti-injection security mode) only when the remote advertises the exact expected kex-strict-* token and local advertisement is enabled \u2014 a security-mode negotiation decision."
+  },
+  {
+   "file": "transport.py",
+   "line": 2403,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "CVE mitigation gate: in strict-kex mode before initial kex completes, rejects a KEXINIT whose seqno != 0, guarding against packet-injection/KEXINIT-prefix attacks."
+  },
+  {
+   "file": "transport.py",
+   "line": 2408,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Raises MessageOrderError enforcing the strict-kex sequence-number security limit from line 2403-2407."
+  },
+  {
+   "file": "transport.py",
+   "line": 2416,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Chooses the kex algorithm from the negotiated intersection of peer and locally-preferred algorithms \u2014 a security-parameter selection constrained by local policy (preferred_kex)."
+  },
+  {
+   "file": "transport.py",
+   "line": 2424,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Gates the connection on at least one mutually acceptable kex algorithm; if none, line 2428 raises IncompatiblePeer \u2014 enforcing the local algorithm-policy limit."
+  },
+  {
+   "file": "transport.py",
+   "line": 2434,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Server-side host-key algorithm selection restricted to keys actually available (server_key_dict) and locally preferred \u2014 a policy-constrained cryptographic choice."
+  },
+  {
+   "file": "transport.py",
+   "line": 2450,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Gates connection on an acceptable host-key algorithm; raises IncompatiblePeer at 2451 if none agreed \u2014 enforcement of host-key policy."
+  },
+  {
+   "file": "transport.py",
+   "line": 2455,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Verifies the server actually has a key of the requested host key type; raises IncompatiblePeer at 2456 otherwise."
+  },
+  {
+   "file": "transport.py",
+   "line": 2487,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Enforces local cipher policy: raises IncompatiblePeer at 2488 if no acceptable local or remote cipher can be agreed."
+  },
+  {
+   "file": "transport.py",
+   "line": 2511,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Enforces local MAC policy: raises IncompatiblePeer at 2512 if no acceptable MAC can be agreed."
+  },
+  {
+   "file": "transport.py",
+   "line": 2547,
+   "function": "_parse_kex_init",
+   "kind": "access-control",
+   "why": "Enforces local compression policy: raises IncompatiblePeer at 2553 if no acceptable compression algorithm can be agreed."
+  },
+  {
+   "file": "transport.py",
+   "line": 2622,
+   "function": "_activate_inbound",
+   "kind": "access-control",
+   "why": "Gates enabling delayed compression (zlib@openssh.com) on self.authenticated \u2014 an auth-state-dependent access-control decision over inbound data handling."
+  },
+  {
+   "file": "transport.py",
+   "line": 2627,
+   "function": "_activate_inbound",
+   "kind": "auth",
+   "why": "Enforces strict KEX security behavior: resets inbound sequence number after NEWKEYS only when strict mode was agreed, mitigating sequence-number manipulation (Terrapin-class) attacks."
+  },
+  {
+   "file": "transport.py",
+   "line": 2748,
+   "function": "_parse_newkeys",
+   "kind": "access-control",
+   "why": "Gates creation of the AuthHandler on server_mode, determining whether the transport will enforce authentication (server) or act as a client; this is the point where the authentication enforcement path is established."
+  },
+  {
+   "file": "transport.py",
+   "line": 2750,
+   "function": "_parse_newkeys",
+   "kind": "auth",
+   "why": "Instantiates AuthHandler, which will subsequently gate message types on authentication state; the auth decision machinery is attached here."
+  },
+  {
+   "file": "transport.py",
+   "line": 2778,
+   "function": "_parse_global_request",
+   "kind": "access-control",
+   "why": "Gates all global requests on server_mode: a client rejects any global request from the server side by setting ok=False, deciding the request is not permitted."
+  },
+  {
+   "file": "transport.py",
+   "line": 2787,
+   "function": "_parse_global_request",
+   "kind": "access-control",
+   "why": "Delegates the tcpip-forward decision to check_port_forward_request, gating port forwarding authorization."
+  },
+  {
+   "file": "transport.py",
+   "line": 2796,
+   "function": "_parse_global_request",
+   "kind": "access-control",
+   "why": "Delegates authorization of all other global request kinds to check_global_request, gating unknown request types."
+  },
+  {
+   "file": "transport.py",
+   "line": 2803,
+   "function": "_parse_global_request",
+   "kind": "access-control",
+   "why": "Chooses the success vs failure reply (cMSG_REQUEST_SUCCESS vs cMSG_REQUEST_FAILURE at 2804/2807) based on the authorization outcome."
+  },
+  {
+   "file": "transport.py",
+   "line": 2875,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Gates opening an 'auth-agent@openssh.com' channel on whether an agent-forwarding handler is configured; decision to accept forwarded agent channel"
+  },
+  {
+   "file": "transport.py",
+   "line": 2884,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Gates opening an 'x11' channel on presence of an x11 handler; decision to accept X11 forwarding channel"
+  },
+  {
+   "file": "transport.py",
+   "line": 2898,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Gates opening a 'forwarded-tcpip' channel on presence of a TCP handler; decision to accept port-forwarded channel"
+  },
+  {
+   "file": "transport.py",
+   "line": 2914,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Rejects any other channel-open kind received in client (non-server) mode; access-control gate on session role"
+  },
+  {
+   "file": "transport.py",
+   "line": 2919,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Sets reject flag for channel-open from server in client mode; enforces the rejection decision"
+  },
+  {
+   "file": "transport.py",
+   "line": 2920,
+   "function": "_parse_channel_open",
+   "kind": "privilege",
+   "why": "Chooses OPEN_FAILED_ADMINISTRATIVELY_PROHIBITED as the rejection reason/privilege class for the denied channel open"
+  },
+  {
+   "file": "transport.py",
+   "line": 2933,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Delegates the server-side authorization decision for direct-tcpip (port forwarding) requests to check_channel_direct_tcpip_request"
+  },
+  {
+   "file": "transport.py",
+   "line": 2939,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Delegates the server-side authorization decision for other channel types to check_channel_request"
+  },
+  {
+   "file": "transport.py",
+   "line": 2942,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Enforces the server_object decision: any reason other than OPEN_SUCCEEDED causes the channel to be rejected"
+  },
+  {
+   "file": "transport.py",
+   "line": 2947,
+   "function": "_parse_channel_open",
+   "kind": "access-control",
+   "why": "Sets reject flag when the server-side check denied the channel; drives the CHANNEL_OPEN_FAILURE reply"
+  }
+ ]
+}

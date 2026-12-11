@@ -1,0 +1,143 @@
+# RefineFSM target configuration: the REAL tlslite-ng record layer (vendored
+# 0.8.2), driven through targets/tlslite_ng/harness.py (adapter pattern: the
+# adapter only translates between wire bytes and the real
+# RecordLayer.recvRecord() outcomes - see docs/real-targets.md for why an
+# adapter is needed and what it must not decide).
+
+name: tlslite-ng
+protocol: TLS-1.2-record-layer
+implementation: tlslite-ng-python
+version:
+  commit: "0.8.2"
+  tag: "pypi-0.8.2"
+
+source:
+  entry_file: "../targets/tlslite_ng/harness.py"
+  entry_function: "handle_record"
+  scope_depth: 2
+  input_field_vars:
+    # local dispatch carrier -> input field name. Since backlog 3.1 this is a
+    # true ALIAS map: keys may be dotted attribute carriers (header.type) and
+    # need not equal the field name — bindings and the checker's field
+    # vocabulary stay on the field side. Semantics documented in
+    # docs/real-targets.md (§ attribute carriers), not here.
+    rtype: rtype          # local dispatch carrier == input field name
+    reason: reason        # real-exception carrier (OverlongRecord) + InvalidRecord field
+
+driver:
+  script: "../targets/tlslite_ng/driver.py"
+  input_encoder: "encode_event"
+
+phases: [ESTABLISHING, APPDATA, ALERTED]
+initial_phase: ESTABLISHING
+phase_anchors:
+  ESTABLISHING: [handle_record]
+  APPDATA: [handle_record]
+  ALERTED: [handle_record]
+
+events:
+  - name: AppData
+    direction: in
+    category: data
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: rtype, value: 23}
+  - name: Handshake
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: rtype, value: 22}
+  - name: Alert
+    direction: in
+    category: alert
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: rtype, value: 21}
+  - name: ChangeCipherSpec
+    direction: in
+    category: handshake
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: rtype, value: 20}
+  - name: OverlongRecord
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: reason, value: "overflow"}
+  - name: InvalidRecord
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 6.2.1"
+    condition: "reason != ''"
+    fields:
+      reason: [short, bad_type, over_max, bad_version]
+  - name: RawRecord
+    direction: in
+    category: raw
+    rfc_clause: "RFC 5246 section 6.2.1"
+    # raw wire abstraction for GENERATIVE probing (backlog 2.1): no adapter
+    # branch anchors it (unanchored by design - it is the input space, not an
+    # outcome); boundary probes are synthesized from the excerpt limits and
+    # replayed through the real layer. Domains cover the synthesized values
+    # (generic adjacent/boundary/extreme/zero) so escalated guards re-fire.
+    fields:
+      ctype: [0, 19, 20, 21, 22, 23, 24, 255]
+      vmaj: [0, 2, 3, 4, 255]
+      vmin: [3]
+      dlen: [0, 4, 18432, 18433]
+
+outputs:
+  - {method: accept_appdata, event: appdata_accepted, observable: true}
+  - {method: accept_handshake, event: handshake_accepted, observable: true}
+  - {method: accept_alert, event: alert_accepted, observable: true}
+  - {method: ignore_ccs, event: ccs_ignored, observable: true}
+  - {method: accept_other, event: other_accepted, observable: true}
+  - {method: reject_overflow, event: overflow_rejected, observable: true}
+  - {method: reject_malformed, event: malformed_rejected, observable: true}
+
+analysis:
+  max_iterations: 5
+  max_depth: 8
+
+triage:
+  phase_var: phase
+  # reject-class vocabulary: observable events AND emitter method names
+  reject_outputs: [rejected, ignored, reject, ignore, malformed_rejected, overflow_rejected, reject_malformed, reject_overflow]
+  emitter_prefixes: [reject, ignore, send, process, accept, emit]
+
+# adapter resource handles are transport plumbing, not protocol state
+variables:
+  exclude: [_feed, _rl]
+
+# vendored-source audit anchors (backlog 2.4): the index covers harness.py
+# only, so the real tlslite-ng decision sites would never be shown to the
+# auditor and the audit would be RFC-vs-adapter. These attach the vendored
+# implementation's own source for the OBSERVED outcome to the audit context
+# (paths relative to this config; "Class.method" names).
+audit_anchors:
+  - match_outputs: [handshake_accepted, appdata_accepted, alert_accepted, ccs_ignored, other_accepted]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/messages.py
+        function: RecordHeader3.parse
+        why: "record header fields (type, version, length) parsed here - version is never validated, the locus of accepted version deviations"
+      - file: ../targets/tlslite_ng/tlslite/recordlayer.py
+        function: RecordLayer.recvRecord
+        why: "yields the parsed header; record payload length limit (2^14) re-checked at yield"
+  - match_outputs: [overflow_rejected]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/recordlayer.py
+        function: RecordSocket.recv
+        why: "ciphertext limit 18432 = 2^14 + 1024 + 1024 check raising TLSRecordOverflow"
+  - match_outputs: [malformed_rejected]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/recordlayer.py
+        function: RecordSocket._recvHeader
+        why: "content-type membership test and SSLv2 reinterpretation; raises TLSIllegalParameterException on malformed header"
+
+replay:
+  timeout_s: 20
+  observable_keys: [out, version, length, reason, content_type]
+
+llm:
+  backend: deterministic     # "openai-compat" for a real endpoint (target-tlslite-llm.yaml)
+
+build:
+  language: python
+  entry_class: RecordLayerHarness

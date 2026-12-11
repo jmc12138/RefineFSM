@@ -1,0 +1,170 @@
+# RefineFSM target configuration #7: the REAL tlslite-ng EXPECTATION-DRIVEN
+# dispatch boundary (vendored 0.8.2), driven through targets/tlslite_ng/
+# getmsg_harness.py (adapter pattern, same discipline as targets #3-#6: the
+# adapter only translates between wire bytes and the real
+# TLSRecordLayer._getMsg outcomes). This is the boundary where the RFC-
+# MANDATED unexpected_message is composed for expectation mismatches (the
+# mirror image of target #5), where the record layer's raw exceptions are
+# WRAPPED into sent alerts (the #469 wrong-class, third boundary,
+# wire-visible), and where the version leniency composes a THIRD time.
+
+name: tlslite-getmsg
+protocol: TLS-1.2-expectation-dispatch
+implementation: tlslite-ng-python
+version:
+  commit: "0.8.2"
+  tag: "pypi-0.8.2"
+
+source:
+  entry_file: "../targets/tlslite_ng/getmsg_harness.py"
+  entry_function: "handle_msg"
+  scope_depth: 2
+  input_field_vars:
+    # local outcome carriers -> input field names (identity map, the shape
+    # 3.1 made cheap - the adapter dispatches on plain locals)
+    kind: kind            # outcome class (message/local_alert/remote_alert/abrupt)
+    desc: adesc           # REAL alert description the implementation chose or raised
+
+driver:
+  script: "../targets/tlslite_ng/getmsg_driver.py"
+  input_encoder: "encode_event"
+
+phases: [ESTABLISHING, DELIVERED, ALERTED]
+initial_phase: ESTABLISHING
+phase_anchors:
+  ESTABLISHING: [handle_msg]
+  DELIVERED: [handle_msg]
+  ALERTED: [handle_msg]
+
+events:
+  - name: UnexpectedMessageAlert
+    direction: in
+    category: alert
+    rfc_clause: "RFC 5246 section 7.2.2"
+    carrier: {var: adesc, value: 10}
+  - name: RecordOverflowAlert
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 7.2.2"
+    carrier: {var: adesc, value: 22}
+  - name: IllegalParameterAlert
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 7.2.2"
+    carrier: {var: adesc, value: 47}
+  - name: InternalErrorAlert
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 7.2.2"
+    carrier: {var: adesc, value: 50}
+  - name: RemoteAlert
+    direction: in
+    category: alert
+    rfc_clause: "RFC 5246 section 7.2.1"
+    carrier: {var: kind, value: "remote_alert"}
+  - name: MessageReturned
+    direction: in
+    category: data
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "message"}
+  - name: AbruptClose
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 5246 section 6.2.1"
+    carrier: {var: kind, value: "abrupt"}
+  - name: RawGetMsg
+    direction: in
+    category: raw
+    rfc_clause: "RFC 5246 section 6.2.1"
+    # raw abstraction for GENERATIVE probing (backlog 2.1): no adapter
+    # branch anchors it (unanchored by design - it is the input space, not
+    # an outcome); the driver encodes byte 0 = expected record content
+    # type, byte 1 = expected handshake subtype (0 = none), then the
+    # record. No length domain: the excerpt deliberately carries no length
+    # limit (see rfc_excerpts_tlslite-getmsg.yaml).
+    fields:
+      expected: [20, 21, 22, 23]
+      ctype: [0, 19, 20, 21, 22, 23, 24, 255]
+      vmaj: [0, 2, 3, 4, 255]
+      vmin: [3]
+
+outputs:
+  - {method: deliver_message, event: message_returned, observable: true}
+  - {method: send_unexpected_message_alert, event: unexpected_message_alert, observable: true}
+  - {method: send_illegal_parameter_alert, event: illegal_parameter_alert, observable: true}
+  - {method: send_record_overflow_alert, event: record_overflow_alert, observable: true}
+  - {method: send_internal_error_alert, event: internal_error_alert, observable: true}
+  - {method: send_other_alert, event: other_alert_sent, observable: true}
+  - {method: remote_alert_received, event: remote_alert_received, observable: true}
+  - {method: close_abrupt, event: abrupt_close, observable: true}
+  - {method: fail_unexpected, event: unexpected_failure, observable: true}
+
+analysis:
+  max_iterations: 5
+  max_depth: 8
+
+triage:
+  phase_var: phase
+  # reject-class vocabulary: observable events AND emitter method names
+  # (exact-match in the classifier - name both forms, as targets #3/#5/#6 do)
+  reject_outputs: [rejected, ignored, reject, ignore,
+                   unexpected_message_alert, record_overflow_alert,
+                   illegal_parameter_alert, internal_error_alert,
+                   other_alert_sent, remote_alert_received, abrupt_close,
+                   unexpected_failure, send_unexpected_message_alert,
+                   send_illegal_parameter_alert, send_record_overflow_alert,
+                   send_internal_error_alert, send_other_alert,
+                   remote_alert_received, close_abrupt, fail_unexpected]
+  emitter_prefixes: [deliver, send, ignore, close, fail, accept, reject,
+                     remote, emit]
+
+# one fresh real connection per input (the alert paths shut it down); the
+# sock/layer handles are transport plumbing, not protocol state
+variables:
+  exclude: []
+
+# vendored-source audit anchors (backlog 2.4): the index covers
+# getmsg_harness.py only, so the REAL decision sites would never be shown
+# to the auditor. These attach the vendored implementation's own source for
+# the OBSERVED outcome (paths relative to this config; function names are
+# AST-located).
+audit_anchors:
+  - match_outputs: [unexpected_message_alert, other_alert_sent]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/tlsrecordlayer.py
+        function: TLSRecordLayer._getMsg
+        why: "THE expectation-driven dispatch: record type not in expectedType and handshake subtype not in secondaryType both compose the MANDATED unexpected_message (7.2.2) - the mirror image of target #5"
+      - file: ../targets/tlslite_ng/tlslite/tlsrecordlayer.py
+        function: TLSRecordLayer._sendError
+        why: "fatal alert composition and send (flush, Alert().create, _sendMsg, _shutdown, raise TLSLocalAlert)"
+  - match_outputs: [illegal_parameter_alert, record_overflow_alert]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/tlsrecordlayer.py
+        function: TLSRecordLayer._getNextRecord
+        why: "the wrapper that CATCHES the record layer's raw exceptions and composes sent alerts: TLSIllegalParameterException -> illegal_parameter (47), TLSRecordOverflow -> record_overflow (22) - the #469 wrong-class, wire-visible at this boundary"
+  - match_outputs: [internal_error_alert]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/tlsrecordlayer.py
+        function: TLSRecordLayer._getMsg
+        why: "undecodable handshake body composes internal_error (50) where RFC 5246 7.2.2 mandates decode_error - the wrong-class candidate distinct from #469"
+  - match_outputs: [remote_alert_received]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/tlsrecordlayer.py
+        function: TLSRecordLayer._getMsg
+        why: "remote alert handling: warning-level draws a close_notify RESPONSE (wire), fatal closes silently; both raise TLSRemoteAlert with the remote's own description"
+  - match_outputs: [abrupt_close]
+    anchors:
+      - file: ../targets/tlslite_ng/tlslite/recordlayer.py
+        function: RecordSocket.recv
+        why: "end-of-stream on a drained transport raises TLSAbruptCloseError - includes the buffered-partial spin (a length-inconsistent handshake message persists and the next read drains)"
+
+replay:
+  timeout_s: 20
+  observable_keys: [out, content_type, alert, wire, reason]
+
+llm:
+  backend: deterministic     # "openai-compat" for a real endpoint
+
+build:
+  language: python
+  entry_class: GetMsgHarness

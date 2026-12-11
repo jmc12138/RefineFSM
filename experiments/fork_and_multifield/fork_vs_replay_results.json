@@ -1,0 +1,35 @@
+{
+  "source_host": "H200 (128-core Xeon, Linux x86_64, N=500 probes at post-ClientHello state q1)",
+  "benchmarks": [
+    {
+      "target": "wolfSSL 5.1.1 (TLS 1.3)",
+      "n_probes": 500,
+      "full_handshake_replay_ms": {
+        "mean": 10.064,
+        "median": 9.594,
+        "p95": 15.238
+      },
+      "fork_snapshot_restore_ms": {
+        "mean": 0.459,
+        "median": 0.447,
+        "p95": 0.696,
+        "total_forks": 500
+      },
+      "speedup_ratio": 21.92
+    },
+    {
+      "target": "OpenSSL 3.x/dev (TLS 1.3)",
+      "n_probes": 500,
+      "full_handshake_replay_ms": {
+        "mean": 0.81,
+        "median": 0.786
+      },
+      "fork_snapshot_restore_ms": {
+        "mean": 0.702,
+        "median": 0.637,
+        "total_forks": 500
+      },
+      "speedup_ratio": 1.16
+    }
+  ]
+}

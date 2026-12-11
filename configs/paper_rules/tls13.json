@@ -1,0 +1,130 @@
+{
+ "protocol": "tls13",
+ "field_rules": [
+  {
+   "id": "tls13.record_type",
+   "protocol": "tls13",
+   "field": "record_type",
+   "legal": [
+    [
+     20,
+     23
+    ]
+   ],
+   "required_alert": "unexpected_message",
+   "fatal": true,
+   "description": "RFC 8446 \u64025: an unexpected record type MUST produce an unexpected_message alert",
+   "clause": {
+    "document": "RFC 8446",
+    "section": "5",
+    "quote": "If a TLS implementation receives an unexpected record type, it MUST send an unexpected_message alert."
+   }
+  },
+  {
+   "id": "tls13.handshake_type",
+   "protocol": "tls13",
+   "field": "handshake_type",
+   "legal": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     24,
+     24
+    ]
+   ],
+   "required_alert": "unexpected_message",
+   "fatal": true,
+   "description": "RFC 8446 \u64024/\u64026: unknown or out-of-order handshake types are unexpected_message",
+   "clause": {
+    "document": "RFC 8446",
+    "section": "4",
+    "quote": "Handshake messages are sent in a defined order; unexpected/out-of-order handshake messages are rejected with unexpected_message."
+   }
+  }
+ ],
+ "transition_rules": [
+  {
+   "id": "tls13.unsolicited_client_certificate",
+   "protocol": "tls13",
+   "symbol": "certificate_13",
+   "expected": "reject",
+   "description": "RFC 8446 \u64024.4.2: a client Certificate without a CertificateRequest is unexpected",
+   "clause": {
+    "document": "RFC 8446",
+    "section": "4.4.2",
+    "quote": "If the server does not send a CertificateRequest, the client must not send a Certificate message."
+   },
+   "violation_when": {
+    "server_sent_certificate_request": false
+   }
+  },
+  {
+   "id": "tls13.pha_finished_without_certificate",
+   "protocol": "tls13",
+   "symbol": "pha_finished_13",
+   "expected": "reject",
+   "description": "RFC 8446 \u00a74.6.2: a post-handshake CertificateRequest must not be consumed by a bare Finished without a client Certificate",
+   "clause": {
+    "document": "RFC 8446",
+    "section": "4.6.2",
+    "quote": "If the client does not send a Certificate message in response to a CertificateRequest, the server MUST abort the handshake with an unexpected_message alert."
+   },
+   "violation_when": {
+    "pha_requested": true,
+    "client_certificate_seen": false
+   }
+  }
+ ],
+ "replay_rules": [
+  {
+   "id": "tls13.0rtt_replay",
+   "protocol": "tls13",
+   "sequence": [
+    "ed",
+    "ed"
+   ],
+   "repeat": 2,
+   "expect": "reject",
+   "description": "RFC 8446 \u64028.1: 0-RTT early data must be single-use; a cross-session replay must be rejected",
+   "clause": {
+    "document": "RFC 8446",
+    "section": "8.1",
+    "quote": "The server MUST NOT accept replayed early data; a replay of the same ClientHello/early-data flight must be rejected."
+   }
+  }
+ ]
+}

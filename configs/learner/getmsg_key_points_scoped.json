@@ -1,0 +1,278 @@
+{
+ "model": "glm-5.1",
+ "scoped": true,
+ "functions": [
+  "getmsg_harness.py:<genexpr>",
+  "getmsg_harness.py:__init__",
+  "getmsg_harness.py:_observe",
+  "getmsg_harness.py:close_abrupt",
+  "getmsg_harness.py:deliver_message",
+  "getmsg_harness.py:handle_msg",
+  "getmsg_harness.py:remote_alert_received",
+  "getmsg_harness.py:send_illegal_parameter_alert",
+  "getmsg_harness.py:send_internal_error_alert",
+  "getmsg_harness.py:send_record_overflow_alert",
+  "getmsg_harness.py:send_unexpected_message_alert",
+  "tlsrecordlayer.py:<genexpr>",
+  "tlsrecordlayer.py:__init__",
+  "tlsrecordlayer.py:_getMsg",
+  "tlsrecordlayer.py:_getNextRecord",
+  "tlsrecordlayer.py:_getNextRecordFromSocket",
+  "tlsrecordlayer.py:_sendError",
+  "tlsrecordlayer.py:_sendMsg",
+  "tlsrecordlayer.py:_sendMsgThroughSocket",
+  "tlsrecordlayer.py:_send_record_limit",
+  "tlsrecordlayer.py:_shutdown",
+  "tlsrecordlayer.py:clearReadBuffer",
+  "tlsrecordlayer.py:clearWriteBuffer",
+  "tlsrecordlayer.py:recordSize",
+  "tlsrecordlayer.py:version"
+ ],
+ "key_points": [
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 158,
+   "function": "__init__",
+   "kind": "auth",
+   "why": "Initializes the claimed SRP username state (allegedSrpUsername); this is the identity assertion later verified during SRP authentication"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 180,
+   "function": "__init__",
+   "kind": "access-control",
+   "why": "heartbeat_can_receive flag gates whether inbound heartbeat request messages are accepted from the peer"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 184,
+   "function": "__init__",
+   "kind": "access-control",
+   "why": "heartbeat_can_send flag gates whether heartbeat requests may be sent to the peer"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 198,
+   "function": "__init__",
+   "kind": "auth",
+   "why": "Initializes the client keypair used for TLS 1.3 post-handshake authentication signing"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 207,
+   "function": "__init__",
+   "kind": "privilege",
+   "why": "client_cert_required controls whether post-handshake authentication is aborted when the client presents no certificate (enforcement of a certificate/privilege requirement)"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 212,
+   "function": "__init__",
+   "kind": "access-control",
+   "why": "_middlebox_compat_mode gates whether ChangeCipherSpec messages are processed in TLS 1.3; toggled off after handshake/for PHA, controlling which message types are accepted"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 970,
+   "function": "_sendMsg",
+   "kind": "access-control",
+   "why": "Guards the BEAST-mitigation path: decides whether the first byte is split off and sent separately based on TLS version (<=3,1), CBC cipher mode, and application_data content type \u2014 a security-limit/countermeasure decision."
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1081,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Gates whether a TLS1.3 CCS record is accepted only when handshake expected and middlebox-compat mode is on (conditions completed at lines 1082-1084)"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1086,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Sanity check on CCS type; invalid value leads to unexpected_message error at lines 1087-1089"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1096,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Enforces RFC 8446 \u00a75.1 rule that TLS1.3 handshake messages MUST NOT be interleaved with non-handshake records; violation triggers unexpected_message error"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1106,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Primary gate that a received record type must match the expected type(s) before further processing"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1117,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Decides handling branch based on alert level/description (warning/close_notify vs fatal), determining shutdown behavior and connection closure"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1133,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Distinguishes close_notify from warning alert to select graceful vs non-graceful shutdown"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1149,
+   "function": "_getMsg",
+   "kind": "privilege",
+   "why": "Role check (client vs server) determining which handshake subType counts as a renegotiation attempt"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1157,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Gates renegotiation attempt on active session; sends no_renegotiation alert, rejecting renegotiation outside negotiation"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1167,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Gates heartbeat message processing on heartbeat_supported being negotiated"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1175,
+   "function": "_getMsg",
+   "kind": "privilege",
+   "why": "Enforces peer_not_allowed_to_send mode: rejects heartbeat_request with unexpected_message when heartbeat_can_receive is false"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1182,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Enforces RFC minimum padding length (>=16 bytes) as a validity/security limit on heartbeat requests; malformed messages silently dropped"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1205,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Rejects any unexpected record type that is neither alert, renegotiation, nor heartbeat with unexpected_message"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1232,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Restricts SSLv2 handshake records to client_hello only, else unexpected_message"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1237,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Gates SSLv2 client_hello on being among expected secondary handshake types, else unexpected_message"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1244,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Gates handshake message subType against expected secondaryType (handshake state machine enforcement), else unexpected_message"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1255,
+   "function": "_getMsg",
+   "kind": "access-control",
+   "why": "Enforces TLS1.3 rule that client_hello/end_of_early_data/server_hello/finished/key_update MUST align with record boundaries (not span key changes), else unexpected_message"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1310,
+   "function": "_getMsg",
+   "kind": "privilege",
+   "why": "Maps TLSIllegalParameterException to illegal_parameter alert class"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1313,
+   "function": "_getMsg",
+   "kind": "privilege",
+   "why": "Maps BadCertificateError to bad_certificate alert class, a certificate-validation failure decision"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1345,
+   "function": "_getNextRecord",
+   "kind": "access-control",
+   "why": "Captures the early_data_ok flag governing whether 0-RTT early data records are accepted (access decision on early-data permission state)."
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1358,
+   "function": "_getNextRecord",
+   "kind": "access-control",
+   "why": "Gates application_data (and CCS in TLS 1.3) records for passthrough based on content type and negotiated protocol version, deciding which message types bypass defragmentation based on connection state."
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1363,
+   "function": "_getNextRecord",
+   "kind": "access-control",
+   "why": "Restores the early_data_ok flag after CCS so a CCS record cannot clear the early-data permission state before early_data records are processed."
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1388,
+   "function": "_getNextRecordFromSocket",
+   "kind": "access-control",
+   "why": "Chooses unexpected_message error class for malformed/unexpected record (message-type gating on protocol validity)"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1391,
+   "function": "_getNextRecordFromSocket",
+   "kind": "access-control",
+   "why": "Enforces record size security limit by sending record_overflow alert"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1394,
+   "function": "_getNextRecordFromSocket",
+   "kind": "access-control",
+   "why": "Rejects records with illegal parameters via illegal_parameter alert"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1398,
+   "function": "_getNextRecordFromSocket",
+   "kind": "auth",
+   "why": "Selects decryption_failed alert class for ciphertext integrity/decryption failure"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1403,
+   "function": "_getNextRecordFromSocket",
+   "kind": "auth",
+   "why": "Selects bad_record_mac alert on MAC/padding verification failure \u2014 record integrity authentication decision"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1414,
+   "function": "_getNextRecordFromSocket",
+   "kind": "access-control",
+   "why": "Enforces RFC5246 6.2.1: rejects zero-length fragments of non-application_data content types (gating message type)"
+  },
+  {
+   "file": "tlsrecordlayer.py",
+   "line": 1420,
+   "function": "_getNextRecordFromSocket",
+   "kind": "access-control",
+   "why": "Rejects records with unknown ContentType via unexpected_message alert"
+  }
+ ]
+}

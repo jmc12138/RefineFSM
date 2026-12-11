@@ -1,0 +1,101 @@
+{
+  "experiment": "End-to-End wolfSSL 5.1.1 (CVE-2022-25638) Conformance Recovery vs PR #4813 Patched Control",
+  "host": "H200 (128-core Xeon, Linux x86_64, real wolfSSL 5.1.1-stable static library + real NuSMV 2.6.0)",
+  "source_version": "wolfSSL v5.1.1-stable (pre-5.2.0, vulnerable to CVE-2022-25638 in src/tls13.c DoTls13CertificateVerify)",
+  "patch_reference": "Official wolfSSL PR #4813 commits e13861bc + 08047b2d (pr4813.patch)",
+  "monitored_v_state": [
+    "acceptState",
+    "handShakeState",
+    "serverState",
+    "handShakeDone",
+    "encryptionOn",
+    "havePeerVerify"
+  ],
+  "variants": {
+    "vuln_511": {
+      "build_flags": "--enable-tls13 --disable-shared --enable-static",
+      "alphabet_builder": {
+        "probes": 29,
+        "wall_seconds": 1.244,
+        "single_field_isolated": 4,
+        "discovered_representative": "r000_cv_unmatched_rsapss_sig_algo_03ff",
+        "decisive_field": "CertificateVerify.sig_algo",
+        "covered_value_intervals": [[0, 0], [1023, 1024], [1026, 1026], [1028, 2050], [65534, 65535]],
+        "notable_mismatched_values_accepted": ["0x03ff (unassigned)", "0x0400 (anonymous)", "0x0402 (DSA)"],
+        "state_transition_triggered": "havePeerVerify: 0 -> 1 without valid TLS 1.3 RSA-PSS transcript verification"
+      },
+      "paper_lstar": {
+        "status": "complete",
+        "wall_seconds": 8.433,
+        "states": 18,
+        "transitions": 108,
+        "membership_queries": 763,
+        "sul_runs": 3757
+      },
+      "nusmv_bdd_verification": {
+        "nusmv_version": "NuSMV 2.6.0",
+        "mode": "unbounded BDD (check_ltlspec)",
+        "reachable_states": 798,
+        "diameter": 7,
+        "wall_seconds": 0.0868,
+        "phi_cve_2022_25638_past": false,
+        "phi_cve_2022_25638_future": false,
+        "past_future_equivalent": true,
+        "counterexample_sequence": [
+          "clienthello_13",
+          "client_cert_rsa",
+          "r000_cv_unmatched_rsapss_sig_algo_03ff"
+        ]
+      },
+      "concrete_wire_replay": {
+        "sequence": [
+          "clienthello_13",
+          "client_cert_rsa",
+          "r000_cv_unmatched_rsapss_sig_algo_03ff",
+          "finished_13"
+        ],
+        "final_out": "ok",
+        "final_v_state": {
+          "acceptState": 15,
+          "handShakeState": 16,
+          "handShakeDone": 1,
+          "havePeerVerify": 1
+        },
+        "reproduced": true
+      }
+    },
+    "patched_511": {
+      "build_flags": "--enable-tls13 --disable-shared --enable-static + pr4813.patch",
+      "alphabet_builder": {
+        "probes": 8,
+        "wall_seconds": 0.562,
+        "discovered_representatives": 0
+      },
+      "paper_lstar": {
+        "status": "complete",
+        "wall_seconds": 6.237,
+        "states": 18,
+        "transitions": 90,
+        "membership_queries": 546,
+        "sul_runs": 2614
+      },
+      "nusmv_bdd_verification": {
+        "nusmv_version": "NuSMV 2.6.0",
+        "mode": "unbounded BDD (check_ltlspec)",
+        "reachable_states": 545,
+        "wall_seconds": 0.0980,
+        "phi_cve_2022_25638_past": true,
+        "phi_cve_2022_25638_future": true,
+        "past_future_equivalent": true
+      },
+      "concrete_wire_replay": {
+        "final_out": "err_-193",
+        "final_v_state": {
+          "handShakeDone": 0,
+          "havePeerVerify": 0
+        },
+        "reproduced": false
+      }
+    }
+  }
+}

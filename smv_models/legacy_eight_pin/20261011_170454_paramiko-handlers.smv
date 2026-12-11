@@ -1,0 +1,25 @@
+MODULE main
+  VAR
+    phase : {ESTABLISHING, DELIVERED, ALERTED};
+    input_event : {ChannelOpenPreAuth, ExtInfoWellFormed, GlobalRequestWantReply, KexInitMinimal, NewKeysPreKex, RawPacket, UnknownType};
+    input_kind : {crashed, ok, not_in_table, error};
+    input_mtype : 20..92;
+    input_pad : 0..1;
+    input_ptype : 21..98;
+    input_want_reply : 0..1;
+  ASSIGN
+    init(phase) := ESTABLISHING;
+  TRANS
+    (input_event = ChannelOpenPreAuth) -> ((!(input_mtype = 82) & next(phase) = phase))
+  TRANS
+    (input_event = ExtInfoWellFormed) -> (((!(input_mtype = 82) & !(input_mtype = 92) & !(input_mtype = 20)) & next(phase) = DELIVERED))
+  TRANS
+    (input_event = GlobalRequestWantReply) -> ((TRUE & next(phase) = phase))
+  TRANS
+    (input_event = KexInitMinimal) -> (((!(input_mtype = 82) & !(input_mtype = 92)) & next(phase) = phase) | (TRUE & next(phase) = phase))
+  TRANS
+    (input_event = NewKeysPreKex) -> ((!(input_kind = ok) & next(phase) = ALERTED))
+  TRANS
+    (input_event = RawPacket) -> (((input_pad = 1 & input_ptype = 21 & input_want_reply = 1) & next(phase) = phase))
+  TRANS
+    (input_event = UnknownType) -> (((!(input_kind = ok) & !(input_kind = crashed) & !(input_kind = error)) & next(phase) = phase))

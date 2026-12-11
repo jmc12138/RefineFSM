@@ -1,0 +1,45 @@
+{
+ "file": "tlsrecordlayer.py",
+ "range": [
+  1377,
+  1425
+ ],
+ "model": "glm-5.1",
+ "key_points": [
+  {
+   "line": 1388,
+   "kind": "access-control",
+   "why": "Chooses unexpected_message alert class when a record violates protocol message expectations"
+  },
+  {
+   "line": 1391,
+   "kind": "access-control",
+   "why": "Enforces record_overflow security limit on record size, rejecting oversized records"
+  },
+  {
+   "line": 1394,
+   "kind": "access-control",
+   "why": "Chooses illegal_parameter alert class for malformed/illegal record parameters"
+  },
+  {
+   "line": 1398,
+   "kind": "auth",
+   "why": "Chooses decryption_failed alert class when encrypted record fails to decrypt (peer cannot produce valid ciphertext)"
+  },
+  {
+   "line": 1403,
+   "kind": "auth",
+   "why": "Chooses bad_record_mac alert class on MAC/padding verification failure \u2014 integrity check of peer's record"
+  },
+  {
+   "line": 1412,
+   "kind": "access-control",
+   "why": "Gates on record content type and enforces RFC5246 6.2.1: rejects empty non-application_data fragments with unexpected_message"
+  },
+  {
+   "line": 1419,
+   "kind": "access-control",
+   "why": "Rejects records with unknown ContentType, gating which message types are accepted"
+  }
+ ]
+}

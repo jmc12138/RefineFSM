@@ -1,0 +1,15 @@
+# The audited interface for OpenSSL (opaque structs): public
+# accessors on the SSL object that a VAR line could read. One
+# accessor per line, "return-type name".
+int SSL_get_state
+int SSL_is_init_finished
+int SSL_version
+long SSL_get_verify_result
+int SSL_session_reused
+int SSL_get_shutdown
+int SSL_want
+const SSL_CIPHER *SSL_get_current_cipher
+const SSL_CIPHER *SSL_get_pending_cipher
+int SSL_get_quiet_shutdown
+unsigned long SSL_session_get_id_time
+int SSL_get_secure_renegotiation_support

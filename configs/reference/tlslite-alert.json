@@ -1,0 +1,474 @@
+{
+ "target": "tlslite-alert",
+ "provenance": {
+  "source_run": "ref-tlslite-alert--full--r01",
+  "final_model_hash": "7ee7a367fac02f5057f097e323be89b3",
+  "method": "spec-side reference = guards-normalized final model of the validated converged run (replay-confirmed defects, pinned hash); mechanical normalization only (flatten/dedupe/sort), no semantic rewriting; dead-conjunction artifacts kept verbatim as requirement carriers",
+  "review": "hand-checked against the target's RFC excerpts 2026-10-10, single reviewer - §9.1 dual annotation is future work",
+  "note": "v13 step4 fix (2026-10-11): rebuilt WITH variables/input_fields for the expert-seeds ablation; the earlier 23:05 rebuild predated the build_reference.py variables edit and silently dropped them; source = regenerated deterministic run, pin asserted equal"
+ },
+ "states": [
+  "ESTABLISHING",
+  "DELIVERED",
+  "ALERTED"
+ ],
+ "variables": {
+  "phase": {
+   "type": "string",
+   "initial": "ESTABLISHING",
+   "domain": [
+    "ESTABLISHING",
+    "DELIVERED",
+    "ALERTED"
+   ]
+  }
+ },
+ "input_fields": {
+  "rtype": {
+   "domain": [
+    23,
+    22,
+    21,
+    20
+   ],
+   "events": [
+    "AppData",
+    "Handshake",
+    "Alert",
+    "ChangeCipherSpec"
+   ],
+   "value_of": {
+    "AppData": 23,
+    "Handshake": 22,
+    "Alert": 21,
+    "ChangeCipherSpec": 20
+   }
+  },
+  "adesc": {
+   "domain": [
+    10,
+    22,
+    47
+   ],
+   "events": [
+    "UnexpectedMessageAlert",
+    "RecordOverflowAlert",
+    "IllegalParameterAlert"
+   ],
+   "value_of": {
+    "UnexpectedMessageAlert": 10,
+    "RecordOverflowAlert": 22,
+    "IllegalParameterAlert": 47
+   }
+  },
+  "kind": {
+   "domain": [
+    "abrupt"
+   ],
+   "events": [
+    "AbruptClose"
+   ],
+   "value_of": {
+    "AbruptClose": "abrupt"
+   }
+  },
+  "ctype": {
+   "domain": [
+    0,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    255
+   ],
+   "events": [
+    "RawAlertRecord"
+   ],
+   "value_of": {}
+  },
+  "vmaj": {
+   "domain": [
+    0,
+    2,
+    3,
+    4,
+    255
+   ],
+   "events": [
+    "RawAlertRecord"
+   ],
+   "value_of": {}
+  },
+  "vmin": {
+   "domain": [
+    3
+   ],
+   "events": [
+    "RawAlertRecord"
+   ],
+   "value_of": {}
+  },
+  "dlen": {
+   "domain": [
+    0,
+    4
+   ],
+   "events": [
+    "RawAlertRecord"
+   ],
+   "value_of": {}
+  }
+ },
+ "transitions": [
+  {
+   "event": "UnexpectedMessageAlert",
+   "guard": [],
+   "outputs": [
+    "unexpected_message_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "RecordOverflowAlert",
+   "guard": [
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 10
+     }
+    }
+   ],
+   "outputs": [
+    "record_overflow_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "IllegalParameterAlert",
+   "guard": [
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 10
+     }
+    },
+    {
+     "not": {
+      "field": "adesc",
+      "op": "==",
+      "value": 22
+     }
+    }
+   ],
+   "outputs": [
+    "illegal_parameter_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 7.2.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "AbruptClose",
+   "guard": [
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "alert"
+     }
+    }
+   ],
+   "outputs": [
+    "abrupt_close"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "AppData",
+   "guard": [
+    {
+     "not": "kind != ''"
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "abrupt"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "alert"
+     }
+    }
+   ],
+   "outputs": [
+    "appdata_delivered"
+   ],
+   "updates": {
+    "phase": {
+     "set": "DELIVERED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "Handshake",
+   "guard": [
+    {
+     "not": "kind != ''"
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "abrupt"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "alert"
+     }
+    },
+    {
+     "not": {
+      "field": "rtype",
+      "op": "==",
+      "value": 23
+     }
+    }
+   ],
+   "outputs": [
+    "handshake_delivered"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "Alert",
+   "guard": [
+    {
+     "not": "kind != ''"
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "abrupt"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "alert"
+     }
+    },
+    {
+     "not": {
+      "field": "rtype",
+      "op": "==",
+      "value": 22
+     }
+    },
+    {
+     "not": {
+      "field": "rtype",
+      "op": "==",
+      "value": 23
+     }
+    }
+   ],
+   "outputs": [
+    "alert_delivered"
+   ],
+   "updates": {
+    "phase": {
+     "set": "ALERTED"
+    }
+   },
+   "rfc": [
+    "RFC 5246 section 7.2"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "ChangeCipherSpec",
+   "guard": [
+    {
+     "not": "kind != ''"
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "abrupt"
+     }
+    },
+    {
+     "not": {
+      "field": "kind",
+      "op": "==",
+      "value": "alert"
+     }
+    },
+    {
+     "not": {
+      "field": "rtype",
+      "op": "==",
+      "value": 21
+     }
+    },
+    {
+     "not": {
+      "field": "rtype",
+      "op": "==",
+      "value": 22
+     }
+    },
+    {
+     "not": {
+      "field": "rtype",
+      "op": "==",
+      "value": 23
+     }
+    }
+   ],
+   "outputs": [
+    "ccs_ignored"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "RawAlertRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 19
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 4
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 3
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "illegal_parameter_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawAlertRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 0
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 4
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 3
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "illegal_parameter_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  },
+  {
+   "event": "RawAlertRecord",
+   "guard": [
+    {
+     "field": "ctype",
+     "op": "==",
+     "value": 255
+    },
+    {
+     "field": "dlen",
+     "op": "==",
+     "value": 4
+    },
+    {
+     "field": "vmaj",
+     "op": "==",
+     "value": 3
+    },
+    {
+     "field": "vmin",
+     "op": "==",
+     "value": 3
+    }
+   ],
+   "outputs": [
+    "record_overflow_alert"
+   ],
+   "updates": {},
+   "rfc": [
+    "RFC 5246 section 6.2.1"
+   ],
+   "validation_status": "verified"
+  }
+ ]
+}

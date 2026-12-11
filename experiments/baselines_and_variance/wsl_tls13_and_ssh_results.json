@@ -1,0 +1,270 @@
+{
+  "wolfssl_tls13_part_a": [
+    {
+      "target": "wolfssl-tls13",
+      "mode": "blackbox_lstar",
+      "alphabet_size": 10,
+      "status": "complete",
+      "states": 11,
+      "transitions": 110,
+      "membership_queries": 1221,
+      "sul_runs": 4510,
+      "conformance_words": 110,
+      "conformance_clean": true,
+      "v_trig_size": 3,
+      "wall_seconds": 11.362
+    },
+    {
+      "target": "wolfssl-tls13",
+      "mode": "refinefsm_v",
+      "alphabet_size": 10,
+      "status": "complete",
+      "states": 16,
+      "transitions": 160,
+      "membership_queries": 1771,
+      "sul_runs": 7211,
+      "conformance_words": 110,
+      "conformance_clean": true,
+      "v_trig_size": 3,
+      "wall_seconds": 18.299
+    }
+  ],
+  "wolfssl_tls13_5seed": {
+    "runs": [
+      {
+        "target": "wolfssl-tls13",
+        "seed": "seed_1",
+        "sigma0_size": 10,
+        "expanded_symbols": 0,
+        "total_alphabet": 10,
+        "alphabet_probes": 1182,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 10
+        },
+        "learn_status": "complete",
+        "states": 16,
+        "transitions": 160,
+        "membership_queries": 1771,
+        "sul_runs": 12242,
+        "v_trig_size": 3,
+        "alphabet_s": 23.238,
+        "learn_s": 16.719,
+        "total_s": 39.957
+      },
+      {
+        "target": "wolfssl-tls13",
+        "seed": "seed_2",
+        "sigma0_size": 10,
+        "expanded_symbols": 0,
+        "total_alphabet": 10,
+        "alphabet_probes": 1179,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 10
+        },
+        "learn_status": "complete",
+        "states": 16,
+        "transitions": 160,
+        "membership_queries": 1771,
+        "sul_runs": 12241,
+        "v_trig_size": 3,
+        "alphabet_s": 23.293,
+        "learn_s": 16.762,
+        "total_s": 40.055
+      },
+      {
+        "target": "wolfssl-tls13",
+        "seed": "seed_3",
+        "sigma0_size": 10,
+        "expanded_symbols": 0,
+        "total_alphabet": 10,
+        "alphabet_probes": 1185,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 10
+        },
+        "learn_status": "complete",
+        "states": 16,
+        "transitions": 160,
+        "membership_queries": 1771,
+        "sul_runs": 12264,
+        "v_trig_size": 3,
+        "alphabet_s": 23.34,
+        "learn_s": 16.777,
+        "total_s": 40.117
+      },
+      {
+        "target": "wolfssl-tls13",
+        "seed": "seed_4",
+        "sigma0_size": 10,
+        "expanded_symbols": 0,
+        "total_alphabet": 10,
+        "alphabet_probes": 1179,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 10
+        },
+        "learn_status": "complete",
+        "states": 16,
+        "transitions": 160,
+        "membership_queries": 1771,
+        "sul_runs": 12240,
+        "v_trig_size": 3,
+        "alphabet_s": 23.29,
+        "learn_s": 16.766,
+        "total_s": 40.057
+      },
+      {
+        "target": "wolfssl-tls13",
+        "seed": "seed_5",
+        "sigma0_size": 10,
+        "expanded_symbols": 0,
+        "total_alphabet": 10,
+        "alphabet_probes": 1180,
+        "isolation_stats": {
+          "single_succeeded": 0,
+          "pairwise_attempted": 0,
+          "pairwise_succeeded": 0,
+          "pairwise_probes": 0,
+          "unisolated": 10
+        },
+        "learn_status": "complete",
+        "states": 16,
+        "transitions": 160,
+        "membership_queries": 1771,
+        "sul_runs": 12238,
+        "v_trig_size": 3,
+        "alphabet_s": 23.255,
+        "learn_s": 16.776,
+        "total_s": 40.031
+      }
+    ],
+    "stats": {
+      "total_alphabet": {
+        "n": 5,
+        "mean": 10,
+        "std": 0.0,
+        "min": 10,
+        "max": 10,
+        "values": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "expanded_symbols": {
+        "n": 5,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "alphabet_probes": {
+        "n": 5,
+        "mean": 1181,
+        "std": 2.55,
+        "min": 1179,
+        "max": 1185,
+        "values": [
+          1182,
+          1179,
+          1185,
+          1179,
+          1180
+        ]
+      },
+      "states": {
+        "n": 5,
+        "mean": 16,
+        "std": 0.0,
+        "min": 16,
+        "max": 16,
+        "values": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "transitions": {
+        "n": 5,
+        "mean": 160,
+        "std": 0.0,
+        "min": 160,
+        "max": 160,
+        "values": [
+          160,
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "membership_queries": {
+        "n": 5,
+        "mean": 1771,
+        "std": 0.0,
+        "min": 1771,
+        "max": 1771,
+        "values": [
+          1771,
+          1771,
+          1771,
+          1771,
+          1771
+        ]
+      },
+      "v_trig_size": {
+        "n": 5,
+        "mean": 3,
+        "std": 0.0,
+        "min": 3,
+        "max": 3,
+        "values": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "total_s": {
+        "n": 5,
+        "mean": 40.043,
+        "std": 0.058,
+        "min": 39.957,
+        "max": 40.117,
+        "values": [
+          39.957,
+          40.055,
+          40.117,
+          40.057,
+          40.031
+        ]
+      }
+    }
+  }
+}

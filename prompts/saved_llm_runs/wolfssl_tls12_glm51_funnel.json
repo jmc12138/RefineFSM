@@ -1,0 +1,48 @@
+{
+ "counter_like": 0,
+ "extra": [
+  "msgsRx"
+ ],
+ "llm_selected": 45,
+ "matched": [
+  "acceptState",
+  "encryptionOn",
+  "handShakeDone",
+  "handShakeState"
+ ],
+ "missing": [
+  "clientState",
+  "serverState"
+ ],
+ "nonstate": 2,
+ "raw_byte_estimate": 736,
+ "raw_candidates": 161,
+ "raw_field_count": 161,
+ "truth": [
+  "acceptState",
+  "clientState",
+  "encryptionOn",
+  "handShakeDone",
+  "handShakeState",
+  "serverState"
+ ],
+ "undecided": 4,
+ "v_non": [
+  "aesCtx",
+  "error"
+ ],
+ "v_state": [
+  "acceptState",
+  "encryptionOn",
+  "handShakeDone",
+  "handShakeState",
+  "msgsRx"
+ ],
+ "v_und": [
+  "cipherType",
+  "pendCode",
+  "pendLevel",
+  "serverState"
+ ],
+ "verified_state": 5
+}

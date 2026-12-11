@@ -1,0 +1,32 @@
+# Properties for target #8 (paramiko-handlers): the DICT-TABLE pre-auth
+# dispatch. The property is the premature-NEWKEYS clause: RFC 4253 section
+# 7.9 (NEWKEYS carries no data) + section 11.1 (errors of this class draw
+# SSH_MSG_DISCONNECT) - a premature or malformed NEWKEYS crashes the real
+# handler with a RAW KeyError instead of the mandated DISCONNECT.
+
+properties:
+  - id: premature-newkeys-must-disconnect
+    rfc: "RFC 4253 section 7.9"
+    statement: >-
+      SSH_MSG_NEWKEYS carries no message-specific data (RFC 4253 section
+      7.9); any error of this class MUST terminate the connection with
+      SSH_MSG_DISCONNECT (section 11.1), not an unwrapped exception. The
+      real handler dispatches on the kex engine without guarding the
+      pre-kex state: a premature NEWKEYS (with or without trailing bytes)
+      escapes as a raw KeyError - which, inside the real run() loop, would
+      kill the dispatch thread; handler_crashed for such a packet violates
+      the clause.
+    event: RawPacket
+    forbid_outputs: [handler_crashed]
+    probe_synthesis:
+      event: RawPacket
+      # base: a premature NEWKEYS - the crash shape (pad = extra trailing
+      # bytes; RFC 4253: NEWKEYS carries no data, so pad > 0 is
+      # nonconforming on top of the premature dispatch)
+      base: {ptype: 21, pad: 1, want_reply: 1}
+      field_map:
+        payload_bytes: pad
+      # no zero_fields: pad=0 (the conforming shape) is covered by the
+      # equals/max-0 control probe below; its crash lands compliant under
+      # the accepted-and-limit-violated audit shape - disclosed in the
+      # excerpt rationale and docs

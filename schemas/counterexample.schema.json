@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "refinefsm/counterexample.schema.json",
+  "title": "RefineFSM counterexample",
+  "description": "A model-checker counterexample or boundary probe, mapped to source and classified per doc 6.3/6.4.",
+  "type": "object",
+  "required": ["id", "property_id", "kind", "events", "status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "property_id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "description": "model-checker: from property violation; probe: boundary input replay; escalation: raised by an audit finding",
+      "enum": ["model-checker", "probe", "escalation"]
+    },
+    "status": {
+      "description": "open: not yet triaged; refined: refinement applied and property now holds; confirmed-defect: replay proved the implementation violates the property; audited: boundary probe checked via a compliance audit record; unresolved: mapping/validation failed; replay-failed: inputs could not be generated/executed",
+      "enum": ["open", "refined", "confirmed-defect", "audited", "unresolved", "replay-failed"]
+    },
+    "model_version": { "type": "string" },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["event"],
+        "properties": {
+          "event": { "type": "string" },
+          "fields": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "path": {
+      "type": "array",
+      "description": "Abstract state sequence: phase plus persistent variable valuation before each event",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phase": { "type": "string" },
+          "vars": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "description": "Observable output events along the trace",
+      "items": { "type": "string" }
+    },
+    "source_locations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "classification": {
+      "description": "Doc 6.4 categories; null until classified",
+      "oneOf": [
+        { "type": "null" },
+        { "enum": ["control-stage", "persistent-data", "local-return", "mapping-environment"] }
+      ]
+    },
+    "classification_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "replay": {
+      "description": "Replay summary, present after validation",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["reproduced"],
+          "properties": {
+            "reproduced": { "type": "boolean" },
+            "runs": { "type": "integer" },
+            "observable_trace": { "type": "array", "items": { "type": "object" } },
+            "log": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "dedupe_key": { "type": "string" }
+  },
+  "additionalProperties": false
+}

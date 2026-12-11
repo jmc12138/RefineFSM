@@ -1,0 +1,107 @@
+# RefineFSM target configuration: demo toy SSH transport, live-LLM backend.
+# Same target as target-ssh.yaml with only the llm block switched to
+# openai-compat (Zhipu glm-5.1); the "-llm" name suffix resolves to the base
+# target's rfc_excerpts_demo-ssh.yaml in Pipeline._load_rfc_excerpts.
+
+name: demo-ssh-llm
+protocol: SSH-2.0-transport-like
+implementation: sshsim-python
+version:
+  commit: "seed-issues-01"
+  tag: "demo"
+
+source:
+  entry_file: "../targets/demo_ssh/sshsim.py"
+  entry_function: "handle_packet"
+  scope_depth: 2
+  input_field_vars:
+    ptype: ptype           # local dispatch carrier -> input field name
+
+driver:
+  script: "../targets/demo_ssh/driver.py"
+  input_encoder: "encode_event"
+
+phases: [START, KEX, AUTHED, DISCONNECTED]
+initial_phase: START
+phase_anchors:
+  START: [handle_packet]
+  KEX: [handle_packet]
+  AUTHED: [handle_packet]
+  DISCONNECTED: [handle_packet]
+
+events:
+  - name: Disconnect
+    direction: in
+    category: transport
+    rfc_clause: "RFC 4253 section 11"
+    carrier: {var: ptype, value: 1}
+  - name: KexInit
+    direction: in
+    category: kex
+    rfc_clause: "RFC 4253 section 7"
+    carrier: {var: ptype, value: 20}
+  - name: NewKeys
+    direction: in
+    category: kex
+    rfc_clause: "RFC 4253 section 7.3"
+    carrier: {var: ptype, value: 21}
+  - name: UserAuth
+    direction: in
+    category: auth
+    rfc_clause: "RFC 4252 section 5"
+    carrier: {var: ptype, value: 50}
+  - name: ChannelOpen
+    direction: in
+    category: channel
+    rfc_clause: "RFC 4254 section 5.1"
+    carrier: {var: ptype, value: 90}
+  - name: ChannelData
+    direction: in
+    category: channel
+    rfc_clause: "RFC 4254 section 5.2"
+    carrier: {var: ptype, value: 94}
+  - name: InvalidPacket
+    direction: in
+    category: invalid
+    rfc_clause: "RFC 4253 section 6.1"
+    condition: "err is not None"
+    fields:
+      reason: [short, bad_type, over_max]
+
+outputs:
+  - {method: reject, event: rejected, observable: true}
+  - {method: ignore, event: ignored, observable: true}
+  - {method: send_kex_reply, event: kex_reply_sent, observable: true}
+  - {method: ack_newkeys, event: newkeys_acked, observable: true}
+  - {method: auth_ok, event: auth_ok, observable: true}
+  - {method: channel_opened, event: channel_opened, observable: true}
+  - {method: deliver_data, event: data_delivered, observable: true}
+  - {method: close_connection, event: connection_closed, observable: true}
+
+analysis:
+  max_iterations: 5
+  max_depth: 8
+
+# SSH triage vocabulary (same as the deterministic config)
+triage:
+  phase_var: phase
+  reject_outputs: [rejected, ignored, reject, ignore]
+  emitter_prefixes: [reject, ignore, send, ack, auth, channel, deliver, close, emit]
+
+replay:
+  timeout_s: 20
+  observable_keys: [out, err]
+
+llm:
+  # subscription endpoint (Anthropic Messages protocol; see target-llm.yaml)
+  backend: anthropic-compat
+  base_url: https://open.bigmodel.cn/api/anthropic
+  model: glm-5.1
+  api_key_env: ZHIPU_API_KEY
+  temperature: 0.0
+  timeout_s: 300.0
+  max_tokens: 16384
+
+build:
+  language: python
+  entry_class: ToySSHServer

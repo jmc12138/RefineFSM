@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Secrets & keys (NEVER commit)
+.env
+.env.*
+.zhipu_key
+api-key
+*.pem
+*.key
+*.p12
+*.pfx
+*.der
+id_rsa*
+id_ed25519*
+
+# Build / temporary artifacts
+tmp_tools/
+*.tar.gz
+*.tgz
+*.o
+*.a
+*.so
+build/
+dist/
+EXPERIMENT_REPORT_FOR_PAPER.md
+

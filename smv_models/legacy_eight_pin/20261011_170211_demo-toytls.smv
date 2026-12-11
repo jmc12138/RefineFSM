@@ -1,0 +1,26 @@
+MODULE main
+  VAR
+    authenticated : boolean;
+    closed : boolean;
+    epoch : 0..8;
+    phase : {START, HANDSHAKE, CONNECTED, CLOSED};
+    input_event : {ApplicationData, ClientHello, CloseNotify, Finished, InvalidRecord, KeyUpdate};
+    input_ctype : 1..32;
+    input_reason : {short, bad_type, over_max};
+  ASSIGN
+    init(phase) := START;
+    init(authenticated) := FALSE;
+    init(closed) := FALSE;
+    init(epoch) := 0;
+  TRANS
+    (input_event = ApplicationData) -> ((((closed = TRUE & !(input_ctype = 16)) & authenticated = TRUE) & next(phase) = phase) | (((closed = FALSE & !(input_ctype = 32) & !(input_ctype = 1) & !(input_ctype = 2)) & authenticated = TRUE) & next(phase) = phase))
+  TRANS
+    (input_event = ClientHello) -> (((closed = TRUE & !(input_ctype = 16)) & next(phase) = phase) | ((closed = FALSE & !(input_ctype = 32)) & next(phase) = HANDSHAKE))
+  TRANS
+    (input_event = CloseNotify) -> (((closed = TRUE & !(input_ctype = 16) & !(input_ctype in {8, 1, 2})) & next(phase) = phase) | (closed = FALSE & next(closed) = TRUE & next(phase) = CLOSED))
+  TRANS
+    (input_event = Finished) -> (((closed = TRUE & !(input_ctype = 16)) & next(phase) = phase) | ((closed = FALSE & !(input_ctype = 32) & !(input_ctype = 1) & !(phase = HANDSHAKE)) & next(authenticated) = TRUE & next(phase) = CONNECTED) | (phase = HANDSHAKE & next(authenticated) = TRUE & next(phase) = CONNECTED))
+  TRANS
+    (input_event = InvalidRecord) -> ((TRUE & next(phase) = phase) | (input_reason = over_max & next(phase) = phase))
+  TRANS
+    (input_event = KeyUpdate) -> (((closed = TRUE & closed = FALSE) & next(epoch) = epoch + 1) | (((closed = FALSE & !(input_ctype = 32) & !(input_ctype = 1) & !(input_ctype = 2) & !(input_ctype = 8)) & closed = FALSE) & next(epoch) = epoch + 1))

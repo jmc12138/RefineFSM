@@ -1,0 +1,528 @@
+{
+ "jaccard": [
+  0.6428571428571429,
+  0.34210526315789475,
+  0.36585365853658536
+ ],
+ "model": "glm-5.1",
+ "note": "",
+ "prompt_hash": "009ec77c0dbc535e",
+ "protocol": "tls12",
+ "rejected": [
+  {
+   "id": "WOLFSSL.ctx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.serverSecret",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.IOCB_WriteCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.rng",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.verifyCbCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.ConnectFilter",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.CBIOSend",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.decrypt",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.inputBuffer",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.outputBuffer",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.sig",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.serverDH_G",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.serverDH_Pub",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.serverDH_Priv",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.buffers.serverDH_Key",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.session",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.pendingAlert",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.error",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.rfd",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.curStartIdx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.verifyDepth",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.curRL",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.curRL.type",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.curRL.pvMajor",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.curRL.pvMinor",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.curRL.length",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.client_write_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.aead_enc_imp_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.aead_dec_imp_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.server_sn_key",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.peer_sequence_number_lo",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.sequence_number_hi",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.sequence_number_lo",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.dtls_peer_handshake_number",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.dtls_expected_peer_handshake_number",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.dtls_epoch",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.dtls_prev_sequence_number_hi",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.dtls_handshake_number",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.tsip_server_write_MAC_secret",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.keys.fspsm_server_write_MAC_secret",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.server_psk_cb",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.sessionCacheFlushOff",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.internalCacheLookupOff",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.verifyNone",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.failNoCert",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.failNoCertxPSK",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.disableRead",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.options.maxEarlyDataSz",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerSceTsipEncRsaKeyIndex",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerEd25519KeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerX25519KeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerEd448KeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerX448KeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerFalconKeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerMlDsaKeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.peerSlhDsaKeyPresent",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls_rx_msg_list_sz",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls_tx_msg_list",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls_tx_msg",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls_rx_msg_list",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.IOCB_CookieCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.replayDropCount",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtlsRecordNumberDecrypt",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.epochNumber",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.nextSeqNumber",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.nextPeerSeqNumber",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.server_write_key",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.client_write_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.server_write_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.aead_exp_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.aead_enc_imp_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.aead_dec_imp_IV",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.client_sn_key",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epochs.server_sn_key",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Epoch",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13PeerEpoch",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13InvalidateBefore",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13CurRL",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13CurRlLength",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13SendingFragments",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13SendingAckOrRtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13FastTimeout",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13DoKeyUpdate",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13MessageLength",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13FragOffset",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13FragHandshakeType",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Rtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Rtx.seenRecordsCount",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13Rtx.retransmit",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.dtls13ClientHelloSz",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.customExtSz",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.customExtSentCnt",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.alpnSelectArg",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.session_ticket_ctx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.ocspProducedDate",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.ocspProducedDateFormat",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.ocspCsrResp",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.sessionSecretCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.ticketParseCb",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.ticketParseCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.tlsSecretCb",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.tlsSecretCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.tls13SecretCtx",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.earlyDataSz",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.clientFinished_len",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.serverFinished_len",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.transport_version",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.transport_local",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.transport_peer",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.transport_peer_draft",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.input_head",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.hsHmacOut",
+   "why": "not selected"
+  },
+  {
+   "id": "WOLFSSL.hsHmacStep",
+   "why": "not selected"
+  }
+ ],
+ "repeats": 3,
+ "role": "server",
+ "v_state": [
+  "WOLFSSL.decrypt.setup",
+  "WOLFSSL.earlyDataStatus",
+  "WOLFSSL.enc_level_latest_recvd",
+  "WOLFSSL.enc_level_read",
+  "WOLFSSL.enc_level_read_next",
+  "WOLFSSL.enc_level_write",
+  "WOLFSSL.enc_level_write_next",
+  "WOLFSSL.expect_session_ticket",
+  "WOLFSSL.msgsReceived.got_certificate",
+  "WOLFSSL.msgsReceived.got_certificate_request",
+  "WOLFSSL.msgsReceived.got_certificate_status",
+  "WOLFSSL.msgsReceived.got_certificate_verify",
+  "WOLFSSL.msgsReceived.got_change_cipher",
+  "WOLFSSL.msgsReceived.got_client_hello",
+  "WOLFSSL.msgsReceived.got_client_key_exchange",
+  "WOLFSSL.msgsReceived.got_encrypted_extensions",
+  "WOLFSSL.msgsReceived.got_end_of_early_data",
+  "WOLFSSL.msgsReceived.got_finished",
+  "WOLFSSL.msgsReceived.got_hello_request",
+  "WOLFSSL.msgsReceived.got_hello_retry_request",
+  "WOLFSSL.msgsReceived.got_hello_verify_request",
+  "WOLFSSL.msgsReceived.got_key_update",
+  "WOLFSSL.msgsReceived.got_server_hello",
+  "WOLFSSL.msgsReceived.got_server_hello_done",
+  "WOLFSSL.msgsReceived.got_server_key_exchange",
+  "WOLFSSL.msgsReceived.got_session_ticket",
+  "WOLFSSL.options.clientState",
+  "WOLFSSL.options.handShakeDone",
+  "WOLFSSL.options.handShakeState",
+  "WOLFSSL.options.haveSessionId",
+  "WOLFSSL.serverFinished"
+ ],
+ "v_und": [
+  "WOLFSSL.dtls13Epochs.isValid",
+  "WOLFSSL.dtls13Epochs.side",
+  "WOLFSSL.echRetryConfigs",
+  "WOLFSSL.msgsReceived",
+  "WOLFSSL.numGroups",
+  "WOLFSSL.options",
+  "WOLFSSL.options.disableECH",
+  "WOLFSSL.options.enableEchTrialDecrypt",
+  "WOLFSSL.options.rpkState",
+  "WOLFSSL.options.rpkState.received_ClientCertTypes",
+  "WOLFSSL.options.rpkState.received_ServerCertTypes",
+  "WOLFSSL.options.rpkState.sending_ClientCertTypeCnt",
+  "WOLFSSL.options.rpkState.sending_ClientCertTypes",
+  "WOLFSSL.options.rpkState.sending_ServerCertTypes"
+ ]
+}

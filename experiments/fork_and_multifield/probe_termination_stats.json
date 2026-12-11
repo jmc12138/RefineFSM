@@ -1,0 +1,154 @@
+{
+  "cells": [
+    {
+      "cell": "asyncssh-ssh",
+      "total_probes": 17,
+      "terminated_probes": 10,
+      "termination_rate": 0.5882
+    },
+    {
+      "cell": "dropbear-ssh-rfc",
+      "total_probes": 28,
+      "terminated_probes": 17,
+      "termination_rate": 0.6071
+    },
+    {
+      "cell": "dropbear-ssh",
+      "total_probes": 28,
+      "terminated_probes": 17,
+      "termination_rate": 0.6071
+    },
+    {
+      "cell": "gnutls-tls12-b2",
+      "total_probes": 1789,
+      "terminated_probes": 1779,
+      "termination_rate": 0.9944
+    },
+    {
+      "cell": "gnutls-tls12-rfc",
+      "total_probes": 679,
+      "terminated_probes": 669,
+      "termination_rate": 0.9853
+    },
+    {
+      "cell": "gnutls-tls12",
+      "total_probes": 1789,
+      "terminated_probes": 1779,
+      "termination_rate": 0.9944
+    },
+    {
+      "cell": "libssh-ssh-b8",
+      "total_probes": 35,
+      "terminated_probes": 8,
+      "termination_rate": 0.2286
+    },
+    {
+      "cell": "libssh-ssh",
+      "total_probes": 35,
+      "terminated_probes": 8,
+      "termination_rate": 0.2286
+    },
+    {
+      "cell": "libssh2-ssh-rfc",
+      "total_probes": 56,
+      "terminated_probes": 54,
+      "termination_rate": 0.9643
+    },
+    {
+      "cell": "openssh-ssh",
+      "total_probes": 13,
+      "terminated_probes": 5,
+      "termination_rate": 0.3846
+    },
+    {
+      "cell": "openssl-tls12-b2",
+      "total_probes": 2379,
+      "terminated_probes": 2353,
+      "termination_rate": 0.9891
+    },
+    {
+      "cell": "openssl-tls12-rfc",
+      "total_probes": 689,
+      "terminated_probes": 663,
+      "termination_rate": 0.9623
+    },
+    {
+      "cell": "openssl-tls12",
+      "total_probes": 2379,
+      "terminated_probes": 2353,
+      "termination_rate": 0.9891
+    },
+    {
+      "cell": "s2n-tls12-b2",
+      "total_probes": 1791,
+      "terminated_probes": 1791,
+      "termination_rate": 1.0
+    },
+    {
+      "cell": "s2n-tls12-rfc",
+      "total_probes": 681,
+      "terminated_probes": 681,
+      "termination_rate": 1.0
+    },
+    {
+      "cell": "s2n-tls12",
+      "total_probes": 1791,
+      "terminated_probes": 1791,
+      "termination_rate": 1.0
+    },
+    {
+      "cell": "wolfssl-tls12-b2",
+      "total_probes": 3874,
+      "terminated_probes": 3847,
+      "termination_rate": 0.993
+    },
+    {
+      "cell": "wolfssl-tls12-cov",
+      "total_probes": 490,
+      "terminated_probes": 463,
+      "termination_rate": 0.9449
+    },
+    {
+      "cell": "wolfssl-tls12-rfc",
+      "total_probes": 490,
+      "terminated_probes": 463,
+      "termination_rate": 0.9449
+    },
+    {
+      "cell": "wolfssl-tls12",
+      "total_probes": 3874,
+      "terminated_probes": 3847,
+      "termination_rate": 0.993
+    },
+    {
+      "cell": "wolfssl-tls13-pha2",
+      "total_probes": 998,
+      "terminated_probes": 987,
+      "termination_rate": 0.989
+    },
+    {
+      "cell": "wolfssl-tls13-pha3",
+      "total_probes": 998,
+      "terminated_probes": 987,
+      "termination_rate": 0.989
+    },
+    {
+      "cell": "wolfssl-tls13-pha",
+      "total_probes": 998,
+      "terminated_probes": 987,
+      "termination_rate": 0.989
+    },
+    {
+      "cell": "wolfssl-tls13-rfc",
+      "total_probes": 578,
+      "terminated_probes": 567,
+      "termination_rate": 0.981
+    },
+    {
+      "cell": "wolfssl-tls13",
+      "total_probes": 926,
+      "terminated_probes": 915,
+      "termination_rate": 0.9881
+    }
+  ]
+}

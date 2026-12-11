@@ -1,0 +1,306 @@
+{
+ "target": "demo-ssh",
+ "provenance": {
+  "source_run": "20261009_141606_demo-ssh-llm",
+  "final_model_hash": "ee5ade0c33659329a55b9ce5261aedea",
+  "method": "spec-side reference = guards-normalized final model of the validated converged run (replay-confirmed defects, pinned hash); mechanical normalization only (flatten/dedupe/sort), no semantic rewriting; dead-conjunction artifacts kept verbatim as requirement carriers",
+  "review": "hand-checked against the target's RFC excerpts 2026-10-10, single reviewer - §9.1 dual annotation is future work",
+  "note": "W0 live glm run, converged to the pinned deterministic hash ee5ade0c"
+ },
+ "states": [
+  "START",
+  "KEX",
+  "AUTHED",
+  "DISCONNECTED"
+ ],
+ "transitions": [
+  {
+   "event": "InvalidPacket",
+   "guard": [],
+   "outputs": [
+    "rejected"
+   ],
+   "rfc": [
+    "RFC 4253 section 6.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "KexInit",
+   "guard": [
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "disconnected"
+    }
+   ],
+   "outputs": [
+    "kex_reply_sent"
+   ],
+   "rfc": [
+    "RFC 4253 section 7",
+    "RFC 4253 section 11"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "Disconnect",
+   "guard": [
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    }
+   ],
+   "outputs": [
+    "connection_closed"
+   ],
+   "rfc": [
+    "RFC 4253 section 11"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "KexInit",
+   "guard": [
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    }
+   ],
+   "outputs": [
+    "kex_reply_sent"
+   ],
+   "rfc": [
+    "RFC 4253 section 7",
+    "RFC 4253 section 11"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "NewKeys",
+   "guard": [
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 20
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    }
+   ],
+   "outputs": [
+    "newkeys_acked"
+   ],
+   "rfc": [
+    "RFC 4253 section 7.3"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "UserAuth",
+   "guard": [
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 20
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 21
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    }
+   ],
+   "outputs": [
+    "auth_ok"
+   ],
+   "rfc": [
+    "RFC 4252 section 5"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "ChannelOpen",
+   "guard": [
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 20
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 21
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 50
+     }
+    },
+    {
+     "not": {
+      "op": "==",
+      "value": false,
+      "var": "authenticated"
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    }
+   ],
+   "outputs": [
+    "channel_opened"
+   ],
+   "rfc": [
+    "RFC 4254 section 5.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "ChannelOpen",
+   "guard": [
+    {
+     "op": "==",
+     "value": false,
+     "var": "authenticated"
+    }
+   ],
+   "outputs": [
+    "rejected"
+   ],
+   "rfc": [
+    "RFC 4254 section 5.1"
+   ],
+   "validation_status": "initial"
+  },
+  {
+   "event": "ChannelData",
+   "guard": [
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 1
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 20
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 21
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 50
+     }
+    },
+    {
+     "not": {
+      "field": "ptype",
+      "op": "==",
+      "value": 90
+     }
+    },
+    {
+     "op": "==",
+     "value": false,
+     "var": "disconnected"
+    },
+    {
+     "op": "==",
+     "value": true,
+     "var": "authenticated"
+    }
+   ],
+   "outputs": [
+    "data_delivered"
+   ],
+   "rfc": [
+    "RFC 4254 section 5.2"
+   ],
+   "validation_status": "violated_in_impl"
+  },
+  {
+   "event": "InvalidPacket",
+   "guard": [
+    {
+     "field": "reason",
+     "op": "==",
+     "value": "over_max"
+    }
+   ],
+   "outputs": [
+    "data_delivered"
+   ],
+   "rfc": [
+    "RFC 4253 sections 6.1 and 6.2"
+   ],
+   "validation_status": "verified"
+  }
+ ]
+}

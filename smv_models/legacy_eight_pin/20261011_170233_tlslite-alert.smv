@@ -1,0 +1,31 @@
+MODULE main
+  VAR
+    phase : {ESTABLISHING, DELIVERED, ALERTED};
+    input_event : {AbruptClose, Alert, AppData, ChangeCipherSpec, Handshake, IllegalParameterAlert, RawAlertRecord, RecordOverflowAlert, UnexpectedMessageAlert};
+    input_adesc : 10..47;
+    input_ctype : 0..255;
+    input_dlen : 0..4;
+    input_kind : {abrupt, alert};
+    input_rtype : 20..23;
+    input_vmaj : 0..255;
+    input_vmin : 3..3;
+  ASSIGN
+    init(phase) := ESTABLISHING;
+  TRANS
+    (input_event = AbruptClose) -> ((!(input_kind = alert) & next(phase) = phase))
+  TRANS
+    (input_event = Alert) -> (((!(input_kind = alert) & !(input_kind = abrupt) & TRUE & !(input_rtype = 23) & !(input_rtype = 22)) & next(phase) = ALERTED))
+  TRANS
+    (input_event = AppData) -> (((!(input_kind = alert) & !(input_kind = abrupt) & TRUE) & next(phase) = DELIVERED))
+  TRANS
+    (input_event = ChangeCipherSpec) -> (((!(input_kind = alert) & !(input_kind = abrupt) & TRUE & !(input_rtype = 23) & !(input_rtype = 22) & !(input_rtype = 21)) & next(phase) = phase))
+  TRANS
+    (input_event = Handshake) -> (((!(input_kind = alert) & !(input_kind = abrupt) & TRUE & !(input_rtype = 23)) & next(phase) = phase))
+  TRANS
+    (input_event = IllegalParameterAlert) -> (((!(input_adesc = 10) & !(input_adesc = 22)) & next(phase) = phase))
+  TRANS
+    (input_event = RawAlertRecord) -> (((input_ctype = 19 & input_dlen = 4 & input_vmaj = 3 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 0 & input_dlen = 4 & input_vmaj = 3 & input_vmin = 3) & next(phase) = phase) | ((input_ctype = 255 & input_dlen = 4 & input_vmaj = 3 & input_vmin = 3) & next(phase) = phase))
+  TRANS
+    (input_event = RecordOverflowAlert) -> ((!(input_adesc = 10) & next(phase) = phase))
+  TRANS
+    (input_event = UnexpectedMessageAlert) -> ((TRUE & next(phase) = phase))

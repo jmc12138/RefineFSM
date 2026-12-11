@@ -1,0 +1,28 @@
+# Curated RFC excerpts for the demo SSH target (doc 6.2). Per-target file:
+# the pipeline looks for rfc_excerpts_<name>.yaml before the generic
+# rfc_excerpts.yaml fallback, so both demo targets can share configs/.
+
+"RFC 4254 section 5.2":
+  clause: "RFC 4254 section 5.2"
+  text: >
+    A server MUST NOT deliver channel data to the application before the
+    client has been authenticated; channel data received while
+    unauthenticated is a protocol violation and MUST be rejected.
+
+"RFC 4253 section 11":
+  clause: "RFC 4253 section 11"
+  text: >
+    When a disconnect message has been received or sent, no further packets
+    on the connection are processed: all data received after the disconnect
+    MUST be ignored without a response.
+
+"RFC 4253 section 6.1":
+  clause: "RFC 4253 sections 6.1 and 6.2"
+  text: >
+    All implementations MUST be able to process packets with an uncompressed
+    length of up to 32768 bytes; a packet whose declared length exceeds this
+    maximum MUST be rejected. Packets with an unknown message number or a
+    length below the minimum packet length MUST also be rejected without
+    further processing.
+  limits:
+    length: 32768

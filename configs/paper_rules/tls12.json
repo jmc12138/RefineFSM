@@ -1,0 +1,35 @@
+{
+  "protocol": "tls12",
+  "field_rules": [
+    {
+      "id": "tls12.record_type",
+      "protocol": "tls12",
+      "field": "record_type",
+      "legal": [[20, 23]],
+      "required_alert": "unexpected_message",
+      "fatal": true,
+      "description": "RFC 5246 §6: an unexpected record type MUST produce an unexpected_message alert",
+      "clause": {
+        "document": "RFC 5246",
+        "section": "6",
+        "quote": "If a TLS implementation receives an unexpected record type, it MUST send an unexpected_message alert."
+      }
+    },
+    {
+      "id": "tls12.handshake_type",
+      "protocol": "tls12",
+      "field": "handshake_type",
+      "legal": [[0, 0], [1, 1], [2, 2], [11, 11], [12, 12], [13, 13], [14, 14], [15, 15], [16, 16], [20, 20]],
+      "required_alert": "unexpected_message",
+      "fatal": true,
+      "description": "RFC 5246 §7.4: unknown/out-of-context handshake types are unexpected_message",
+      "clause": {
+        "document": "RFC 5246",
+        "section": "7.4",
+        "quote": "Unknown handshake message types are handled as unexpected_message, except for a few explicitly ignored messages."
+      }
+    }
+  ],
+  "transition_rules": [],
+  "replay_rules": []
+}

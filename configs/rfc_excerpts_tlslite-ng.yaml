@@ -1,0 +1,46 @@
+# Curated RFC excerpts for the tlslite-ng record-layer target (doc 6.2:
+# properties come from explicit clauses; the auditor only sees these
+# excerpts, never invents them). Per the repo convention these are curated
+# paraphrases of the normative statements, with machine-readable `limits`
+# the deterministic audit compares probe values against. Keys match the
+# `rfc:` fields in properties-tlslite.yaml.
+
+"RFC 5246 section 6.2.1":
+  clause: "RFC 5246 section 6.2.1"
+  text: >
+    The TLS record header carries a content type, a Protocol Version and a
+    length. The version field identifies the protocol version of the record;
+    for every TLS version the major field is 3 - a record whose major
+    version differs is not a defined TLS record and MUST NOT be processed
+    as one. A TLS record ciphertext MUST NOT exceed 2^14 + 2048 = 18432
+    bytes. Records whose header cannot be mapped to a defined record -
+    unknown content type, undefined version, declared length above the
+    maximum, or a header shorter than the 5-byte record header - MUST be
+    rejected without further processing.
+  # machine-readable limits; structured specs drive both the deterministic
+  # audit judgment AND probe synthesis (scripts never encode the defect):
+  #   {equals: N} - field must equal N exactly
+  #   {max: N}    - field must not exceed N
+  #   {min: N}    - field must not fall below N
+  #   [v, ...]    - field must be one of the listed values
+  # A plain integer stays supported (= {max: N}) for the demo excerpts.
+  limits:
+    version_major: {equals: 3}
+    length: {max: 18432}
+    content_types: [20, 21, 22, 23]
+    header_bytes: {min: 5}
+  # backlog 3.4: machine-readable rejection classes. `limits` says WHICH
+  # values must be rejected; reject_class says WHAT that rejection must look
+  # like - the RFC-mandated error class expressed in this target's output
+  # vocabulary (RFC 5246 6.2.1 names the record_overflow alert for over-long
+  # records; the remaining reject shapes - unknown content type, undefined
+  # version, truncated header - surface as the generic bad-record class).
+  # Same field keys as limits; a rejected probe observed in any OTHER class
+  # is a wrong-class violation (tlslite-ng #469 is the archetype: an
+  # undefined content type surfacing as record_overflow instead of the
+  # generic bad-record rejection).
+  reject_class:
+    length: overflow_rejected
+    content_types: malformed_rejected
+    header_bytes: malformed_rejected
+    version_major: malformed_rejected

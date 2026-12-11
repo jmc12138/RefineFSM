@@ -1,0 +1,2266 @@
+{
+ "candidates": [
+  {
+   "ctype": "WOLFSSL_CTX*",
+   "gates": [],
+   "id": "WOLFSSL.ctx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ctx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.serverSecret",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "serverSecret",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.IOCB_WriteCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "IOCB_WriteCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WC_RNG*",
+   "gates": [],
+   "id": "WOLFSSL.rng",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "rng",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.verifyCbCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "verifyCbCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "NetworkFilterCallback_t",
+   "gates": [],
+   "id": "WOLFSSL.ConnectFilter",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ConnectFilter",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "CallbackIOSend",
+   "gates": [],
+   "id": "WOLFSSL.CBIOSend",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "CBIOSend",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "Ciphers",
+   "gates": [],
+   "id": "WOLFSSL.decrypt",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "decrypt",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.decrypt.setup",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "decrypt.setup",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:4885"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "Buffers",
+   "gates": [],
+   "id": "WOLFSSL.buffers",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "bufferStatic",
+   "gates": [],
+   "id": "WOLFSSL.buffers.inputBuffer",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.inputBuffer",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "bufferStatic",
+   "gates": [],
+   "id": "WOLFSSL.buffers.outputBuffer",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.outputBuffer",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "buffer",
+   "gates": [],
+   "id": "WOLFSSL.buffers.sig",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.sig",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "buffer",
+   "gates": [],
+   "id": "WOLFSSL.buffers.serverDH_G",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.serverDH_G",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "buffer",
+   "gates": [],
+   "id": "WOLFSSL.buffers.serverDH_Pub",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.serverDH_Pub",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "buffer",
+   "gates": [],
+   "id": "WOLFSSL.buffers.serverDH_Priv",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.serverDH_Priv",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "DhKey*",
+   "gates": [],
+   "id": "WOLFSSL.buffers.serverDH_Key",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "buffers.serverDH_Key",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5315"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_SESSION*",
+   "gates": [],
+   "id": "WOLFSSL.session",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "session",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_ALERT",
+   "gates": [],
+   "id": "WOLFSSL.pendingAlert",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "pendingAlert",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "int",
+   "gates": [],
+   "id": "WOLFSSL.error",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "error",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "int",
+   "gates": [],
+   "id": "WOLFSSL.rfd",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "rfd",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.curStartIdx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "curStartIdx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.verifyDepth",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "verifyDepth",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "RecordLayerHeader",
+   "gates": [],
+   "id": "WOLFSSL.curRL",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "curRL",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.curRL.type",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "curRL.type",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6141"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.curRL.pvMajor",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "curRL.pvMajor",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6141"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.curRL.pvMinor",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "curRL.pvMinor",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6141"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.curRL.length",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "curRL.length",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6141"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "MsgsReceived",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_hello_request",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_hello_request",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_client_hello",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_client_hello",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_server_hello",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_server_hello",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_hello_verify_request",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_hello_verify_request",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_session_ticket",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_session_ticket",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_end_of_early_data",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_end_of_early_data",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_hello_retry_request",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_hello_retry_request",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_encrypted_extensions",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_encrypted_extensions",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_certificate",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_certificate",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_certificate_status",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_certificate_status",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_server_key_exchange",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_server_key_exchange",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_certificate_request",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_certificate_request",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_server_hello_done",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_server_hello_done",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_certificate_verify",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_certificate_verify",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_client_key_exchange",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_client_key_exchange",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_finished",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_finished",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_key_update",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_key_update",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.msgsReceived.got_change_cipher",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "msgsReceived.got_change_cipher",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6215"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "Keys",
+   "gates": [],
+   "id": "WOLFSSL.keys",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.keys.client_write_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.client_write_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.keys.aead_enc_imp_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.aead_enc_imp_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.keys.aead_dec_imp_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.aead_dec_imp_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.keys.server_sn_key",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.server_sn_key",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.keys.peer_sequence_number_lo",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.peer_sequence_number_lo",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.keys.sequence_number_hi",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.sequence_number_hi",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.keys.sequence_number_lo",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.sequence_number_lo",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.keys.dtls_peer_handshake_number",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.dtls_peer_handshake_number",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.keys.dtls_expected_peer_handshake_number",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.dtls_expected_peer_handshake_number",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.keys.dtls_epoch",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.dtls_epoch",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.keys.dtls_prev_sequence_number_hi",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.dtls_prev_sequence_number_hi",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.keys.dtls_handshake_number",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.dtls_handshake_number",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "tsip_hmac_sha_key_index_t",
+   "gates": [],
+   "id": "WOLFSSL.keys.tsip_server_write_MAC_secret",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.tsip_server_write_MAC_secret",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "FSPSM_HMAC_WKEY",
+   "gates": [],
+   "id": "WOLFSSL.keys.fspsm_server_write_MAC_secret",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "keys.fspsm_server_write_MAC_secret",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3062"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "Options",
+   "gates": [],
+   "id": "WOLFSSL.options",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "wc_psk_server_callback",
+   "gates": [],
+   "id": "WOLFSSL.options.server_psk_cb",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.server_psk_cb",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.sessionCacheFlushOff",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.sessionCacheFlushOff",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.internalCacheLookupOff",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.internalCacheLookupOff",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.verifyNone",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.verifyNone",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.failNoCert",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.failNoCert",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.failNoCertxPSK",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.failNoCertxPSK",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.haveSessionId",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.haveSessionId",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.disableECH",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.disableECH",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.enableEchTrialDecrypt",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.enableEchTrialDecrypt",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.options.disableRead",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "options.disableRead",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "RpkState",
+   "gates": [],
+   "id": "WOLFSSL.options.rpkState",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.rpkState",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.rpkState.sending_ClientCertTypeCnt",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.rpkState.sending_ClientCertTypeCnt",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3287"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.rpkState.sending_ClientCertTypes",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.rpkState.sending_ClientCertTypes",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3287"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.rpkState.sending_ServerCertTypes",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.rpkState.sending_ServerCertTypes",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3287"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.rpkState.received_ClientCertTypes",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.rpkState.received_ClientCertTypes",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3287"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.rpkState.received_ServerCertTypes",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.rpkState.received_ServerCertTypes",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:3287"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.clientState",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.clientState",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.handShakeState",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.handShakeState",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.options.handShakeDone",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.handShakeDone",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.options.maxEarlyDataSz",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "options.maxEarlyDataSz",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:5461"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte*",
+   "gates": [],
+   "id": "WOLFSSL.peerSceTsipEncRsaKeyIndex",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerSceTsipEncRsaKeyIndex",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.numGroups",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "numGroups",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerEd25519KeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerEd25519KeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerX25519KeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerX25519KeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerEd448KeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerEd448KeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerX448KeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerX448KeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerFalconKeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerFalconKeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerMlDsaKeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerMlDsaKeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.peerSlhDsaKeyPresent",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "peerSlhDsaKeyPresent",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.dtls_rx_msg_list_sz",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls_rx_msg_list_sz",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "DtlsMsg*",
+   "gates": [],
+   "id": "WOLFSSL.dtls_tx_msg_list",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls_tx_msg_list",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "DtlsMsg*",
+   "gates": [],
+   "id": "WOLFSSL.dtls_tx_msg",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls_tx_msg",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "DtlsMsg*",
+   "gates": [],
+   "id": "WOLFSSL.dtls_rx_msg_list",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls_rx_msg_list",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.IOCB_CookieCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "IOCB_CookieCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.replayDropCount",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "replayDropCount",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "RecordNumberCiphers",
+   "gates": [],
+   "id": "WOLFSSL.dtlsRecordNumberDecrypt",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtlsRecordNumberDecrypt",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "Dtls13Epoch",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "w64wrapper",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.epochNumber",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.epochNumber",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "w64wrapper",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.nextSeqNumber",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.nextSeqNumber",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "w64wrapper",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.nextPeerSeqNumber",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.nextPeerSeqNumber",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.server_write_key",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.server_write_key",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.client_write_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.client_write_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.server_write_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.server_write_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.aead_exp_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.aead_exp_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.aead_enc_imp_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.aead_enc_imp_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.aead_dec_imp_IV",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.aead_dec_imp_IV",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.client_sn_key",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.client_sn_key",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.server_sn_key",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.server_sn_key",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.isValid",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.isValid",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epochs.side",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epochs.side",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6442"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "w64wrapper",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Epoch",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Epoch",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "w64wrapper",
+   "gates": [],
+   "id": "WOLFSSL.dtls13PeerEpoch",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13PeerEpoch",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "w64wrapper",
+   "gates": [],
+   "id": "WOLFSSL.dtls13InvalidateBefore",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13InvalidateBefore",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13CurRL",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13CurRL",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.dtls13CurRlLength",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13CurRlLength",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13SendingFragments",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "dtls13SendingFragments",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13SendingAckOrRtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13SendingAckOrRtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13FastTimeout",
+   "kind": "bitfield",
+   "owner": "WOLFSSL",
+   "path": "dtls13FastTimeout",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13DoKeyUpdate",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13DoKeyUpdate",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.dtls13MessageLength",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13MessageLength",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.dtls13FragOffset",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13FragOffset",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13FragHandshakeType",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13FragHandshakeType",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "Dtls13Rtx",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Rtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Rtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Rtx.seenRecordsCount",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Rtx.seenRecordsCount",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6507"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.dtls13Rtx.retransmit",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13Rtx.retransmit",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6507"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.dtls13ClientHelloSz",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "dtls13ClientHelloSz",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.customExtSz",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "customExtSz",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word16",
+   "gates": [],
+   "id": "WOLFSSL.customExtSentCnt",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "customExtSentCnt",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.alpnSelectArg",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "alpnSelectArg",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.session_ticket_ctx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "session_ticket_ctx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.expect_session_ticket",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "expect_session_ticket",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.ocspProducedDate",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ocspProducedDate",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "int",
+   "gates": [],
+   "id": "WOLFSSL.ocspProducedDateFormat",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ocspProducedDateFormat",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "buffer",
+   "gates": [],
+   "id": "WOLFSSL.ocspCsrResp",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ocspCsrResp",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.sessionSecretCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "sessionSecretCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "TicketParseCb",
+   "gates": [],
+   "id": "WOLFSSL.ticketParseCb",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ticketParseCb",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.ticketParseCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "ticketParseCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "TlsSecretCb",
+   "gates": [],
+   "id": "WOLFSSL.tlsSecretCb",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "tlsSecretCb",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.tlsSecretCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "tlsSecretCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "void*",
+   "gates": [],
+   "id": "WOLFSSL.tls13SecretCtx",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "tls13SecretCtx",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "word32",
+   "gates": [],
+   "id": "WOLFSSL.earlyDataSz",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "earlyDataSz",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.earlyDataStatus",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "earlyDataStatus",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.serverFinished",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "serverFinished",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.clientFinished_len",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "clientFinished_len",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.serverFinished_len",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "serverFinished_len",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_ENCRYPTION_LEVEL",
+   "gates": [],
+   "id": "WOLFSSL.enc_level_read",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "enc_level_read",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_ENCRYPTION_LEVEL",
+   "gates": [],
+   "id": "WOLFSSL.enc_level_read_next",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "enc_level_read_next",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_ENCRYPTION_LEVEL",
+   "gates": [],
+   "id": "WOLFSSL.enc_level_latest_recvd",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "enc_level_latest_recvd",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_ENCRYPTION_LEVEL",
+   "gates": [],
+   "id": "WOLFSSL.enc_level_write",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "enc_level_write",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_ENCRYPTION_LEVEL",
+   "gates": [],
+   "id": "WOLFSSL.enc_level_write_next",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "enc_level_write_next",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "int",
+   "gates": [],
+   "id": "WOLFSSL.transport_version",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "transport_version",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "const QuicTransportParam*",
+   "gates": [],
+   "id": "WOLFSSL.transport_local",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "transport_local",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "const QuicTransportParam*",
+   "gates": [],
+   "id": "WOLFSSL.transport_peer",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "transport_peer",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "const QuicTransportParam*",
+   "gates": [],
+   "id": "WOLFSSL.transport_peer_draft",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "transport_peer_draft",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "QuicRecord*",
+   "gates": [],
+   "id": "WOLFSSL.input_head",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "input_head",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "WOLFSSL_EchConfig*",
+   "gates": [],
+   "id": "WOLFSSL.echRetryConfigs",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "echRetryConfigs",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte*",
+   "gates": [],
+   "id": "WOLFSSL.hsHmacOut",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "hsHmacOut",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  },
+  {
+   "ctype": "byte",
+   "gates": [],
+   "id": "WOLFSSL.hsHmacStep",
+   "kind": "field",
+   "owner": "WOLFSSL",
+   "path": "hsHmacStep",
+   "reachable_from": [],
+   "reads": [],
+   "sites": [
+    "internal.h:6610"
+   ],
+   "writes": []
+  }
+ ],
+ "dispatches": [],
+ "entry_points": [
+  "wolfSSL_read"
+ ],
+ "note": "approximate C parser; production path uses clang record layouts / DWARF (M2) | recursive fields WOLFSSL",
+ "raw_count": 161,
+ "source_root": "/root/c-work/wolfssl-5.9.4-stable/wolfssl/internal.h",
+ "target": "wolfssl"
+}
