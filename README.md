@@ -11,12 +11,13 @@ Public artifact, verification suite, and supplementary datasets for the manuscri
 
 ```text
 RefineFSM/
+├── Supplementary_Materials.pdf       # Compiled 9-page Supplementary Materials (Sections S1-S3, Tables S1-S11)
 ├── src/refinefsm/                    # Core RefineFSM implementation
 │   ├── paper/
 │   │   ├── smv_export.py             # Formal Mealy -> Kripke NuSMV exporter (past O + pure-future weak-until + history monitor)
-│   │   ├── alphabuild.py             # Algorithm 1–2: AlphabetBuilder + single-field & budgeted pairwise Isolate fallback
+│   │   ├── alphabuild.py             # Algorithm 1: AlphabetBuilder + single-field & budgeted pairwise Isolate fallback
 │   │   ├── abstraction.py            # Explicit bounded state-value abstraction (abstract_state_value, OVERFLOW_BUCKET)
-│   │   ├── statevars.py              # Stage 1–3 V_state extraction, LLM selection, majority vote & causal write-back
+│   │   ├── statevars.py              # Stage 1 V_state extraction, LLM selection, majority vote & causal write-back
 │   │   ├── learn.py                  # Grey-box PaperLStar (joint I/O + V_state observation table)
 │   │   ├── compliance.py             # Single-step RFC field-constraint checking (R_RFC)
 │   │   └── campaign.py               # End-to-end target campaign orchestrator
@@ -38,11 +39,11 @@ RefineFSM/
 │   ├── vstate_baselines_results.json # Verified Precision/Recall/F1 for Regex, AST-Disp, AST+Filter
 │   └── observed_value_domains.json   # Empirical |Dom_obs(v)| across 32 monitored variables (global max k = 6)
 ├── findings/                         # Complete compliance findings traceability & CVE disclosure timeline
-│   ├── findings_47.csv               # 47-row traceability matrix aligned 1:1 with Appendix Tables A1–A3
+│   ├── findings_47.csv               # 47-row traceability matrix (Manuscript Table 4, Appendix Table A1, Supplementary Tables S9-S11)
 │   └── cve_2026_59993_timeline.md    # Verified UTC disclosure & patch timeline for CVE-2026-59993 (GHSA-2xcv-h2pg-m99c)
 ├── experiments/                      # Supplementary revision experiments & reproducers
 │   ├── wolfssl_cve_2022_25638/       # End-to-end wolfSSL 5.1.1 (CVE-2022-25638) vs PR #4813 control reproducer & logs
-│   ├── baselines_and_variance/       # Black-Box L* (de Ruiter–Poll / Fiterau–Brostean), StateInspector, StateAFL, SGFuzz, 5-seed variance, V_state perturbation ablation
+│   ├── baselines_and_variance/       # Black-Box L* (de Ruiter-Poll / Fiterau-Brostean), StateInspector, StateAFL, SGFuzz, 5-seed variance, V_state perturbation ablation
 │   └── fork_and_multifield/          # fork() vs replay C microbenchmark, probe termination rates, 10-codebase multi-field AST guard analysis
 ├── configs/                          # RFC single-step rule packs & target configurations
 ├── schemas/                          # JSON schemas for audit records
@@ -64,7 +65,7 @@ On Windows PowerShell:
 $env:PYTHONPATH="src;targets\demo_toyfields"
 python -m unittest discover -s tests
 ```
-Covers Mealy-to-Kripke SMV export (`test_paper_smv_export.py`), budgeted pairwise `Isolate` (`test_pairwise_isolate.py`), bounded state abstraction (`test_state_abstraction.py`), grey-box $L^*$ learning, compliance checking, and SMV grammar checks.
+Covers Mealy-to-Kripke SMV export (`test_paper_smv_export.py`), budgeted pairwise `Isolate` (`test_pairwise_isolate.py`), bounded state abstraction (`test_state_abstraction.py`), grey-box L* learning, compliance checking, and SMV grammar checks.
 
 ### 2. Re-Run Real NuSMV 2.6.0 Unbounded BDD Verification
 Install [NuSMV 2.6.0](https://nusmv.fbk.eu/) (standard unbounded BDD `check_ltlspec`, **not** BMC), then run:
@@ -87,10 +88,11 @@ python3 experiments/wolfssl_cve_2022_25638/run_wolfssl_511_conformance.py \
 Certificates are generated dynamically at runtime in `/tmp/wolfssl_511_repro/fresh_certs/` (no private keys are committed to this repository).
 
 ### 4. Inspect Key Revision Datasets
-- **47-Item Findings Traceability Matrix:** `findings/findings_47.csv` (100% aligned with Manuscript Table 6 and Appendix Tables A1–A3: 26 $\mathcal{R}_{\text{RFC}}$ + 21 Temporal = 47 total; 31 Confirmed incl. 24 Fixed; 16 Reported).
+- **Compiled Supplementary Materials:** `Supplementary_Materials.pdf` (Sections S1-S3, Tables S1-S11).
+- **47-Item Findings Traceability Matrix:** `findings/findings_47.csv` (100% aligned with Manuscript Table 4, Appendix Table A1, and Supplementary Tables S9-S11: 26 R_RFC + 21 Temporal = 47 total; 31 Confirmed incl. 24 Fixed; 16 Reported).
 - **CVE-2026-59993 Timeline:** `findings/cve_2026_59993_timeline.md`.
 - **LLM Prompts, Schema, Non-LLM Baselines & Value Domains:** `prompts/`.
-- **Classical Automata Baselines, External Fuzzers/Learners, 5-Seed Variance & $V_{\text{state}}$ Perturbation:** `experiments/baselines_and_variance/`.
+- **Classical Automata Baselines, External Fuzzers/Learners, 5-Seed Variance & V_state Perturbation:** `experiments/baselines_and_variance/`.
 - **`fork()` vs Replay Cost, Probe Termination Fraction & Multi-Field AST Guard Analysis:** `experiments/fork_and_multifield/`.
 
 ---
