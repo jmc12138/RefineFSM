@@ -39,7 +39,7 @@ RefineFSM/
 │   ├── vstate_baselines_results.json # Verified Precision/Recall/F1 for Regex, AST-Disp, AST+Filter
 │   └── observed_value_domains.json   # Empirical |Dom_obs(v)| across 32 monitored variables (global max k = 6)
 ├── findings/                         # Complete compliance findings traceability & CVE disclosure timeline
-│   ├── findings_47.csv               # 47-row traceability matrix (Manuscript Table 4, Appendix Table A1, Supplementary Tables S9-S11)
+│   ├── findings_47.csv               # 47-row traceability matrix (Manuscript Table 4, Supplementary Tables S9-S11)
 │   └── cve_2026_59993_timeline.md    # Verified UTC disclosure & patch timeline for CVE-2026-59993 (GHSA-2xcv-h2pg-m99c)
 ├── experiments/                      # Supplementary revision experiments & reproducers
 │   ├── wolfssl_cve_2022_25638/       # End-to-end wolfSSL 5.1.1 (CVE-2022-25638) vs PR #4813 control reproducer & logs
@@ -89,7 +89,7 @@ Certificates are generated dynamically at runtime in `/tmp/wolfssl_511_repro/fre
 
 ### 4. Inspect Key Revision Datasets
 - **Compiled Supplementary Materials:** `Supplementary_Materials.pdf` (Sections S1-S3, Tables S1-S11).
-- **47-Item Findings Traceability Matrix:** `findings/findings_47.csv` (100% aligned with Manuscript Table 4, Appendix Table A1, and Supplementary Tables S9-S11: 26 R_RFC + 21 Temporal = 47 total; 31 Confirmed incl. 24 Fixed; 16 Reported).
+- **47-Item Findings Traceability Matrix:** `findings/findings_47.csv` (100% aligned with Manuscript Table 4 and Supplementary Tables S9-S11: 26 R_RFC + 21 Temporal = 47 total; 31 Confirmed incl. 24 Fixed; 16 Reported).
 - **CVE-2026-59993 Timeline:** `findings/cve_2026_59993_timeline.md`.
 - **LLM Prompts, Schema, Non-LLM Baselines & Value Domains:** `prompts/`.
 - **Classical Automata Baselines, External Fuzzers/Learners, 5-Seed Variance & V_state Perturbation:** `experiments/baselines_and_variance/`.
